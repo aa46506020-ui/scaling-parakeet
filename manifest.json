@@ -1,0 +1,19 @@
+{
+  "name": "청춘 두뇌 놀이터 · 7080 치매 예방",
+  "short_name": "두뇌놀이터",
+  "description": "큰 글씨로 하루 5분! 기억력·집중력·암산·속담 두뇌 체조",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF5EB",
+  "theme_color": "#275D3E",
+  "categories": ["health", "education", "lifestyle"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
