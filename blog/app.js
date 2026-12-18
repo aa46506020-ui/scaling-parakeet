@@ -294,6 +294,7 @@
       formatDate(post.date) + ' · 약 ' + readingMinutes(post) + '분 읽기 · 위의 ‘가+ / 가−’로 글자 크기를 바꿀 수 있어요';
     readerHero.src = post.thumb;
     readerHero.alt = post.thumbAlt || '';
+    readerHero.hidden = false;
     readerBody.innerHTML = post.content;
     renderRelated(post);
     applyFontSize(fontSize());

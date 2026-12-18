@@ -29,6 +29,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
@@ -297,7 +298,7 @@ button { font-family: inherit; }
 }
 .post-card-link:hover .post-thumb img { transform: scale(1.045); }
 .post-badge {
-  position: absolute; top: 13px; left: 13px;
+  position: absolute; top: 13px; right: 13px;
   display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 12px; border-radius: 999px;
   background: rgba(255, 253, 247, .95); color: var(--green);

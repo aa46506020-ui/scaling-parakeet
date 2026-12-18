@@ -105,6 +105,9 @@
         <p class="result-count" id="result-count"></p>
       </div>
       <div class="post-grid" id="post-grid"></div>
+      <noscript>
+        <p class="empty-desc">글 목록을 보려면 브라우저에서 자바스크립트를 켜 주세요.</p>
+      </noscript>
       <div class="empty" id="empty-state" hidden>
         <p class="empty-emoji" aria-hidden="true">🔎</p>
         <p class="empty-title">찾으시는 글이 없습니다.</p>
@@ -153,7 +156,7 @@
           <p class="reader-cat" id="reader-cat"></p>
           <h1 class="reader-title" id="reader-title"></h1>
           <p class="reader-meta" id="reader-meta"></p>
-          <img class="reader-hero" id="reader-hero" src="" alt="">
+          <img class="reader-hero" id="reader-hero" alt="" hidden>
           <div class="reader-body" id="reader-body"></div>
 
           <div class="reader-end">
