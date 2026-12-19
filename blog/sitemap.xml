@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/assets/og-cover.jpg</image:loc>
+      <image:title>멋진개철의 블로그</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/assets/profile.jpg</image:loc>
+      <image:title>노을 진 강변 창가에서의 한 컷</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/youtube.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/assets/thumb-youtube.jpg</image:loc>
+      <image:title>유튜브 채널 멋진개철(@대리개철) 소개 그림</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/donguibogam.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/assets/thumb-donguibogam.jpg</image:loc>
+      <image:title>한지 위에 펼쳐진 동의보감 책과 약재를 그린 수채화</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/makgeolli.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/assets/thumb-makgeolli.jpg</image:loc>
+      <image:title>한옥 마루 위에 놓인 막걸리 한 잔과 주전자</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/gwanghwamun.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/assets/thumb-gwanghwamun.jpg</image:loc>
+      <image:title>해 질 녘 광화문 네거리와 불 켜진 글판</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/culture.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/assets/thumb-culture.jpg</image:loc>
+      <image:title>한국 문화와 자연 풍경을 그린 일러스트</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/nationalpark.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/assets/thumb-nationalpark.jpg</image:loc>
+      <image:title>운해와 폭포가 어우러진 우리 산의 장관</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/school.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://aa46506020-ui.github.io/scaling-parakeet/blog/assets/thumb-school.jpg</image:loc>
+      <image:title>전주상고·전주제일고의 역사를 소개하는 제목 그림</image:title>
+    </image:image>
+  </url>
+</urlset>

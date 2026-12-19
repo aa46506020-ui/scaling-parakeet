@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>멋진개철의 블로그</title>
+    <link>https://aa46506020-ui.github.io/scaling-parakeet/blog/</link>
+    <atom:link href="https://aa46506020-ui.github.io/scaling-parakeet/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>멋진개철의 블로그입니다. 골프와 건강·전통 양생, 우리 술과 음식, 마음을 울리는 글귀, 전국 여행 이야기를 큰 글씨로 편하게 읽는 공간입니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>유튜브 '멋진개철' 채널 소개 &amp; 인기 영상 안내</title>
+      <link>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/youtube.html</link>
+      <guid isPermaLink="true">https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/youtube.html</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <category>유튜브</category>
+      <description>손으로 적은 메모와 오래된 사진을 브루(Vrew)로 엮어 이야기를 전하는 유튜브 채널 멋진개철. 어떤 영상을 올리는지, 특히 사랑받은 영상에는 무엇이 있는지 소개합니다.</description>
+    </item>
+    <item>
+      <title>1937년부터 이어온 모교, 전주상고·전주제일고의 발자취</title>
+      <link>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/school.html</link>
+      <guid isPermaLink="true">https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/school.html</guid>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+      <category>이야기</category>
+      <description>1937년 전주공립중학교로 문을 연 뒤 전주상업고등학교를 거쳐 오늘의 전주제일고등학교까지. 90년 가까운 세월을 건너온 교정의 역사를 정리했습니다.</description>
+    </item>
+    <item>
+      <title>마음을 울리는 광화문 글판 인기 글귀</title>
+      <link>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/gwanghwamun.html</link>
+      <guid isPermaLink="true">https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/gwanghwamun.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+      <category>문화·글귀</category>
+      <description>25년 동안 교보생명 광화문 글판이 시민들에게 가장 사랑받은 글귀 11선. 나태주 시인의 《풀꽃》부터 《그러려니》까지, 오늘 하루 작은 쉼표가 되어 줄 문장들을 모았습니다.</description>
+    </item>
+    <item>
+      <title>한국 문화 상품 10선 · 유네스코 창의도시 · 한국관광 100선 이야기</title>
+      <link>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/culture.html</link>
+      <guid isPermaLink="true">https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/culture.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+      <category>문화·여행</category>
+      <description>외국인이 더 열광하는 한국 문화 상품 10선, 세계 7대 자연 경관, 유네스코 창의도시 13개 도시, 그리고 2025~2026 한국관광 100선까지 — 우리 문화와 여행지를 한데 모았습니다.</description>
+    </item>
+    <item>
+      <title>국립공원 경관자원 100선 — 사계절 우리 산하의 아름다움</title>
+      <link>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/nationalpark.html</link>
+      <guid isPermaLink="true">https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/nationalpark.html</guid>
+      <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
+      <category>문화·여행</category>
+      <description>2011년 국립공원관리공단이 선정한 국립공원 경관자원 100선을, 10개 분야 대표 경관과 함께 1번부터 100번까지 차례로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>전국 막걸리 순위 &amp; 막걸리와 멸치 궁합 이야기</title>
+      <link>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/makgeolli.html</link>
+      <guid isPermaLink="true">https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/makgeolli.html</guid>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+      <category>건강·일상</category>
+      <description>전문가와 애주가들이 뽑은 전국의 막걸리 순위를 한눈에 정리하고, 막걸리 뚜껑 색의 비밀부터 멸치를 통째로 먹어야 하는 이유까지 알기 쉽게 풀어 드립니다.</description>
+    </item>
+    <item>
+      <title>《동의보감 68 처방》 — 일상을 지키는 전통 양생의 지혜</title>
+      <link>https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/donguibogam.html</link>
+      <guid isPermaLink="true">https://aa46506020-ui.github.io/scaling-parakeet/blog/posts/donguibogam.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
+      <category>건강·동의보감</category>
+      <description>허준 선생이 1610년에 펴낸 동의보감 속 68가지 처방을 우리 밥상 가까이에 있는 재료로 풀어 봅니다. 오늘 바로 해 볼 수 있는 생활 건강 이야기입니다.</description>
+    </item>
+  </channel>
+</rss>

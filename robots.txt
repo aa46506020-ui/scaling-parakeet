@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aa46506020-ui.github.io/scaling-parakeet/blog/sitemap.xml

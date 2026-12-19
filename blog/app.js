@@ -1,20 +1,28 @@
 /* 멋진개철의 블로그 — 앱 스크립트
- * 주제별 탭 · 검색 · 글 읽기 창(글자 크기 조절, 링크 복사, 주소 공유)을 담당합니다.
+ * 주제별 탭 · 검색 · 글 읽기 창(글자 크기 조절, 링크 복사, 주소 공유) ·
+ * 사진첩(photos.js) · 사진 크게 보기 창을 담당합니다.
  */
 (function () {
   'use strict';
 
   var POSTS = window.BLOG_POSTS || [];
+  var PHOTOS = (window.BLOG_PHOTOS || []).map(function (p) {
+    if (typeof p === 'string') return { src: p, caption: '', date: '' };
+    return { src: p.src || '', caption: p.caption || '', date: p.date || '' };
+  }).filter(function (p) { return p.src; });
+
   var BASE_TITLE = document.title;
   var FONT_KEY = 'gaecheol-blog-font-size';
   var FONT_MIN = 15, FONT_MAX = 28, FONT_DEFAULT = 18;
+  var PHOTOS_KEY = 'photos';
 
   var CATEGORIES = [
     { key: 'all', label: '전체' },
     { key: 'youtube', label: '유튜브' },
     { key: 'health', label: '건강·동의보감' },
     { key: 'culture', label: '문화·여행' },
-    { key: 'story', label: '이야기' }
+    { key: 'story', label: '이야기' },
+    { key: PHOTOS_KEY, label: '📸 사진첩' }
   ];
 
   var state = { category: 'all', query: '' };
@@ -113,6 +121,7 @@
   var tabsEl = $('category-tabs');
   function countFor(key) {
     if (key === 'all') return POSTS.length;
+    if (key === PHOTOS_KEY) return PHOTOS.length;
     return POSTS.filter(function (p) { return p.category === key; }).length;
   }
   function buildTabs() {
@@ -120,15 +129,11 @@
     CATEGORIES.forEach(function (cat) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'tab';
+      b.className = 'tab' + (cat.key === PHOTOS_KEY ? ' tab-photos' : '');
       b.setAttribute('data-cat', cat.key);
       b.setAttribute('aria-pressed', cat.key === state.category ? 'true' : 'false');
       b.innerHTML = '<span>' + escapeHtml(cat.label) + '</span><span class="count">' + countFor(cat.key) + '</span>';
-      b.addEventListener('click', function () {
-        state.category = cat.key;
-        syncTabs();
-        renderList();
-      });
+      b.addEventListener('click', function () { selectCategory(cat.key); });
       tabsEl.appendChild(b);
     });
   }
@@ -138,12 +143,41 @@
     });
   }
 
-  /* ── 글 목록 ── */
+  /* ── 글/사진 목록 공통 요소 ── */
   var gridEl = $('post-grid');
+  var photoGridEl = $('photo-grid');
   var emptyEl = $('empty-state');
+  var emptyEmojiEl = $('empty-emoji');
+  var emptyTitleEl = $('empty-title');
   var countEl = $('result-count');
   var listTitleEl = $('list-title');
+  var searchInput = $('search-input');
+  var searchClear = $('search-clear');
+  var PLACEHOLDER_POSTS = searchInput ? searchInput.getAttribute('placeholder') || '' : '';
+  var PLACEHOLDER_PHOTOS = '사진 설명으로 찾기 (예: 노을, 창가)';
 
+  function syncPlaceholder() {
+    if (!searchInput) return;
+    searchInput.placeholder = state.category === PHOTOS_KEY ? PLACEHOLDER_PHOTOS : PLACEHOLDER_POSTS;
+  }
+
+  function selectCategory(key) {
+    var wasPhotos = state.category === PHOTOS_KEY;
+    if (wasPhotos !== (key === PHOTOS_KEY)) {
+      state.query = '';
+      searchInput.value = '';
+      syncClear();
+    }
+    state.category = key;
+    syncTabs();
+    syncPlaceholder();
+    renderList();
+    if (key !== PHOTOS_KEY && location.hash === '#photos') {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+
+  /* ── 글 목록 ── */
   function cardHtml(post) {
     return (
       '<article class="post-card">' +
@@ -179,10 +213,68 @@
     });
   }
 
+  /* ── 사진첩 ── */
+  function photoCardHtml(p, i) {
+    var cap = p.caption || '멋진개철의 사진';
+    return (
+      '<article class="photo-card">' +
+        '<button type="button" class="photo-card-btn" data-photo-index="' + i + '" aria-label="사진 크게 보기: ' + escapeHtml(cap) + '">' +
+          '<span class="photo-frame">' +
+            '<img src="' + escapeHtml(p.src) + '" alt="' + escapeHtml(cap) + '" loading="lazy" width="900" height="675">' +
+            '<span class="photo-zoom-badge" aria-hidden="true">⤢</span>' +
+          '</span>' +
+          '<span class="photo-info">' +
+            '<span class="photo-caption">' + escapeHtml(cap) + '</span>' +
+            (p.date ? '<span class="photo-date">' + formatDate(p.date) + '</span>' : '') +
+            '<span class="photo-zoom-hint" aria-hidden="true">누르면 크게 볼 수 있어요</span>' +
+          '</span>' +
+        '</button>' +
+      '</article>'
+    );
+  }
+
+  function filteredPhotos() {
+    var q = normalize(state.query);
+    if (!q) return PHOTOS.slice();
+    return PHOTOS.filter(function (p) {
+      return normalize([p.caption, p.date].join(' ')).indexOf(q) !== -1;
+    });
+  }
+
+  var renderedPhotos = [];
+  var photoIndex = -1;
+
   function renderList() {
-    var list = filteredPosts();
-    gridEl.innerHTML = list.map(cardHtml).join('');
     var hasQuery = state.query.trim() !== '';
+    if (state.category === PHOTOS_KEY) {
+      renderedPhotos = filteredPhotos();
+      photoGridEl.innerHTML = renderedPhotos.map(photoCardHtml).join('');
+      photoGridEl.hidden = renderedPhotos.length === 0;
+      gridEl.hidden = true;
+      gridEl.innerHTML = '';
+
+      if (hasQuery) {
+        listTitleEl.textContent = '📸 사진첩 검색 결과';
+        countEl.textContent = '‘' + state.query.trim() + '’ 검색 결과 ' + renderedPhotos.length + '장';
+      } else {
+        listTitleEl.textContent = '📸 사진첩';
+        countEl.textContent = '사진 ' + renderedPhotos.length + '장 · 사진을 누르면 크게 볼 수 있어요';
+      }
+      emptyEmojiEl.textContent = '📷';
+      emptyTitleEl.textContent = '찾으시는 사진이 없습니다.';
+      emptyEl.hidden = renderedPhotos.length !== 0;
+      return;
+    }
+
+    var list = filteredPosts();
+    renderedPhotos = [];
+    gridEl.innerHTML = list.map(cardHtml).join('');
+    gridEl.hidden = list.length === 0;
+    photoGridEl.hidden = true;
+    photoGridEl.innerHTML = '';
+    emptyEmojiEl.textContent = '🔎';
+    emptyTitleEl.textContent = '찾으시는 글이 없습니다.';
+
     var catLabel = '';
     CATEGORIES.forEach(function (c) { if (c.key === state.category) catLabel = c.label; });
 
@@ -198,12 +290,9 @@
     }
 
     emptyEl.hidden = list.length !== 0;
-    gridEl.hidden = list.length === 0;
   }
 
   /* ── 검색 ── */
-  var searchInput = $('search-input');
-  var searchClear = $('search-clear');
   function syncClear() {
     searchClear.hidden = searchInput.value === '';
   }
@@ -225,7 +314,75 @@
     state.category = 'all';
     syncClear();
     syncTabs();
+    syncPlaceholder();
     renderList();
+    if (location.hash === '#photos') {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  });
+
+  /* ── 사진 크게 보기 창 ── */
+  var photoViewer = $('photo-viewer');
+  var photoViewerImg = $('photo-viewer-img');
+  var photoViewerCaption = $('photo-viewer-caption');
+  var photoViewerDate = $('photo-viewer-date');
+  var photoViewerCount = $('photo-viewer-count');
+  var photoPrev = $('photo-prev');
+  var photoNext = $('photo-next');
+
+  function showPhotoAt(i) {
+    if (!renderedPhotos.length) return;
+    photoIndex = (i + renderedPhotos.length) % renderedPhotos.length;
+    var p = renderedPhotos[photoIndex];
+    photoViewerImg.src = p.src;
+    photoViewerImg.alt = p.caption || '멋진개철의 사진';
+    photoViewerCaption.textContent = p.caption || '';
+    photoViewerDate.textContent = p.date ? formatDate(p.date) : '';
+    photoViewerCount.textContent = (photoIndex + 1) + ' / ' + renderedPhotos.length + '장';
+    var multi = renderedPhotos.length > 1;
+    photoPrev.hidden = !multi;
+    photoNext.hidden = !multi;
+  }
+  function openPhoto(i) {
+    if (!renderedPhotos.length) return;
+    showPhotoAt(i);
+    if (!photoViewer.open) {
+      if (typeof photoViewer.showModal === 'function') photoViewer.showModal();
+      else photoViewer.setAttribute('open', '');
+    }
+    $('photo-viewer-close').focus();
+  }
+  function closePhoto() {
+    if (photoViewer.open) photoViewer.close();
+  }
+  function stepPhoto(delta) {
+    if (!photoViewer.open || renderedPhotos.length < 2) return;
+    showPhotoAt(photoIndex + delta);
+  }
+
+  $('photo-viewer-close').addEventListener('click', closePhoto);
+  photoPrev.addEventListener('click', function () { stepPhoto(-1); });
+  photoNext.addEventListener('click', function () { stepPhoto(1); });
+  photoViewer.addEventListener('click', function (e) {
+    if (e.target === photoViewer) closePhoto();
+  });
+  photoViewer.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepPhoto(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); stepPhoto(1); }
+  });
+  photoViewer.addEventListener('close', function () {
+    photoViewerImg.removeAttribute('src');
+    photoViewerImg.alt = '';
+  });
+  photoGridEl.addEventListener('click', function (e) {
+    var el = e.target;
+    while (el && el !== photoGridEl) {
+      if (el.classList && el.classList.contains('photo-card-btn')) {
+        openPhoto(parseInt(el.getAttribute('data-photo-index'), 10) || 0);
+        return;
+      }
+      el = el.parentElement;
+    }
   });
 
   /* ── 글 읽기 창 ── */
@@ -342,12 +499,28 @@
   $('reader-copy').addEventListener('click', function () { if (currentPost) sharePostUrl(currentPost); });
   $('reader-copy-bottom').addEventListener('click', function () { if (currentPost) sharePostUrl(currentPost); });
 
-  /* ── 주소(#post-아이디)로 글 열기 ── */
+  /* ── 주소(#post-아이디, #photos)로 열기 ── */
+  function scrollToControls() {
+    var controlsEl = $('posts');
+    if (!controlsEl) return;
+    try { controlsEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { controlsEl.scrollIntoView(); }
+  }
+
   function handleHash() {
     var hash = location.hash || '';
     if (hash.indexOf('#post-') === 0) {
       var id = decodeURIComponent(hash.slice(6));
       openPost(id);
+    } else if (hash === '#photos') {
+      state.category = PHOTOS_KEY;
+      state.query = '';
+      searchInput.value = '';
+      syncClear();
+      syncTabs();
+      syncPlaceholder();
+      renderList();
+      scrollToControls();
     } else if (dialog.open) {
       dialog.close();
     }
@@ -360,6 +533,7 @@
 
   /* ── 시작 ── */
   buildTabs();
+  syncPlaceholder();
   renderList();
   applyFontSize(fontSize());
   handleHash();
