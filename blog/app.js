@@ -338,7 +338,7 @@
     photoViewerImg.alt = p.caption || '멋진개철의 사진';
     photoViewerCaption.textContent = p.caption || '';
     photoViewerDate.textContent = p.date ? formatDate(p.date) : '';
-    photoViewerCount.textContent = (photoIndex + 1) + ' / ' + renderedPhotos.length + '장';
+    photoViewerCount.textContent = '전체 ' + renderedPhotos.length + '장 중 ' + (photoIndex + 1) + '번째';
     var multi = renderedPhotos.length > 1;
     photoPrev.hidden = !multi;
     photoNext.hidden = !multi;

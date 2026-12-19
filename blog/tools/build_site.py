@@ -163,6 +163,7 @@ POST_PAGE = """<!DOCTYPE html>
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#1E4D3B">
   <link rel="canonical" href="{url}">
+  <link rel="sitemap" type="application/xml" title="멋진개철의 블로그 사이트맵" href="{sitemap}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="멋진개철의 블로그">
   <meta property="og:title" content="{title}">
@@ -321,6 +322,7 @@ def build_post_page(post: dict, posts: list[dict]) -> str:
         desc=esc(post["excerpt"]),
         keywords=esc(", ".join(keywords_list)),
         url=url,
+        sitemap=SITE + "sitemap.xml",
         image=image,
         image_alt=esc(post["thumbAlt"]),
         date=post["date"],
