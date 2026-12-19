@@ -75,3 +75,6 @@ python3 blog/tools/build_site.py
 ## 배포
 
 `scaling-parakeet` 저장소의 `main` 브랜치를 GitHub Pages(`/`)로 배포하고 있어, `main`에 푸시하면 1~2분 안에 `blog/` 주소에 자동 반영됩니다.
+
+- `app.js`·`styles.css`·`posts.js`·`photos.js`를 고쳤을 때는 `index.html` 끝부분(과 `tools/build_site.py`의 `styles.css`)의 `?v=20261219` 숫자를 새 날짜로 바꾸고 `build_site.py`를 돌리면, 휴대폰에 남아 있던 옛 파일 캐시를 바로 넘길 수 있습니다.
+- 사진첩에 사진만 더할 때는 `photos.js`만 고치면 되고, `build_site.py`는 글을 더할 때만 돌리면 됩니다.
