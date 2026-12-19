@@ -510,9 +510,13 @@
   function handleHash() {
     var hash = location.hash || '';
     if (hash.indexOf('#post-') === 0) {
+      if (photoViewer.open) closePhoto();
       var id = decodeURIComponent(hash.slice(6));
       openPost(id);
     } else if (hash === '#photos') {
+      if (dialog.open) dialog.close();
+      if (photoViewer.open) closePhoto();
+      document.title = BASE_TITLE;
       state.category = PHOTOS_KEY;
       state.query = '';
       searchInput.value = '';
@@ -521,8 +525,9 @@
       syncPlaceholder();
       renderList();
       scrollToControls();
-    } else if (dialog.open) {
-      dialog.close();
+    } else {
+      if (photoViewer.open) closePhoto();
+      if (dialog.open) dialog.close();
     }
   }
   window.addEventListener('hashchange', handleHash);
