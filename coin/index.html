@@ -721,6 +721,62 @@ html, body {
   gap: 10px;
 }
 
+/* 공동 장부 연결 상태 바 */
+.sync-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #FDE68A;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 999px;
+  padding: 6px 12px;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.sync-status[data-state="connected"] { color: #BBF7D0; }
+.sync-status[data-state="error"] { color: #FECACA; }
+
+.sync-refresh-btn {
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sync-refresh-btn:active { transform: scale(0.97); }
+.sync-refresh-btn:disabled { opacity: 0.55; cursor: default; }
+
+.pin-change-btn {
+  margin-top: 6px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 32px;
+}
+
 .hidden { display: none !important; }
 </style>
 </head>
@@ -749,6 +805,10 @@ html, body {
         <span class="vault-stat-label">현재 1코인 시세</span>
         <span class="vault-stat-val" id="statCoinPrice">1,000원</span>
       </div>
+    </div>
+    <div class="sync-bar" aria-live="polite">
+      <span class="sync-status" id="connStatus" data-state="loading">🔄 불러오는 중...</span>
+      <button class="sync-refresh-btn" id="refreshBtn" type="button" onclick="manualRefresh()">↻ 새로고침</button>
     </div>
   </header>
 
@@ -892,16 +952,13 @@ html, body {
 </div>
 
 <script>
-// ========== 저장소 키 설계 (기존 회원/코인 데이터 보존) ==========
-const KEY_CFG = 'ycc_config_v1';
-const KEY_MEM_IDS = 'ycc_member_ids_v1';
-const KEY_MEM_PREFIX = 'ycc_member_v1_';
-const KEY_LOG_IDS = 'ycc_log_ids_v1';
-const KEY_LOG_PREFIX = 'ycc_log_v1_';
-const KEY_SELECTED_MEM = 'ycc_selected_member_session';
-const KEY_V2_MIGRATED = 'ycc_v2_daily2_migrated';
+// ========== 공동 장부 (Google Apps Script + Google Sheets) ==========
+const API_URL = 'https://script.google.com/macros/s/AKfycbwPtCfoMESeDCb8YP8B-uk9tuJLVD1LZbcUskqZ7pP4MW9SXfuLMppwNLpS6Clwp46pSA/exec';
+const KEY_STATE_BACKUP = 'ycc_shared_state_v1';   // 기기 내 임시 백업 (서버 state가 우선)
+const KEY_SELECTED_MEM = 'ycc_selected_member_v1'; // 현재 선택된 회원 ID 기억
 const KEY_ADMIN_UNLOCKED = 'ycc_admin_unlocked_session';
-const KEY_VAULT_BONUS = 'ycc_vault_bonus_v1';
+
+const DEFAULT_CONFIG = { fee: 30000, coinValue: 1000, maxCoins: 150, dailyLimit: 2, adminPin: '0000' };
 
 const PERKS = [
   { id: 'coffee', emoji: '☕', cost: 5,  title: '모임 카페·다과 대접권', desc: '5코인으로 다음 모임 커피 면제 또는 대접받기' },
@@ -930,128 +987,326 @@ function getTodayStr() {
   return `${y}-${m}-${day}`;
 }
 
-function readJSON(key, fallback) {
+function makeTxId() {
+  return `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+}
+
+function clone(obj) {
+  return JSON.parse(JSON.stringify(obj));
+}
+
+// ---------- 기기 내 임시 백업 ----------
+function readBackup() {
   try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
+    const raw = localStorage.getItem(KEY_STATE_BACKUP);
+    return raw ? JSON.parse(raw) : null;
   } catch (e) {
-    return fallback;
+    return null;
   }
 }
 
-function writeJSON(key, val) {
-  localStorage.setItem(key, JSON.stringify(val));
+function saveBackup() {
+  try {
+    if (state) localStorage.setItem(KEY_STATE_BACKUP, JSON.stringify(state));
+  } catch (e) { /* 저장공간이 막힌 경우 무시 */ }
 }
 
-function getConfig() {
-  return readJSON(KEY_CFG, {
-    fee: 30000,
-    coinValue: 1000,
-    maxCoins: 150,
-    dailyLimit: 2,
-    adminPin: '0000'
-  });
+// ---------- state 정규화 ----------
+function normalizeMember(m) {
+  return {
+    id: String(m.id),
+    name: m.name || '회원',
+    paid: Number(m.paid || 0),
+    coins: Number(m.coins || 0),
+    settledCoins: Number(m.settledCoins || 0),
+    solved: Number(m.solved || 0),
+    pin: m.pin == null ? '' : String(m.pin),
+    roundDate: m.roundDate || '',
+    roundDone: Array.isArray(m.roundDone) ? m.roundDone.filter(x => typeof x === 'string') : [],
+    dailyDate: m.dailyDate || '',
+    dailyCount: Number(m.dailyCount || 0)
+  };
 }
 
-function getMemberIds() {
-  return readJSON(KEY_MEM_IDS, []);
-}
-
-function getMembers() {
-  return getMemberIds()
-    .map(id => readJSON(KEY_MEM_PREFIX + id, null))
-    .filter(Boolean);
-}
-
-function saveMember(m) {
-  writeJSON(KEY_MEM_PREFIX + m.id, m);
-}
-
-function getLogs() {
-  const ids = readJSON(KEY_LOG_IDS, []);
-  return ids
-    .map(id => readJSON(KEY_LOG_PREFIX + id, null))
-    .filter(Boolean)
-    .sort((a, b) => b.ts - a.ts);
-}
-
-function appendLog(entry) {
-  const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-  const item = { id, ts: Date.now(), ...entry };
-  writeJSON(KEY_LOG_PREFIX + id, item);
-  const ids = readJSON(KEY_LOG_IDS, []);
-  ids.push(id);
-  writeJSON(KEY_LOG_IDS, ids);
-}
-
-function getDailyCount(memberId) {
-  const key = `ycc_daily_${getTodayStr()}_${memberId}`;
-  return Number(localStorage.getItem(key) || '0');
-}
-
-function incDailyCount(memberId) {
-  const key = `ycc_daily_${getTodayStr()}_${memberId}`;
-  localStorage.setItem(key, String(getDailyCount(memberId) + 1));
-}
-
-function getRoundDone(memberId) {
-  const key = `ycc_round_${getTodayStr()}_${memberId}`;
-  return readJSON(key, []);
-}
-
-function setRoundDone(memberId, arr) {
-  const key = `ycc_round_${getTodayStr()}_${memberId}`;
-  writeJSON(key, arr);
-}
-
-function ensureInitialData() {
-  if (localStorage.getItem(KEY_MEM_IDS) === null) {
-    writeJSON(KEY_CFG, { fee: 30000, coinValue: 1000, dailyLimit: 2 });
-    const initMembers = [
-      { id: 'm_suncheol', name: '김순철', paid: 30000, coins: 0, settledCoins: 0, solved: 0 },
-      { id: 'm_friend2', name: '회원2', paid: 30000, coins: 0, settledCoins: 0, solved: 0 },
-      { id: 'm_friend3', name: '회원3', paid: 30000, coins: 0, settledCoins: 0, solved: 0 },
-      { id: 'm_friend4', name: '회원4', paid: 30000, coins: 0, settledCoins: 0, solved: 0 },
-      { id: 'm_friend5', name: '회원5', paid: 30000, coins: 0, settledCoins: 0, solved: 0 }
-    ];
-    const ids = [];
-    initMembers.forEach(m => {
-      ids.push(m.id);
-      saveMember(m);
-    });
-    writeJSON(KEY_MEM_IDS, ids);
-    appendLog({
+function createDefaultState() {
+  const initMembers = [
+    { id: 'm_suncheol', name: '김순철', paid: 30000, coins: 0, settledCoins: 0, solved: 0, pin: '' },
+    { id: 'm_friend2', name: '회원2', paid: 30000, coins: 0, settledCoins: 0, solved: 0, pin: '' },
+    { id: 'm_friend3', name: '회원3', paid: 30000, coins: 0, settledCoins: 0, solved: 0, pin: '' },
+    { id: 'm_friend4', name: '회원4', paid: 30000, coins: 0, settledCoins: 0, solved: 0, pin: '' },
+    { id: 'm_friend5', name: '회원5', paid: 30000, coins: 0, settledCoins: 0, solved: 0, pin: '' }
+  ].map(normalizeMember);
+  return {
+    version: 2,
+    config: { ...DEFAULT_CONFIG },
+    members: initMembers,
+    txs: [{
+      id: makeTxId(),
+      ts: Date.now(),
       memberId: 'm_suncheol',
       memberName: '모임 개설',
       type: 'join',
       note: '최초 5명 모임 금고 개설 (1인 30,000원 기준)',
       amount: 150000,
       coins: 0
-    });
-  }
-  if (!localStorage.getItem(KEY_V2_MIGRATED)) {
-    const cfg = getConfig();
-    if (cfg.dailyLimit === 1) {
-      cfg.dailyLimit = 2;
-      writeJSON(KEY_CFG, cfg);
+    }],
+    bonusFund: 0,
+    totalIssued: 0,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+function normalizeState(raw) {
+  const s = (raw && typeof raw === 'object') ? raw : {};
+  const base = createDefaultState();
+  const num = (v, fallback) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  };
+  const members = Array.isArray(s.members) ? s.members.filter(m => m && m.id).map(normalizeMember) : base.members;
+  const txs = Array.isArray(s.txs) ? s.txs.filter(t => t && typeof t === 'object').map(t => ({
+    id: String(t.id || makeTxId()),
+    ts: Number(t.ts || 0),
+    memberId: t.memberId || '',
+    memberName: t.memberName || '',
+    type: t.type || 'join',
+    note: t.note || '',
+    amount: Number(t.amount || 0),
+    coins: Number(t.coins || 0)
+  })) : base.txs;
+  const rawCfg = (s.config && typeof s.config === 'object') ? s.config : {};
+  const config = {
+    fee: num(rawCfg.fee, DEFAULT_CONFIG.fee),
+    coinValue: num(rawCfg.coinValue, DEFAULT_CONFIG.coinValue),
+    maxCoins: num(rawCfg.maxCoins, DEFAULT_CONFIG.maxCoins),
+    dailyLimit: num(rawCfg.dailyLimit, DEFAULT_CONFIG.dailyLimit),
+    adminPin: String(rawCfg.adminPin || DEFAULT_CONFIG.adminPin)
+  };
+  const issued = num(s.totalIssued, members.reduce((sum, m) => sum + m.coins + m.settledCoins, 0));
+  return {
+    version: 2,
+    config,
+    members,
+    txs,
+    bonusFund: num(s.bonusFund, 0),
+    totalIssued: issued,
+    updatedAt: s.updatedAt || ''
+  };
+}
+
+// ---------- state 접근자 (서버 state가 유일한 기준) ----------
+let state = createDefaultState();
+let currentMemberId = '';
+try { currentMemberId = localStorage.getItem(KEY_SELECTED_MEM) || ''; } catch (e) {}
+let adminUnlocked = sessionStorage.getItem(KEY_ADMIN_UNLOCKED) === '1';
+let connLoading = false;
+let writeQueue = Promise.resolve();
+let pendingOps = []; // 연결 실패로 아직 전송 못한 요청
+
+function getConfig() { return state ? state.config : { ...DEFAULT_CONFIG }; }
+function getMembers() { return state ? state.members : []; }
+function findMember(id) { return state ? state.members.find(m => m.id === id) : null; }
+function getLogs() { return state ? [...state.txs].sort((a, b) => (b.ts || 0) - (a.ts || 0)) : []; }
+function getBonusFund() { return state ? Number(state.bonusFund || 0) : 0; }
+function getDailyCountOf(m) {
+  return (m && m.dailyDate === getTodayStr()) ? Number(m.dailyCount || 0) : 0;
+}
+function getRoundDoneOf(m) {
+  return (m && m.roundDate === getTodayStr() && Array.isArray(m.roundDone)) ? m.roundDone : [];
+}
+
+// ---------- 연결 상태 표시 ----------
+function setConnStatus(kind, customText) {
+  const texts = {
+    loading: '🔄 불러오는 중...',
+    saving: '🔄 저장 중...',
+    connected: '🟢 공동 장부 연결됨',
+    error: '🔴 연결이 약해요 · 새로고침'
+  };
+  const el = document.getElementById('connStatus');
+  if (!el) return;
+  el.textContent = customText || texts[kind] || '';
+  el.dataset.state = kind;
+}
+
+// ---------- 공동 장부 API ----------
+async function apiGet() {
+  const url = API_URL + (API_URL.includes('?') ? '&' : '?') + '_=' + Date.now();
+  const res = await fetch(url, { method: 'GET', cache: 'no-store', redirect: 'follow' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if (!data || data.ok !== true) throw new Error('공동 장부 응답 오류');
+  return data.state || null;
+}
+
+async function apiPost(payload) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload),
+    redirect: 'follow'
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if (!data || data.ok !== true) throw new Error('공동 장부 저장 오류');
+  return data.state || null;
+}
+
+async function flushPending() {
+  while (pendingOps.length) {
+    const payload = pendingOps[0];
+    const saved = await apiPost(payload);
+    pendingOps.shift();
+    if (saved) {
+      state = normalizeState(saved);
+      saveBackup();
     }
-    localStorage.setItem(KEY_V2_MIGRATED, '1');
   }
 }
 
-let currentMemberId = sessionStorage.getItem(KEY_SELECTED_MEM) || '';
-let adminUnlocked = sessionStorage.getItem(KEY_ADMIN_UNLOCKED) === '1';
+// 페이지 로드·새로고침·투명 장부 탭: 최신 공동 장부 GET
+async function loadFromServer() {
+  if (connLoading) return;
+  connLoading = true;
+  const btn = document.getElementById('refreshBtn');
+  if (btn) btn.disabled = true;
+  setConnStatus('loading');
+  try {
+    if (pendingOps.length) {
+      try { await flushPending(); } catch (e) { console.warn('[공동 장부] 밀린 저장 전송 실패', e); }
+    }
+    let serverState = await apiGet();
+    if (!serverState) {
+      // 시트가 비어 있으면 초기 state로 시트를 채움
+      serverState = await apiPost({ op: 'init_if_empty', state: createDefaultState() });
+    }
+    if (serverState) {
+      state = normalizeState(serverState);
+      saveBackup();
+      if (currentMemberId && !findMember(currentMemberId)) currentMemberId = '';
+      renderAll();
+      setConnStatus('connected');
+    } else {
+      setConnStatus('error');
+    }
+  } catch (e) {
+    console.error('[공동 장부] 불러오기 실패', e);
+    setConnStatus('error');
+  } finally {
+    connLoading = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
+function manualRefresh() {
+  loadFromServer();
+}
+
+// ---------- 쓰기 작업 직렬 처리 ----------
+function enqueue(task) {
+  writeQueue = writeQueue.then(task).catch(err => {
+    console.error('[공동 장부] 작업 처리 오류', err);
+    setConnStatus('error');
+  });
+  return writeQueue;
+}
+
+// 회원 1명만 병합 저장 (sync_member): 도장, 1코인 채굴, 비밀번호 설정/변경, 이름 수정
+function queueMemberSync(memberId, mutateFn, onDone) {
+  return enqueue(async () => {
+    if (pendingOps.length) {
+      try { await flushPending(); } catch (e) { console.warn('[공동 장부] 밀린 저장 전송 실패', e); }
+    }
+    const me = findMember(memberId);
+    if (!me) return;
+    const extra = (mutateFn ? mutateFn(me, state) : null) || {};
+    if (extra.cancelled) return;
+    const newTx = extra.newTx || null;
+    const delta = Number(extra.totalIssuedDelta || 0);
+    if (newTx && !state.txs.some(t => t.id === newTx.id)) state.txs.unshift(newTx);
+    if (delta) state.totalIssued = Number(state.totalIssued || 0) + delta;
+    saveBackup();
+    setConnStatus('saving');
+    renderAll();
+
+    const payload = {
+      op: 'sync_member',
+      member: clone(me),
+      newTx: newTx ? clone(newTx) : null,
+      totalIssuedDelta: delta,
+      state: clone(state)
+    };
+    let ok = true;
+    try {
+      const saved = await apiPost(payload);
+      if (saved) state = normalizeState(saved);
+      saveBackup();
+      setConnStatus('connected');
+      renderAll();
+    } catch (e) {
+      console.error('[공동 장부] 회원 저장 실패', e);
+      ok = false;
+      pendingOps.push(payload);
+      setConnStatus('error');
+    }
+    if (onDone) onDone(ok, extra);
+  });
+}
+
+// 전체 state 저장 (save_full): 특전 교환, 찬조금, 회원 추가·정산·규칙/시세 변경·비번 초기화
+function queueFullSave(mutateFn, onDone) {
+  return enqueue(async () => {
+    setConnStatus('saving');
+    if (pendingOps.length) {
+      try { await flushPending(); } catch (e) { console.warn('[공동 장부] 밀린 저장 전송 실패', e); }
+    }
+    // 저장 직전 최신 공동 장부를 한 번 더 받아와 다른 사람의 변경을 덮어쓰지 않게 함
+    try {
+      const latest = await apiGet();
+      if (latest) state = normalizeState(latest);
+    } catch (e) {
+      console.warn('[공동 장부] 최신 상태 확인 실패 · 기기 상태로 저장 진행', e);
+    }
+    const extra = (mutateFn ? mutateFn(state) : null) || {};
+    if (extra.cancelled) {
+      saveBackup();
+      renderAll();
+      setConnStatus('connected');
+      if (onDone) onDone(true, extra);
+      return;
+    }
+    state.updatedAt = new Date().toISOString();
+    saveBackup();
+    renderAll();
+
+    const payload = { op: 'save_full', state: clone(state) };
+    let ok = true;
+    try {
+      const saved = await apiPost(payload);
+      if (saved) state = normalizeState(saved);
+      saveBackup();
+      setConnStatus('connected');
+      renderAll();
+    } catch (e) {
+      console.error('[공동 장부] 전체 저장 실패', e);
+      ok = false;
+      pendingOps.push(payload);
+      setConnStatus('error');
+    }
+    if (onDone) onDone(ok, extra);
+  });
+}
 
 function finishSelectMember(id) {
   currentMemberId = id;
-  sessionStorage.setItem(KEY_SELECTED_MEM, id);
+  try { localStorage.setItem(KEY_SELECTED_MEM, id); } catch (e) {}
   exitGame();
   renderAll();
 }
 
 function selectMember(id) {
   if (id === currentMemberId) return;
-  const m = readJSON(KEY_MEM_PREFIX + id, null);
+  const m = findMember(id);
   if (!m) return;
 
   // 아직 비밀번호가 없는 회원이면 -> 본인이 4자리 비밀번호 새로 설정
@@ -1073,10 +1328,10 @@ function selectMember(id) {
         document.getElementById('pinSetInput').style.borderColor = 'var(--crimson)';
         return;
       }
-      m.pin = val;
-      saveMember(m);
       document.getElementById('modalBackdrop').classList.add('hidden');
       finishSelectMember(id);
+      // 비밀번호 설정을 공동 장부에 회원 단위로 병합 저장(sync_member)
+      queueMemberSync(id, (mm) => { mm.pin = val; });
     };
     act.appendChild(cancelBtn);
     act.appendChild(okBtn);
@@ -1104,6 +1359,45 @@ function selectMember(id) {
     }
     document.getElementById('modalBackdrop').classList.add('hidden');
     finishSelectMember(id);
+  };
+  act.appendChild(cancelBtn);
+  act.appendChild(okBtn);
+  document.getElementById('modalBackdrop').classList.remove('hidden');
+}
+
+// 본인 4자리 비밀번호 변경 (공동 장부에 sync_member로 저장)
+function changeMyPin() {
+  const me = findMember(currentMemberId);
+  if (!me) {
+    showModal('회원을 선택해 주세요', '먼저 위에서 내 이름을 눌러 들어와 주세요.', [{ label: '확인' }]);
+    return;
+  }
+  document.getElementById('modalTitle').textContent = `🔑 ${me.name} 님 비밀번호 변경`;
+  document.getElementById('modalMsg').innerHTML = `새로운 <strong>숫자 4자리</strong>를 정해 주세요.<br><br><input id="pinChangeInput" class="input-box" type="password" inputmode="numeric" maxlength="4" placeholder="새 비밀번호 4자리" style="text-align:center; font-size:22px; letter-spacing:6px;" /><div id="pinChangeErr" style="color:var(--crimson); font-size:14px; margin-top:6px;"></div>`;
+  const act = document.getElementById('modalActions');
+  act.innerHTML = '';
+  const cancelBtn = document.createElement('button');
+  cancelBtn.className = 'btn-ghost';
+  cancelBtn.textContent = '취소';
+  cancelBtn.onclick = () => document.getElementById('modalBackdrop').classList.add('hidden');
+  const okBtn = document.createElement('button');
+  okBtn.className = 'btn-primary';
+  okBtn.textContent = '바꾸기';
+  okBtn.onclick = () => {
+    const val = (document.getElementById('pinChangeInput').value || '').trim();
+    if (!/^\d{4}$/.test(val)) {
+      document.getElementById('pinChangeErr').textContent = '숫자 4자리만 정할 수 있어요.';
+      return;
+    }
+    document.getElementById('modalBackdrop').classList.add('hidden');
+    queueMemberSync(me.id, (mm) => { mm.pin = val; }, (ok) => {
+      showModal(
+        ok ? '비밀번호 변경 완료' : '기기에 임시 저장했어요',
+        ok ? `${me.name} 님의 새 4자리 비밀번호가 공동 장부에 저장되었습니다.`
+           : '새 비밀번호를 기기에 저장했지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.',
+        [{ label: '확인' }]
+      );
+    });
   };
   act.appendChild(cancelBtn);
   act.appendChild(okBtn);
@@ -1141,13 +1435,14 @@ function showModal(title, msg, buttons) {
 function renderAll() {
   const cfg = getConfig();
   const members = getMembers();
-  if (!currentMemberId || !members.find(m => m.id === currentMemberId)) {
-    currentMemberId = members[0] ? members[0].id : '';
+  if (currentMemberId && !members.find(m => m.id === currentMemberId)) {
+    currentMemberId = '';
   }
 
-  const bonusFund = Number(localStorage.getItem(KEY_VAULT_BONUS) || '0');
+  const bonusFund = getBonusFund();
   const totalFund = members.reduce((s, m) => s + (m.paid || 0), 0) + bonusFund;
-  const totalMinedCoins = members.reduce((s, m) => s + (m.coins || 0) + (m.settledCoins || 0), 0);
+  const minedFromMembers = members.reduce((s, m) => s + (m.coins || 0) + (m.settledCoins || 0), 0);
+  const totalMinedCoins = Math.max(Number(state.totalIssued || 0), minedFromMembers);
   const maxCoins = cfg.maxCoins || 150;
   const remainCoins = Math.max(0, maxCoins - totalMinedCoins);
   const totalSettledWon = members.reduce((s, m) => s + (m.settledCoins || 0) * cfg.coinValue, 0);
@@ -1175,24 +1470,25 @@ function renderAll() {
   // 내 상태 배너 & 10개 진행률
   const me = members.find(m => m.id === currentMemberId);
   const banner = document.getElementById('myStatusBanner');
-  const doneList = me ? getRoundDone(me.id) : [];
+  const doneList = me ? getRoundDoneOf(me) : [];
 
   if (me) {
-    const used = getDailyCount(me.id);
+    const used = getDailyCountOf(me);
     const limit = cfg.dailyLimit;
     const canMine = limit === 0 || used < limit;
     const badge = canMine
       ? `<span class="badge-ok">${limit === 0 ? '연습 모드 · 무제한' : `오늘 코인 도전 (${used}/${limit})`}</span>`
-      : `<span class="badge-wait">오늘 2번 모두 채굴 완료 (${used}/${limit})</span>`;
+      : `<span class="badge-wait">오늘 ${limit}번 모두 채굴 완료 (${used}/${limit})</span>`;
     banner.innerHTML = `
       <div class="my-status-left">
         <div><strong>${escapeHtml(me.name)}</strong> 님의 금고</div>
         <div style="font-size:15px; color:var(--ink-muted);">보유 <strong>${me.coins}코인</strong> (${formatWon(me.coins * cfg.coinValue)}) · 정산 완료 ${me.settledCoins}개</div>
+        <button type="button" class="pin-change-btn" onclick="changeMyPin()">🔑 내 4자리 비밀번호 변경</button>
       </div>
       ${badge}
     `;
   } else {
-    banner.innerHTML = '<div>회원을 먼저 등록해 주세요.</div>';
+    banner.innerHTML = '<div>위에서 <strong>내 이름</strong>을 눌러 4자리 비밀번호로 들어와 주세요.</div>';
   }
 
   document.getElementById('roundProgressText').textContent = `${doneList.length} / 10 완료`;
@@ -1352,32 +1648,41 @@ function switchTab(tab) {
   });
   if (tab !== 'mine') exitGame();
   renderAll();
+  // 투명 장부 탭을 누르면 최신 공동 장부를 GET으로 다시 불러옴
+  if (tab === 'ledger') loadFromServer();
 }
 
 // ========== 모임 관리 기능 ==========
 function addMember() {
   const name = document.getElementById('newMemberName').value.trim();
-  const fee = Number(document.getElementById('newMemberFee').value || 30000);
+  const fee = Math.max(0, Number(document.getElementById('newMemberFee').value || 30000));
   if (!name) {
     showModal('이름을 입력해 주세요', '새로 들어오실 회원분 성함을 적어 주세요.', [{ label: '확인' }]);
     return;
   }
   const id = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
-  const m = { id, name, paid: fee, coins: 0, settledCoins: 0, solved: 0 };
-  saveMember(m);
-  const ids = getMemberIds();
-  ids.push(id);
-  writeJSON(KEY_MEM_IDS, ids);
-  appendLog({ memberId: id, memberName: name, type: 'join', note: `신규 입회 (${formatWon(fee)})`, amount: fee, coins: 0 });
-  document.getElementById('newMemberName').value = '';
-  currentMemberId = id;
-  renderAll();
-  showModal('환영합니다!', `${name} 님이 모임 회원으로 등록되었습니다.`, [{ label: '확인' }]);
+  queueFullSave((s) => {
+    s.members.push(normalizeMember({ id, name, paid: fee, coins: 0, settledCoins: 0, solved: 0, pin: '' }));
+    s.txs.unshift({
+      id: makeTxId(), ts: Date.now(), memberId: id, memberName: name,
+      type: 'join', note: `신규 입회 (${formatWon(fee)})`, amount: fee, coins: 0
+    });
+    currentMemberId = id;
+    try { localStorage.setItem(KEY_SELECTED_MEM, id); } catch (e) {}
+  }, (ok) => {
+    document.getElementById('newMemberName').value = '';
+    showModal(
+      ok ? '환영합니다!' : '기기에 임시 저장했어요',
+      ok ? `${name} 님이 모임 회원으로 등록되었습니다.`
+         : `${name} 님을 기기에 저장했지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.`,
+      [{ label: '확인' }]
+    );
+  });
 }
 
 function settleMember(id) {
   const cfg = getConfig();
-  const m = readJSON(KEY_MEM_PREFIX + id, null);
+  const m = findMember(id);
   if (!m || m.coins <= 0) {
     showModal('정산할 코인이 없어요', '보유 코인이 1개 이상 있어야 정산할 수 있습니다.', [{ label: '확인' }]);
     return;
@@ -1392,19 +1697,20 @@ function settleMember(id) {
         label: '정산 완료',
         cls: 'btn-primary',
         onClick: () => {
-          const cnt = m.coins;
-          m.settledCoins = (m.settledCoins || 0) + cnt;
-          m.coins = 0;
-          saveMember(m);
-          appendLog({
-            memberId: m.id,
-            memberName: m.name,
-            type: 'settle',
-            note: `보상 정산 (${formatWon(won)})`,
-            amount: won,
-            coins: cnt
+          queueFullSave((s) => {
+            const mm = s.members.find(x => x.id === id);
+            if (!mm || mm.coins <= 0) return { cancelled: true };
+            const cnt = mm.coins;
+            const w = cnt * s.config.coinValue;
+            mm.settledCoins = (mm.settledCoins || 0) + cnt;
+            mm.coins = 0;
+            s.txs.unshift({
+              id: makeTxId(), ts: Date.now(), memberId: mm.id, memberName: mm.name,
+              type: 'settle', note: `보상 정산 (${formatWon(w)})`, amount: w, coins: cnt
+            });
+          }, (ok) => {
+            if (!ok) showModal('기기에 임시 저장했어요', '정산 내용을 기기에 저장했지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.', [{ label: '확인' }]);
           });
-          renderAll();
         }
       }
     ]
@@ -1412,7 +1718,7 @@ function settleMember(id) {
 }
 
 function renameMemberPrompt(id) {
-  const m = readJSON(KEY_MEM_PREFIX + id, null);
+  const m = findMember(id);
   if (!m) return;
   document.getElementById('modalTitle').textContent = '회원 이름 고치기';
   document.getElementById('modalMsg').innerHTML = `새 이름을 입력해 주세요.<br><br><input id="renameInput" class="input-box" value="${escapeHtml(m.name)}" />`;
@@ -1427,12 +1733,11 @@ function renameMemberPrompt(id) {
   saveBtn.textContent = '저장';
   saveBtn.onclick = () => {
     const nv = document.getElementById('renameInput').value.trim();
-    if (nv) {
-      m.name = nv;
-      saveMember(m);
-      renderAll();
-    }
     document.getElementById('modalBackdrop').classList.add('hidden');
+    if (!nv) return;
+    queueMemberSync(id, (mm) => { mm.name = nv; }, (ok) => {
+      if (!ok) showModal('기기에 임시 저장했어요', '이름을 기기에 저장했지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.', [{ label: '확인' }]);
+    });
   };
   act.appendChild(cancelBtn);
   act.appendChild(saveBtn);
@@ -1440,16 +1745,25 @@ function renameMemberPrompt(id) {
 }
 
 function resetMemberPin(id) {
-  const m = readJSON(KEY_MEM_PREFIX + id, null);
+  const m = findMember(id);
   if (!m) return;
-  m.pin = '';
-  saveMember(m);
-  renderAll();
-  showModal('비번 초기화 완료', `${m.name} 님의 비밀번호를 지웠습니다. 다음에 이름을 누르실 때 새 4자리를 다시 만드실 수 있어요.`, [{ label: '확인' }]);
+  queueFullSave((s) => {
+    const mm = s.members.find(x => x.id === id);
+    if (!mm) return { cancelled: true };
+    mm.pin = '';
+  }, (ok) => {
+    const nm = findMember(id) || m;
+    showModal(
+      ok ? '비번 초기화 완료' : '기기에 임시 저장했어요',
+      ok ? `${nm.name} 님의 비밀번호를 지웠습니다. 다음에 이름을 누르실 때 새 4자리를 다시 만드실 수 있어요.`
+         : `${nm.name} 님의 비밀번호를 기기에서 지웠지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.`,
+      [{ label: '확인' }]
+    );
+  });
 }
 
 function redeemPerk(perk) {
-  const me = readJSON(KEY_MEM_PREFIX + currentMemberId, null);
+  const me = findMember(currentMemberId);
   if (!me) return;
   if (me.coins < perk.cost) {
     showModal('코인이 조금 부족해요', `${perk.title}은 ${perk.cost}코인이 필요합니다. 현재 ${me.name} 님은 ${me.coins}코인 보유 중이에요.`, [{ label: '확인' }]);
@@ -1464,19 +1778,26 @@ function redeemPerk(perk) {
         label: '교환하기',
         cls: 'btn-primary',
         onClick: () => {
-          me.coins -= perk.cost;
-          me.settledCoins = (me.settledCoins || 0) + perk.cost;
-          saveMember(me);
-          appendLog({
-            memberId: me.id,
-            memberName: me.name,
-            type: 'settle',
-            note: `특전 교환: ${perk.title}`,
-            amount: 0,
-            coins: perk.cost
+          queueFullSave((s) => {
+            const mm = s.members.find(x => x.id === me.id);
+            if (!mm || mm.coins < perk.cost) return { cancelled: true };
+            mm.coins -= perk.cost;
+            mm.settledCoins = (mm.settledCoins || 0) + perk.cost;
+            s.txs.unshift({
+              id: makeTxId(), ts: Date.now(), memberId: mm.id, memberName: mm.name,
+              type: 'settle', note: `특전 교환: ${perk.title}`, amount: 0, coins: perk.cost
+            });
+          }, (ok, outcome) => {
+            if (outcome && outcome.cancelled) {
+              showModal('코인이 조금 부족해요', '그 사이 코인이 바뀌어 교환하지 못했어요. 새로고침 후 다시 확인해 주세요.', [{ label: '확인' }]);
+              return;
+            }
+            if (!ok) {
+              showModal('기기에 임시 저장했어요', '특전 교환 내용을 기기에 저장했지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.', [{ label: '확인' }]);
+              return;
+            }
+            showModal('교환 완료!', `장부에 '${perk.title}' 사용이 기록되었습니다.`, [{ label: '확인' }]);
           });
-          renderAll();
-          showModal('교환 완료!', `장부에 '${perk.title}' 사용이 기록되었습니다.`, [{ label: '확인' }]);
         }
       }
     ]
@@ -1487,19 +1808,20 @@ function addVaultBonus() {
   const sponsor = (document.getElementById('bonusSponsor').value || '').trim() || '모임 찬조금';
   const amt = Math.max(0, Number(document.getElementById('bonusAmount').value || 0));
   if (amt <= 0) return;
-  const cur = Number(localStorage.getItem(KEY_VAULT_BONUS) || '0');
-  localStorage.setItem(KEY_VAULT_BONUS, String(cur + amt));
-  appendLog({
-    memberId: 'bonus',
-    memberName: sponsor,
-    type: 'join',
-    note: `금고 찬조·보너스 적립 (${formatWon(amt)})`,
-    amount: amt,
-    coins: 0
+  queueFullSave((s) => {
+    s.bonusFund = Number(s.bonusFund || 0) + amt;
+    s.txs.unshift({
+      id: makeTxId(), ts: Date.now(), memberId: 'bonus', memberName: sponsor,
+      type: 'join', note: `금고 찬조·보너스 적립 (${formatWon(amt)})`, amount: amt, coins: 0
+    });
+  }, (ok) => {
+    document.getElementById('bonusSponsor').value = '';
+    if (!ok) {
+      showModal('기기에 임시 저장했어요', '찬조금을 기기에 저장했지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.', [{ label: '확인' }]);
+      return;
+    }
+    showModal('적립 완료!', `금고에 ${formatWon(amt)}이 더해졌습니다. 이제 아래 '현재 1코인 시세'도 올려 보실 수 있어요!`, [{ label: '확인' }]);
   });
-  document.getElementById('bonusSponsor').value = '';
-  renderAll();
-  showModal('적립 완료!', `금고에 ${formatWon(amt)}이 더해졌습니다. 이제 아래 '현재 1코인 시세'도 올려 보실 수 있어요!`, [{ label: '확인' }]);
 }
 
 function saveConfig() {
@@ -1508,9 +1830,16 @@ function saveConfig() {
   const maxCoins = Math.max(10, Number(document.getElementById('cfgMaxCoins').value || 150));
   const dailyLimit = Math.max(0, Number(document.getElementById('cfgDailyLimit').value || 0));
   const adminPin = (document.getElementById('cfgAdminPin').value || '0000').trim() || '0000';
-  writeJSON(KEY_CFG, { fee, coinValue, maxCoins, dailyLimit, adminPin });
-  renderAll();
-  showModal('저장 완료', '모임 규칙과 코인 시세가 새 값으로 바뀌었습니다.', [{ label: '확인' }]);
+  queueFullSave((s) => {
+    s.config = { fee, coinValue, maxCoins, dailyLimit, adminPin };
+  }, (ok) => {
+    showModal(
+      ok ? '저장 완료' : '기기에 임시 저장했어요',
+      ok ? '모임 규칙과 코인 시세가 새 값으로 바뀌었습니다.'
+         : '규칙을 기기에 저장했지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.',
+      [{ label: '확인' }]
+    );
+  });
 }
 
 // ========== 문제 풀 ==========
@@ -1579,7 +1908,7 @@ function startGame(type) {
     showModal('회원을 선택해 주세요', '먼저 위에서 도전할 분 이름을 눌러 주세요.', [{ label: '확인' }]);
     return;
   }
-  if (cfg.dailyLimit > 0 && getDailyCount(me.id) >= cfg.dailyLimit) {
+  if (cfg.dailyLimit > 0 && getDailyCountOf(me) >= cfg.dailyLimit) {
     showModal(
       '오늘 코인 채굴은 끝났어요!',
       `${me.name} 님은 오늘 ${cfg.dailyLimit}번 몫을 다 채굴하셨습니다. 내일 다시 도전하시거나, '모임 관리 → 하루 최대 채굴 횟수'를 0으로 바꾸면 연습용으로 계속 하실 수 있어요.`,
@@ -1604,56 +1933,70 @@ function startGame(type) {
 }
 
 function completeTask(taskId, taskLabel, extraNote) {
-  const cfg = getConfig();
-  const me = readJSON(KEY_MEM_PREFIX + currentMemberId, null);
-  if (!me) return;
-
-  let doneList = getRoundDone(me.id);
-  const alreadyDone = doneList.includes(taskId);
-  if (!alreadyDone) {
-    doneList.push(taskId);
-    setRoundDone(me.id, doneList);
-  }
-
+  const memberId = currentMemberId;
+  if (!findMember(memberId)) return;
   exitGame();
 
-  if (doneList.length >= 10) {
-    // 10개 분야 모두 완료 -> 1코인 채굴!
-    me.coins = (me.coins || 0) + 1;
-    me.solved = (me.solved || 0) + 1;
-    saveMember(me);
-    incDailyCount(me.id);
-    setRoundDone(me.id, []); // 다음 라운드(오늘 2번째 도전)를 위해 도장판 초기화
+  // 도장 저장(또는 10개 완성 시 1코인 채굴)을 sync_member로 공동 장부에 병합 저장
+  queueMemberSync(memberId, (me, s) => {
+    const cfg = s.config;
+    const today = getTodayStr();
+    let doneList = (me.roundDate === today && Array.isArray(me.roundDone)) ? [...me.roundDone] : [];
+    const alreadyDone = doneList.includes(taskId);
+    if (!alreadyDone) doneList.push(taskId);
 
-    appendLog({
-      memberId: me.id,
-      memberName: me.name,
-      type: 'mine',
-      note: `10개 분야 모두 완료 · 1코인 채굴`,
-      amount: cfg.coinValue,
-      coins: 1
-    });
-    renderAll();
-    const used = getDailyCount(me.id);
-    const leftMsg = (cfg.dailyLimit === 0 || used < cfg.dailyLimit)
-      ? `오늘 한 번 더 10개 도전하시면 1코인 더 캐실 수 있어요!`
-      : `오늘 하루 채굴 목표(${cfg.dailyLimit}번)를 모두 채우셨습니다!`;
-    showModal(
-      '🪙 1코인 채굴 성공!',
-      `${me.name} 님 축하합니다! 10가지 분야를 모두 통과해 1코인(${formatWon(cfg.coinValue)})이 투명 장부에 쌓였습니다. ${leftMsg}`,
-      [{ label: '장부 보러 가기', cls: 'btn-primary', onClick: () => switchTab('ledger') }, { label: '계속하기', cls: 'btn-ghost' }]
-    );
-  } else {
-    renderAll();
-    const remain = 10 - doneList.length;
-    showModal(
-      `✅ ${taskLabel} 완료!`,
-      alreadyDone
-        ? `이미 완료한 분야를 연습으로 한 번 더 푸셨어요! 남은 ${remain}개 분야를 채우면 1코인이 쌓입니다.`
-        : `${extraNote ? extraNote + ' ' : ''}도장 1개 획득! 이제 남은 ${remain}개 분야를 채우면 1코인(${formatWon(cfg.coinValue)})이 쌓입니다.`,
-      [{ label: '다음 분야 고르기', cls: 'btn-primary' }]
-    );
-  }
+    if (doneList.length >= 10) {
+      // 10개 분야 모두 완료 -> 1코인 채굴!
+      const prevUsed = (me.dailyDate === today) ? Number(me.dailyCount || 0) : 0;
+      me.coins = (me.coins || 0) + 1;
+      me.solved = (me.solved || 0) + 1;
+      me.dailyDate = today;
+      me.dailyCount = prevUsed + 1;
+      me.roundDate = today;
+      me.roundDone = []; // 다음 라운드(오늘 2번째 도전)를 위해 도장판 초기화
+      return {
+        mined: true,
+        alreadyDone,
+        used: prevUsed + 1,
+        totalIssuedDelta: 1,
+        newTx: {
+          id: makeTxId(),
+          ts: Date.now(),
+          memberId: me.id,
+          memberName: me.name,
+          type: 'mine',
+          note: '10개 분야 모두 완료 · 1코인 채굴',
+          amount: cfg.coinValue,
+          coins: 1
+        }
+      };
+    }
+    me.roundDate = today;
+    me.roundDone = doneList;
+    return { mined: false, alreadyDone, remain: 10 - doneList.length };
+  }, (ok, extra) => {
+    const cfg = getConfig();
+    const meNow = findMember(memberId) || {};
+    const failNote = ok ? '' : ' (연결이 약해 기기에 임시 저장했어요. 새로고침을 누르면 다시 보냅니다.)';
+    if (extra.mined) {
+      const leftMsg = (cfg.dailyLimit === 0 || extra.used < cfg.dailyLimit)
+        ? `오늘 한 번 더 10개 도전하시면 1코인 더 캐실 수 있어요!`
+        : `오늘 하루 채굴 목표(${cfg.dailyLimit}번)를 모두 채우셨습니다!`;
+      showModal(
+        '🪙 1코인 채굴 성공!',
+        `${meNow.name || ''} 님 축하합니다! 10가지 분야를 모두 통과해 1코인(${formatWon(cfg.coinValue)})이 투명 장부에 쌓였습니다. ${leftMsg}${failNote}`,
+        [{ label: '장부 보러 가기', cls: 'btn-primary', onClick: () => switchTab('ledger') }, { label: '계속하기', cls: 'btn-ghost' }]
+      );
+    } else {
+      showModal(
+        `✅ ${taskLabel} 완료!`,
+        (extra.alreadyDone
+          ? `이미 완료한 분야를 연습으로 한 번 더 푸셨어요! 남은 ${extra.remain}개 분야를 채우면 1코인이 쌓입니다.`
+          : `${extraNote ? extraNote + ' ' : ''}도장 1개 획득! 이제 남은 ${extra.remain}개 분야를 채우면 1코인(${formatWon(cfg.coinValue)})이 쌓입니다.`) + failNote,
+        [{ label: '다음 분야 고르기', cls: 'btn-primary' }]
+      );
+    }
+  });
 }
 
 // 1) 시장 거스름돈 암산
@@ -1991,8 +2334,14 @@ function initPraiseTask() {
   };
 }
 
-ensureInitialData();
-renderAll();
+(function initApp() {
+  const backup = readBackup();
+  if (backup) state = normalizeState(backup);
+  if (currentMemberId && !findMember(currentMemberId)) currentMemberId = '';
+  renderAll();
+  setConnStatus('loading');
+  loadFromServer();
+})();
 </script>
 </body>
 </html>
