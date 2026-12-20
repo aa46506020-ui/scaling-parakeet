@@ -46,7 +46,7 @@
             sw: b.scrollWidth, cw: b.clientWidth
           }))
         },
-        pools: { proverbs: w.PROVERBS.length, english: w.ENGLISH_QS.length, ai: w.AI_QS.length },
+        pools: { proverbs: w.eval('PROVERBS.length'), english: w.eval('ENGLISH_QS.length'), ai: w.eval('AI_QS.length') },
         conn: q('#connStatus').textContent,
       };
       w.switchTab('chat');
