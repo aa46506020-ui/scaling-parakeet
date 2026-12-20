@@ -654,18 +654,23 @@ html, body {
   border-top: 2px solid var(--border);
   display: flex;
   justify-content: space-around;
-  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  gap: 2px;
+  padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
   z-index: 50;
 }
 
 .nav-btn {
   flex: 1;
+  min-width: 0;
   min-height: 52px;
+  padding: 4px 2px;
   border: none;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -674,6 +679,8 @@ html, body {
   gap: 2px;
   border-radius: 12px;
 }
+
+.nav-btn > span:last-child { white-space: nowrap; }
 
 .nav-btn.active {
   color: var(--gold);
@@ -777,6 +784,134 @@ html, body {
   min-height: 32px;
 }
 
+/* 이야기방 */
+.chat-locked {
+  background: var(--surface-warm);
+  border: 1.5px dashed var(--gold);
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.chat-writer-line {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: var(--emerald);
+}
+
+.chat-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.chat-input-row .input-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.chat-send-btn {
+  min-height: 48px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--gold);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chat-send-btn:active { transform: scale(0.97); }
+
+.quick-cheer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.quick-cheer-btn {
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--gold);
+  background: var(--gold-bg);
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.quick-cheer-btn:active { transform: scale(0.97); }
+
+.chat-count {
+  font-family: "Pretendard", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.chat-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-item:last-child { border-bottom: none; }
+
+.chat-item-body { min-width: 0; flex: 1; }
+
+.chat-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chat-author {
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--gold);
+}
+
+.chat-time {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.chat-text {
+  font-size: 17px;
+  margin-top: 3px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-del-btn {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--crimson);
+  background: var(--crimson-bg);
+  color: var(--crimson);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chat-empty {
+  color: var(--ink-muted);
+  padding: 10px 0;
+}
+
 .hidden { display: none !important; }
 </style>
 </head>
@@ -866,7 +1001,37 @@ html, body {
     </div>
   </main>
 
-  <!-- 탭 3: 모임 관리 -->
+  <!-- 탭 3: 참여자 이야기방 -->
+  <main id="tab-chat" class="hidden">
+    <div class="card">
+      <h2 class="card-title">💬 이야기방</h2>
+      <p class="card-desc">안부·응원·수다를 남기면 모두가 함께 봅니다. (최근 100개까지 보관)</p>
+      <div id="chatLockedNote" class="chat-locked">
+        위에서 <strong>내 이름</strong>을 누르고 <strong>4자리 비밀번호</strong>로 들어오시면 이야기방에 글을 남길 수 있어요.
+      </div>
+      <div id="chatWriteArea" class="hidden">
+        <div class="chat-writer-line"><span id="chatWriterName"></span> 님으로 글 남기는 중</div>
+        <div class="chat-input-row">
+          <input id="chatInput" class="input-box" type="text" maxlength="150" placeholder="안부·응원 한 줄 남겨 주세요" autocomplete="off" />
+          <button type="button" class="chat-send-btn" id="chatSendBtn" onclick="sendChatFromInput()">남기기</button>
+        </div>
+        <div class="quick-cheer-row" id="quickCheerRow">
+          <button type="button" class="quick-cheer-btn" onclick="sendChatQuick('오늘도 화이팅! 💪')">오늘도 화이팅! 💪</button>
+          <button type="button" class="quick-cheer-btn" onclick="sendChatQuick('1코인 채굴 완료! 🪙')">1코인 채굴 완료! 🪙</button>
+          <button type="button" class="quick-cheer-btn" onclick="sendChatQuick('좋은 하루 보내세요 😊')">좋은 하루 보내세요 😊</button>
+          <button type="button" class="quick-cheer-btn" onclick="sendChatQuick('우리 모임 최고! 🎉')">우리 모임 최고! 🎉</button>
+        </div>
+        <p class="card-desc" style="margin:8px 0 0 0; font-size:13.5px;">위 응원 버튼은 누르면 바로 이야기방에 올라가요.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📖 모두의 이야기 <span class="chat-count" id="chatCount"></span></h2>
+      <div id="chatList"></div>
+    </div>
+  </main>
+
+  <!-- 탭 4: 모임 관리 -->
   <main id="tab-admin" class="hidden">
     <div class="card">
       <h2 class="card-title">➕ 새 회원 입회 등록</h2>
@@ -936,6 +1101,9 @@ html, body {
   </button>
   <button class="nav-btn" id="nav-ledger" onclick="switchTab('ledger')">
     <span>🏆</span><span>투명 장부</span>
+  </button>
+  <button class="nav-btn" id="nav-chat" onclick="switchTab('chat')">
+    <span>💬</span><span>이야기방</span>
   </button>
   <button class="nav-btn" id="nav-admin" onclick="switchTab('admin')">
     <span>⚙️</span><span>모임 관리</span>
@@ -1052,6 +1220,7 @@ function createDefaultState() {
     }],
     bonusFund: 0,
     totalIssued: 0,
+    chatMessages: [],
     updatedAt: new Date().toISOString()
   };
 }
@@ -1083,6 +1252,17 @@ function normalizeState(raw) {
     adminPin: String(rawCfg.adminPin || DEFAULT_CONFIG.adminPin)
   };
   const issued = num(s.totalIssued, members.reduce((sum, m) => sum + m.coins + m.settledCoins, 0));
+  // 참여자 이야기방 글 (최근 100개 보관 · 서버 state에 없어도 빈 배열로 안전 초기화)
+  const chatMessages = Array.isArray(s.chatMessages) ? s.chatMessages
+    .filter(c => c && typeof c === 'object' && String(c.text || '').trim())
+    .map(c => ({
+      id: String(c.id || makeTxId()),
+      memberId: c.memberId ? String(c.memberId) : '',
+      author: String(c.author || '회원').slice(0, 30),
+      text: String(c.text || '').trim().slice(0, 150),
+      time: (typeof c.time === 'number') ? new Date(c.time).toISOString() : String(c.time || '')
+    }))
+    .slice(-100) : [];
   return {
     version: 2,
     config,
@@ -1090,6 +1270,7 @@ function normalizeState(raw) {
     txs,
     bonusFund: num(s.bonusFund, 0),
     totalIssued: issued,
+    chatMessages,
     updatedAt: s.updatedAt || ''
   };
 }
@@ -1097,6 +1278,7 @@ function normalizeState(raw) {
 // ---------- state 접근자 (서버 state가 유일한 기준) ----------
 let state = createDefaultState();
 let currentMemberId = '';
+let unlockedMemberId = ''; // 이번 화면에서 4자리 비밀번호로 확인된 회원 (새로고침하면 다시 확인)
 try { currentMemberId = localStorage.getItem(KEY_SELECTED_MEM) || ''; } catch (e) {}
 let adminUnlocked = sessionStorage.getItem(KEY_ADMIN_UNLOCKED) === '1';
 let connLoading = false;
@@ -1184,6 +1366,7 @@ async function loadFromServer() {
       state = normalizeState(serverState);
       saveBackup();
       if (currentMemberId && !findMember(currentMemberId)) currentMemberId = '';
+      if (unlockedMemberId !== currentMemberId) unlockedMemberId = '';
       renderAll();
       setConnStatus('connected');
     } else {
@@ -1299,15 +1482,17 @@ function queueFullSave(mutateFn, onDone) {
 
 function finishSelectMember(id) {
   currentMemberId = id;
+  unlockedMemberId = id;
   try { localStorage.setItem(KEY_SELECTED_MEM, id); } catch (e) {}
   exitGame();
   renderAll();
 }
 
 function selectMember(id) {
-  if (id === currentMemberId) return;
   const m = findMember(id);
   if (!m) return;
+  // 이미 이번 화면에서 비밀번호까지 확인한 본인이면 그대로 둠 (새로고침 뒤에는 다시 확인)
+  if (id === currentMemberId && unlockedMemberId === id) return;
 
   // 아직 비밀번호가 없는 회원이면 -> 본인이 4자리 비밀번호 새로 설정
   if (!m.pin) {
@@ -1438,6 +1623,7 @@ function renderAll() {
   if (currentMemberId && !members.find(m => m.id === currentMemberId)) {
     currentMemberId = '';
   }
+  if (unlockedMemberId !== currentMemberId) unlockedMemberId = '';
 
   const bonusFund = getBonusFund();
   const totalFund = members.reduce((s, m) => s + (m.paid || 0), 0) + bonusFund;
@@ -1609,6 +1795,142 @@ function renderAll() {
   document.getElementById('cfgMaxCoins').value = cfg.maxCoins || 150;
   document.getElementById('cfgDailyLimit').value = cfg.dailyLimit;
   document.getElementById('cfgAdminPin').value = cfg.adminPin || '0000';
+
+  renderChat();
+}
+
+// ========== 참여자 이야기방 ==========
+function formatChatTime(t) {
+  if (!t) return '';
+  const d = new Date(t);
+  if (isNaN(d.getTime())) return '';
+  return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function renderChat() {
+  const me = currentMemberId && unlockedMemberId === currentMemberId ? findMember(currentMemberId) : null;
+  const noteEl = document.getElementById('chatLockedNote');
+  const writeEl = document.getElementById('chatWriteArea');
+  const writerEl = document.getElementById('chatWriterName');
+  if (noteEl && writeEl && writerEl) {
+    noteEl.classList.toggle('hidden', !!me);
+    writeEl.classList.toggle('hidden', !me);
+    if (me) writerEl.textContent = me.name || '';
+  }
+  const list = Array.isArray(state.chatMessages) ? state.chatMessages : [];
+  const countEl = document.getElementById('chatCount');
+  if (countEl) countEl.textContent = list.length ? `(${list.length}개)` : '';
+  const listEl = document.getElementById('chatList');
+  if (!listEl) return;
+  listEl.innerHTML = '';
+  if (!list.length) {
+    const empty = document.createElement('div');
+    empty.className = 'chat-empty';
+    empty.textContent = '아직 이야기방에 글이 없습니다. 첫 안부를 남겨 보세요!';
+    listEl.appendChild(empty);
+    return;
+  }
+  [...list].reverse().forEach(m => {
+    const item = document.createElement('div');
+    item.className = 'chat-item';
+    const body = document.createElement('div');
+    body.className = 'chat-item-body';
+    const head = document.createElement('div');
+    head.className = 'chat-item-head';
+    const author = document.createElement('span');
+    author.className = 'chat-author';
+    author.textContent = m.author || '회원';
+    const time = document.createElement('span');
+    time.className = 'chat-time';
+    time.textContent = formatChatTime(m.time);
+    head.appendChild(author);
+    head.appendChild(time);
+    const txt = document.createElement('div');
+    txt.className = 'chat-text';
+    txt.textContent = m.text || '';
+    body.appendChild(head);
+    body.appendChild(txt);
+    item.appendChild(body);
+    if (adminUnlocked) {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'chat-del-btn';
+      del.textContent = '🗑 삭제';
+      del.onclick = () => deleteChatMessage(m.id);
+      item.appendChild(del);
+    }
+    listEl.appendChild(item);
+  });
+}
+
+// 직렬 큐 안에서 최신 state를 GET → chatMessages에 추가 → save_full 저장 (남의 코인·글 덮어쓰지 않음)
+function queueChatSend(text) {
+  const clean = String(text || '').trim().slice(0, 150);
+  if (!clean) return;
+  const me = currentMemberId && unlockedMemberId === currentMemberId ? findMember(currentMemberId) : null;
+  if (!me) {
+    showModal('본인 확인이 필요해요', '위에서 내 이름을 누르고 4자리 비밀번호로 들어오신 뒤 글을 남겨 주세요.', [{ label: '확인' }]);
+    return;
+  }
+  queueFullSave((s) => {
+    const meNow = s.members.find(x => x.id === me.id) || me;
+    const msg = {
+      id: 'msg_' + makeTxId(),
+      memberId: meNow.id,
+      author: meNow.name,
+      text: clean,
+      time: new Date().toISOString()
+    };
+    const list = Array.isArray(s.chatMessages) ? s.chatMessages : [];
+    list.push(msg);
+    s.chatMessages = list.slice(-100);
+  }, (ok) => {
+    if (!ok) {
+      showModal('기기에 임시 저장했어요', '이야기 글을 기기에 저장했지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.', [{ label: '확인' }]);
+    }
+  });
+}
+
+function sendChatFromInput() {
+  const me = currentMemberId && unlockedMemberId === currentMemberId ? findMember(currentMemberId) : null;
+  if (!me) {
+    showModal('본인 확인이 필요해요', '위에서 내 이름을 누르고 4자리 비밀번호로 들어오신 뒤 글을 남겨 주세요.', [{ label: '확인' }]);
+    return;
+  }
+  const el = document.getElementById('chatInput');
+  const text = (el && el.value ? el.value : '').trim();
+  if (!text) {
+    showModal('한 줄 적어 주세요', '아래 응원 버튼은 누르면 바로 이야기방에 올라가요.', [{ label: '확인' }]);
+    if (el) el.focus();
+    return;
+  }
+  el.value = '';
+  queueChatSend(text);
+}
+
+function sendChatQuick(text) {
+  const me = currentMemberId && unlockedMemberId === currentMemberId ? findMember(currentMemberId) : null;
+  if (!me) {
+    showModal('본인 확인이 필요해요', '위에서 내 이름을 누르고 4자리 비밀번호로 들어오신 뒤 응원 버튼을 눌러 주세요.', [{ label: '확인' }]);
+    return;
+  }
+  queueChatSend(text);
+}
+
+// 관리자 인증 시에만 보이는 작은 삭제 버튼
+function deleteChatMessage(id) {
+  if (!adminUnlocked) return;
+  showModal('이야기 글 삭제', '이 글을 이야기방에서 지울까요? 지운 글은 되돌릴 수 없어요.', [
+    { label: '취소', cls: 'btn-ghost' },
+    { label: '삭제', cls: 'btn-primary', onClick: () => {
+        queueFullSave((s) => {
+          s.chatMessages = (Array.isArray(s.chatMessages) ? s.chatMessages : []).filter(x => x.id !== id);
+        }, (ok) => {
+          if (!ok) showModal('기기에 임시 저장했어요', '서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.', [{ label: '확인' }]);
+        });
+      }
+    }
+  ]);
 }
 
 function switchTab(tab) {
@@ -1642,14 +1964,14 @@ function switchTab(tab) {
     document.getElementById('modalBackdrop').classList.remove('hidden');
     return;
   }
-  ['mine', 'ledger', 'admin'].forEach(t => {
+  ['mine', 'ledger', 'chat', 'admin'].forEach(t => {
     document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
     document.getElementById('nav-' + t).classList.toggle('active', t === tab);
   });
   if (tab !== 'mine') exitGame();
   renderAll();
-  // 투명 장부 탭을 누르면 최신 공동 장부를 GET으로 다시 불러옴
-  if (tab === 'ledger') loadFromServer();
+  // 투명 장부·이야기방 탭을 누르면 최신 공동 장부를 GET으로 다시 불러옴
+  if (tab === 'ledger' || tab === 'chat') loadFromServer();
 }
 
 // ========== 모임 관리 기능 ==========
@@ -1668,6 +1990,7 @@ function addMember() {
       type: 'join', note: `신규 입회 (${formatWon(fee)})`, amount: fee, coins: 0
     });
     currentMemberId = id;
+    unlockedMemberId = id;
     try { localStorage.setItem(KEY_SELECTED_MEM, id); } catch (e) {}
   }, (ok) => {
     document.getElementById('newMemberName').value = '';
@@ -1853,7 +2176,49 @@ const PROVERBS = [
   { q: '청출어람(靑出於藍): 제자가 스승보다 (   )', a: '낫다', opts: ['낫다', '어리다', '빠르다', '멀다'] },
   { q: '일석이조(一石二鳥): 돌 하나 던져 새 (   ) 마리 잡는다', a: '두', opts: ['두', '세', '네', '한'] },
   { q: '고진감래(苦盡甘來): 쓴 것이 다하면 (   ) 것이 온다', a: '단', opts: ['단', '짠', '신', '매운'] },
-  { q: '등잔 밑이 (   )', a: '어둡다', opts: ['어둡다', '밝다', '따뜻하다', '시원하다'] }
+  { q: '등잔 밑이 (   )', a: '어둡다', opts: ['어둡다', '밝다', '따뜻하다', '시원하다'] },
+  { q: '세 살 버릇 여든까지 (   )', a: '간다', opts: ['간다', '온다', '멈춘다', '남는다'] },
+  { q: '열 손가락 깨물어 안 아픈 손가락이 (   )', a: '없다', opts: ['없다', '하나', '많다', '세다'] },
+  { q: '원숭이도 나무에서 (   )', a: '떨어진다', opts: ['떨어진다', '잔다', '운다', '웃는다'] },
+  { q: '꿩 대신 (   )', a: '닭', opts: ['닭', '오리', '참새', '비둘기'] },
+  { q: '개천에서 (   ) 난다', a: '용', opts: ['용', '봉', '호랑이', '구렁이'] },
+  { q: '하늘이 무너져도 (   ) 땅은 있다', a: '솟아날', opts: ['솟아날', '꺼질', '열릴', '오를'] },
+  { q: '우물 안 (   )', a: '개구리', opts: ['개구리', '고양이', '뱀', '물고기'] },
+  { q: '발 없는 말이 (   ) 간다', a: '천 리', opts: ['천 리', '한 걸음', '하루', '백 리'] },
+  { q: '낫 놓고 (   )도 모른다', a: '기역자', opts: ['기역자', '글자', '숫자', '그림'] },
+  { q: '금강산도 (   )', a: '식후경', opts: ['식후경', '아침', '봄', '구경'] },
+  { q: '배보다 (   )이 더 크다', a: '배꼽', opts: ['배꼽', '주머니', '손가락', '어깨'] },
+  { q: '백문이 불여일견(百聞不如一見): 백 번 듣기보다 한 번 (   )이 낫다', a: '보기', opts: ['보기', '듣기', '말하기', '쓰기'] },
+  { q: '유비무환(有備無患): 미리 준비하면 (   )이 없다', a: '걱정', opts: ['걱정', '돈', '시간', '친구'] },
+  { q: '새옹지마(塞翁之馬): 인생의 좋고 나쁨은 미리 (   ) 수 없다', a: '알', opts: ['알', '살', '팔', '믿'] },
+  { q: '오십보백보(五十步百步): 오십 보 도망친 사람이 백 보 도망친 사람을 (   )', a: '웃는다', opts: ['웃는다', '돕는다', '부른다', '기른다'] },
+  { q: '사면초가(四面楚歌): 사방이 모두 (   )의 적', a: '초나라', opts: ['초나라', '한나라', '진나라', '오나라'] },
+  { q: '상부상조(相扶相助): 서로 (   )', a: '돕는다', opts: ['돕는다', '미워한다', '다툰다', '시기한다'] },
+  { q: '일취월장(日就月將): 실력이 날로 달로 (   )', a: '는다', opts: ['는다', '준다', '멈춘다', '잊는다'] },
+  { q: '어부지리(漁父之利): 두 사람이 싸우는 사이 엉뚱한 제삼자가 (   )', a: '이득을 본다', opts: ['이득을 본다', '화를 낸다', '울음을 터뜨린다', '잃어버린다'] },
+  { q: '구사일생(九死一生): 아홉 번 죽을 고비에서 (   ) 살아난다', a: '겨우', opts: ['겨우', '하나도', '전혀', '벌써'] },
+  { q: '천고마비(天高馬肥): 하늘이 높고 말이 살찌는 (   ) 계절', a: '가을', opts: ['가을', '봄', '여름', '겨울'] },
+  { q: '함흥차사(咸興差使): 심부름 보낸 사람이 아무 소식이 (   )', a: '없다', opts: ['없다', '많다', '빠르다', '밝다'] },
+  { q: '동병상련(同病相憐): 같은 (   )을 앓는 사람끼리 서로 불쌍히 여긴다', a: '병', opts: ['병', '꿈', '돈', '나이'] },
+  { q: '이심전심(以心傳心): 말하지 않아도 마음이 서로 (   )', a: '통한다', opts: ['통한다', '다르다', '멀어진다', '닫힌다'] },
+  { q: '감언이설(甘言利說): 남을 꾀는 (   ) 말', a: '달콤한', opts: ['달콤한', '매운', '차가운', '어려운'] },
+  { q: '노심초사(勞心焦思): 속을 태우며 마음을 (   )', a: '졸인다', opts: ['졸인다', '놓는다', '접는다', '비운다'] },
+  { q: '오매불망(寤寐不忘): 자나 깨나 (   ) 못 한다', a: '잊지', opts: ['잊지', '먹지', '자지', '웃지'] },
+  { q: '금상첨화(錦上添花): 비단 위에 꽃을 더한다. 좋은 일에 (   )가 더해진다', a: '좋은 일', opts: ['좋은 일', '바쁜 일', '슬픈 일', '힘든 일'] },
+  { q: '설상가상(雪上加霜): 눈 위에 서리가 내린다. 어려운 일에 (   ) 일이 겹친다', a: '어려운', opts: ['어려운', '기쁜', '놀라운', '쉬운'] },
+  { q: '역지사지(易地思之): 입장을 바꾸어 (   )', a: '생각한다', opts: ['생각한다', '사랑한다', '잊는다', '옮긴다'] },
+  { q: '가화만사성(家和萬事成): (   )이 화목하면 만사가 이룬다', a: '가정', opts: ['가정', '회사', '나라', '도시'] },
+  { q: '근묵자흑(近墨者黑): 먹을 가까이하면 (   )', a: '검어진다', opts: ['검어진다', '맑아진다', '붉어진다', '하얘진다'] },
+  { q: '호랑이도 제 말 하면 (   )', a: '온다', opts: ['온다', '간다', '운다', '잔다'] },
+  { q: '바늘 가는데 (   ) 간다', a: '실', opts: ['실', '가위', '천', '줄'] },
+  { q: '천 리 길도 (   )부터', a: '한 걸음', opts: ['한 걸음', '자동차', '하루', '마음'] },
+  { q: '가랑비에 옷 젖는 줄 (   )', a: '모른다', opts: ['모른다', '안다', '알았다', '잊었다'] },
+  { q: '고생 끝에 (   )이 온다', a: '낙', opts: ['낙', '꿈', '눈', '비'] },
+  { q: '떡 본 김에 (   ) 지낸다', a: '제사', opts: ['제사', '장', '시장', '잔치'] },
+  { q: '우물에 가 (   )을 찾는다', a: '숭늉', opts: ['숭늉', '냉수', '커피', '사이다'] },
+  { q: '남의 떡이 더 (   ) 보인다', a: '커', opts: ['커', '작아', '많아', '달아'] },
+  { q: '고래 싸움에 (   ) 등 터진다', a: '새우', opts: ['새우', '문어', '조개', '멸치'] },
+  { q: '말 한마디에 천 냥 빚도 (   )', a: '갚는다', opts: ['갚는다', '진다', '늘어난다', '잊는다'] }
 ];
 
 const ENGLISH_QS = [
@@ -1864,7 +2229,39 @@ const ENGLISH_QS = [
   { q: '"화장실이 어디예요?"를 영어로 하면?', a: 'Where is the restroom?', opts: ['Where is the restroom?', 'Where is the hotel?', 'How are you?', 'I am hungry'] },
   { q: '반갑게 헤어질 때 "조심히 가세요 / 또 봅시다"는?', a: 'See you again', opts: ['See you again', 'Nice to meet you', 'Good night', 'Take it easy'] },
   { q: '카페에서 "따뜻한 커피 한 잔 주세요" 할 때 "따뜻한"은?', a: 'Hot', opts: ['Hot', 'Iced', 'Small', 'Sweet'] },
-  { q: '"천만에요 / 괜찮습니다"는 영어로?', a: "You're welcome", opts: ["You're welcome", 'I am sorry', 'Thank you', 'Good job'] }
+  { q: '"천만에요 / 괜찮습니다"는 영어로?', a: "You're welcome", opts: ["You're welcome", 'I am sorry', 'Thank you', 'Good job'] },
+  { q: '아침에 만났을 때 "좋은 아침이에요 / 안녕하세요"는?', a: 'Good morning', opts: ['Good morning', 'Good night', 'Good luck', 'Good job'] },
+  { q: '고마움을 표현할 때 "감사합니다"는?', a: 'Thank you', opts: ['Thank you', 'Excuse me', 'I am sorry', 'Goodbye'] },
+  { q: '미안할 때 "미안합니다"는?', a: "I'm sorry", opts: ["I'm sorry", 'Thank you', 'Nice to meet you', 'See you'] },
+  { q: '처음 만난 사람에게 "만나서 반갑습니다"는?', a: 'Nice to meet you', opts: ['Nice to meet you', 'How old are you', 'See you tomorrow', 'Thank you very much'] },
+  { q: '헤어질 때 "안녕히 주무세요(잘 자요)"는?', a: 'Good night', opts: ['Good night', 'Good morning', 'Good afternoon', 'Good luck'] },
+  { q: '"이름이 뭐예요?"는 영어로?', a: 'What is your name?', opts: ['What is your name?', 'Where are you from?', 'How old are you?', 'What time is it?'] },
+  { q: '카페에서 "차가운 아메리카노 한 잔 주세요" 할 때 "차가운"은?', a: 'Iced', opts: ['Iced', 'Hot', 'Sweet', 'Large'] },
+  { q: '식당에서 "두 명이요(2인)"는 영어로?', a: 'For two, please', opts: ['For two, please', 'Two thousand won', 'I am two', 'Two more days'] },
+  { q: '식당에서 "추천 메뉴가 뭐예요?"는?', a: 'What do you recommend?', opts: ['What do you recommend?', 'What time do you open?', 'How many are there?', 'Where is the kitchen?'] },
+  { q: '"카드로 계산할게요"는 영어로?', a: 'By card, please', opts: ['By card, please', 'In cash, please', 'Keep the change', 'No smoking'] },
+  { q: '"영수증 주세요"는 영어로?', a: 'Can I get a receipt?', opts: ['Can I get a receipt?', 'Can I get a menu?', 'Can I get some water?', 'Can I get a taxi?'] },
+  { q: '"포장해 주세요(가지고 갈게요)"는 영어로?', a: 'To go, please', opts: ['To go, please', 'For here, please', 'Sit down, please', 'Come in, please'] },
+  { q: '공항에서 신분증으로 내미는 "여권"은 영어로?', a: 'Passport', opts: ['Passport', 'Menu', 'Ticket', 'Wallet'] },
+  { q: '공항에서 비행기를 타는 곳 "탑승구"는 영어로?', a: 'Gate', opts: ['Gate', 'Window', 'Seat', 'Belt'] },
+  { q: '공항에서 짐을 찾는 곳 "수하물 찾는 곳"은?', a: 'Baggage claim', opts: ['Baggage claim', 'Ticket office', 'Duty free shop', 'Parking lot'] },
+  { q: '택시에서 "호텔로 가 주세요"는?', a: 'To the hotel, please', opts: ['To the hotel, please', 'From the hotel, please', 'The hotel is big', 'I like the hotel'] },
+  { q: '길을 물을 때 "역이 어디예요?"는?', a: 'Where is the station?', opts: ['Where is the station?', 'Where is the hotel?', 'How are you?', 'I am hungry'] },
+  { q: '"여기서 멀어요?"는 영어로?', a: 'Is it far from here?', opts: ['Is it far from here?', 'Is it free today?', 'Is it open now?', 'Is it very big?'] },
+  { q: '길 안내 "오른쪽으로 가세요"는?', a: 'Turn right', opts: ['Turn right', 'Turn left', 'Stop here', 'Come back'] },
+  { q: '"왼쪽"은 영어로?', a: 'Left', opts: ['Left', 'Right', 'Up', 'Down'] },
+  { q: '"곧장 쭉 가세요"는 영어로?', a: 'Go straight', opts: ['Go straight', 'Go back', 'Sit down', 'Stand up'] },
+  { q: '병원에서 "머리가 아파요"는?', a: 'I have a headache', opts: ['I have a headache', 'I have a stomachache', 'I am hungry', 'I am sleepy'] },
+  { q: '"배가 아파요"는 영어로?', a: 'I have a stomachache', opts: ['I have a stomachache', 'I have a headache', 'I am busy', 'I am fine'] },
+  { q: '"약국이 어디예요?"는 영어로?', a: 'Where is the pharmacy?', opts: ['Where is the pharmacy?', 'Where is the bank?', 'Where is the school?', 'Where is the park?'] },
+  { q: '"지금 몇 시예요?"는 영어로?', a: 'What time is it?', opts: ['What time is it?', 'How much is it?', 'Who is it?', 'Where is it?'] },
+  { q: '"오늘 날씨가 좋아요"는?', a: 'The weather is nice today', opts: ['The weather is nice today', 'The weather is bad tomorrow', 'I like snow', 'It is raining hard'] },
+  { q: '(시간이) "얼마나 걸려요?"는?', a: 'How long does it take?', opts: ['How long does it take?', 'How much does it cost?', 'How old are you?', 'How many apples?'] },
+  { q: '"와이파이 비밀번호가 뭐예요?"는?', a: 'What is the Wi-Fi password?', opts: ['What is the Wi-Fi password?', 'What is the room number?', 'What is the menu?', 'What is the price?'] },
+  { q: '"사진 좀 찍어 주세요"는?', a: 'Can you take a photo for me?', opts: ['Can you take a photo for me?', 'Can you bring me water?', 'Can you call a taxi?', 'Can you open the door?'] },
+  { q: '공항에서 "환전소"는 영어로?', a: 'Currency exchange', opts: ['Currency exchange', 'Gift shop', 'Lost and found', 'Information desk'] },
+  { q: '건물에서 "출구"는 영어로?', a: 'Exit', opts: ['Exit', 'Entrance', 'Elevator', 'Stairs'] },
+  { q: '"엘리베이터"는 영어로?', a: 'Elevator', opts: ['Elevator', 'Escalator', 'Staircase', 'Hallway'] }
 ];
 
 const AI_QS = [
@@ -1874,7 +2271,38 @@ const AI_QS = [
   { q: 'AI가 실제로 없는 사실을 마치 진짜인 것처럼 그럴듯하게 지어내 말하는 현상은?', a: '환각(할루시네이션)', opts: ['환각(할루시네이션)', '바이러스', '업데이트', '백업'] },
   { q: '목소리나 글, 사진, 영상을 AI가 새로 만들어 내는 기술을 무엇이라 할까요?', a: '생성형 AI', opts: ['생성형 AI', '계산형 AI', '단순 AI', '저장 AI'] },
   { q: '문자·카톡으로 모르는 링크를 눌러 돈을 빼가는 범죄를 조심해야 합니다. 이 수법은?', a: '스미싱', opts: ['스미싱', '스트리밍', '로밍', '코딩'] },
-  { q: '웹사이트 주소나 정보를 네모난 흑백 무늬로 만들어 카메라로 찍어 여는 것은?', a: 'QR코드', opts: ['QR코드', '바코드', '비밀번호', '아이콘'] }
+  { q: '웹사이트 주소나 정보를 네모난 흑백 무늬로 만들어 카메라로 찍어 여는 것은?', a: 'QR코드', opts: ['QR코드', '바코드', '비밀번호', '아이콘'] },
+  { q: "'챗GPT'를 만든 회사는 어디일까요?", a: '오픈AI', opts: ['오픈AI', '삼성', '네이버', '애플'] },
+  { q: 'AI가 내 말소리를 알아듣는 기술은?', a: '음성 인식', opts: ['음성 인식', '손글씨', '복사', '인쇄'] },
+  { q: '스마트폰 화면을 손가락으로 밀어 넘기는 것은?', a: '스와이프', opts: ['스와이프', '스캔', '새로고침', '복사'] },
+  { q: '두 손가락을 벌려 사진·글씨를 크게 보는 것은?', a: '확대(줌인)', opts: ['확대(줌인)', '축소(줌아웃)', '삭제', '복사'] },
+  { q: '복사한 글자를 다른 곳에 가져다 놓는 것은?', a: '붙여넣기', opts: ['붙여넣기', '지우기', '잘라내기', '저장하기'] },
+  { q: '삼성·안드로이드 폰에서 앱을 내려받는 곳은?', a: '플레이스토어', opts: ['플레이스토어', '블루투스', '캘린더', '갤러리'] },
+  { q: '이어폰 선 없이 무선으로 연결하는 기술은?', a: '블루투스', opts: ['블루투스', '와이파이', '내비게이션', '텔레비전'] },
+  { q: '운전할 때 길을 알려 주는 스마트폰 기능은?', a: '내비게이션', opts: ['내비게이션', '계산기', '달력', '시계'] },
+  { q: '전화로 가족·은행 직원을 사칭해 돈을 요구하는 범죄는?', a: '보이스피싱', opts: ['보이스피싱', '스미싱', '해킹', '로밍'] },
+  { q: '기관을 사칭하며 "안전한 계좌로 돈을 옮기세요"라고 하면?', a: '사기이니 끊고 112에 신고', opts: ['사기이니 끊고 112에 신고', '바로 송금한다', '비밀번호를 알려준다', '계좌번호를 불러준다'] },
+  { q: '모르는 번호로 온 문자 속 인터넷 주소(링크)는?', a: '누르지 말고 지운다', opts: ['누르지 말고 지운다', '바로 누른다', '친구에게 보낸다', '답장한다'] },
+  { q: '식당 입구에서 주문을 받는 무인 기계는?', a: '키오스크', opts: ['키오스크', '복사기', '팩스', '프린터'] },
+  { q: '좋아하는 유튜브 채널의 새 영상을 계속 받아 보려면 누르는 것은?', a: '구독', opts: ['구독', '검색', '댓글', '공유'] },
+  { q: '유튜브에서 보고 싶은 영상을 찾을 때 입력하는 것은?', a: '검색어', opts: ['검색어', '비밀번호', '계좌번호', '전화번호'] },
+  { q: '유튜브 영상 아래에 내 생각을 남기는 칸은?', a: '댓글', opts: ['댓글', '일기', '편지', '숙제'] },
+  { q: 'AI로 진짜처럼 합성한 가짜 얼굴·목소리 영상을 무엇이라 할까요?', a: '딥페이크', opts: ['딥페이크', '슬로모션', '타임랩스', '스크린샷'] },
+  { q: '스마트폰 잠금을 얼굴을 비춰서 푸는 기능은?', a: '얼굴 인식', opts: ['얼굴 인식', '음성 인식', '문자 인식', '통화 인식'] },
+  { q: '소중한 사진이 없어지지 않게 다른 곳에 따로 저장해 두는 것은?', a: '백업', opts: ['백업', '포맷', '삭제', '충전'] },
+  { q: '스마트폰이 느려지거나 멈췄을 때 전원을 껐다 켜는 것은?', a: '재부팅', opts: ['재부팅', '백업', '충전', '복사'] },
+  { q: '앱에 새 기능이 생기도록 새 버전으로 바꾸는 것은?', a: '업데이트', opts: ['업데이트', '초기화', '다운로드', '알림'] },
+  { q: '스마트폰에 깔아서 쓰는 프로그램을 무엇이라 할까요?', a: '앱', opts: ['앱', '칩', '카드', '케이블'] },
+  { q: '남의 컴퓨터·비밀번호를 몰래 빼앗는 것은?', a: '해킹', opts: ['해킹', '로밍', '복사', '충전'] },
+  { q: "'인공지능'을 줄여 부르는 말은?", a: 'AI', opts: ['AI', 'TV', 'GPS', 'USB'] },
+  { q: '말로 시키면 전등·에어컨이 켜지는 집을 무엇이라 할까요?', a: '스마트홈', opts: ['스마트홈', '아파트', '엘리베이터', '우체통'] },
+  { q: '차가 스스로 길을 찾아 달리는 기술은?', a: '자율주행', opts: ['자율주행', '수동운전', '세차', '주차'] },
+  { q: '손목에 차고 걸음 수·심박수를 재는 기기는?', a: '스마트워치', opts: ['스마트워치', '계산기', '라디오', '손전등'] },
+  { q: '외국어를 한국어로 바꿔 주는 AI 앱은?', a: '번역기', opts: ['번역기', '계산기', '달력', '시계'] },
+  { q: '카톡처럼 대화하듯 묻고 답하는 AI 프로그램은?', a: '챗봇', opts: ['챗봇', '로봇청소기', '프린터', '모니터'] },
+  { q: '인터넷으로 물건을 사서 집까지 받아 보는 것은?', a: '온라인 쇼핑', opts: ['온라인 쇼핑', '등기 우편', '현금 인출', '길 안내'] },
+  { q: '휴대폰으로 은행 업무를 보는 것은?', a: '모바일 뱅킹', opts: ['모바일 뱅킹', '홈쇼핑', '음악 듣기', '길 찾기'] },
+  { q: '비밀번호 대신 손가락 지문으로 잠금을 푸는 것은?', a: '지문 인식', opts: ['지문 인식', '음성 인식', '문자 인식', '얼굴 인식'] }
 ];
 
 const COLORS = [
@@ -2341,6 +2769,15 @@ function initPraiseTask() {
   renderAll();
   setConnStatus('loading');
   loadFromServer();
+  const chatInputEl = document.getElementById('chatInput');
+  if (chatInputEl) {
+    chatInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        sendChatFromInput();
+      }
+    });
+  }
 })();
 </script>
 </body>
