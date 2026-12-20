@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>청춘 코인 놀이터 · 두뇌 채굴방</title>
+<style>
+/*
+ * Visual Identity Exploration:
+ * 1. 옛날 마을 금고·놋쇠 동전함 (warm parchment #FBF7EE, brass gold #B45309, deep ink #1C1917)
+ * 2. 모임 회비 통장·장부 (bankbook emerald #065F46, ledger ivory #F8FAFC, stamp crimson #B91C1C)
+ * 3. 상고 주판과 황금 코인 보드 (mahogany wood #78350F, cream beads #FEF3C7, dark slate #1E293B)
+ *
+ * Chosen: 1 + 3 조합 — 따뜻한 한지/금고 바탕(#FBF7EE) 위에 놋쇠 금화(#B45309)와 통장 에메랄드(#065F46)로
+ * 70대 어르신들이 한눈에 숫자와 버튼을 읽고 10가지 두뇌·건강 놀이를 즐기며 코인을 캐는 '모임 금고 & 두뇌 채굴방' 룩.
+ */
+:root {
+  --bg: #FBF7EE;
+  --surface: #FFFFFF;
+  --surface-warm: #FEF9EC;
+  --ink: #1C1917;
+  --ink-muted: #57534E;
+  --border: #E7DEC8;
+  --gold: #B45309;
+  --gold-bright: #D97706;
+  --gold-bg: #FEF3C7;
+  --emerald: #065F46;
+  --emerald-bg: #D1FAE5;
+  --crimson: #B91C1C;
+  --crimson-bg: #FEE2E2;
+  --radius: 18px;
+  --shadow: 0 4px 16px rgba(120, 53, 15, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --surface: #231F1C;
+    --surface-warm: #2C261F;
+    --ink: #FAF6F0;
+    --ink-muted: #C7BEB4;
+    --border: #3D352E;
+    --gold: #F59E0B;
+    --gold-bright: #FBBF24;
+    --gold-bg: #3B2B13;
+    --emerald: #34D399;
+    --emerald-bg: #123328;
+    --crimson: #F87171;
+    --crimson-bg: #3D1A1A;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.app-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px 16px calc(92px + env(safe-area-inset-bottom));
+}
+
+/* 상단 금고 헤더 */
+.hero-vault {
+  background: linear-gradient(135deg, #451A03 0%, #78350F 55%, #B45309 100%);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero-title {
+  font-family: "Jua", "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 26px;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.3px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+}
+
+.hero-coin-img {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.vault-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.vault-stat-box {
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 12px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.vault-stat-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  display: block;
+}
+
+.vault-stat-val {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 20px;
+  color: #FDE68A;
+  display: block;
+  margin-top: 2px;
+}
+
+/* 회원 선택 바 */
+.member-bar {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.member-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.member-bar-title {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.member-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.member-chip {
+  min-height: 46px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.1s;
+}
+
+.member-chip:active { transform: scale(0.97); }
+
+.member-chip.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #FFFFFF;
+}
+
+.member-chip-coin {
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* 내 상태 배너 */
+.my-status {
+  background: var(--surface-warm);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.my-status-left strong {
+  font-size: 19px;
+  color: var(--gold);
+}
+
+.badge-ok {
+  background: var(--emerald-bg);
+  color: var(--emerald);
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.badge-wait {
+  background: var(--gold-bg);
+  color: var(--gold);
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+/* 진행 막대 */
+.round-bar-wrap {
+  background: var(--surface-warm);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.round-bar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.round-track {
+  width: 100%;
+  height: 14px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.round-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--emerald));
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+/* 섹션 카드 */
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.card-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 21px;
+  margin: 0 0 6px 0;
+}
+
+.card-desc {
+  color: var(--ink-muted);
+  font-size: 15px;
+  margin: 0 0 14px 0;
+}
+
+/* 게임 목록 그리드 */
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 600px) {
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.game-btn {
+  width: 100%;
+  min-height: 78px;
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: border-color 0.15s, transform 0.1s;
+}
+
+.game-btn:hover { border-color: var(--gold); }
+.game-btn:active { transform: scale(0.98); }
+
+.game-btn.done {
+  background: var(--emerald-bg);
+  border-color: var(--emerald);
+}
+
+.game-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.game-emoji {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.game-name {
+  font-size: 17px;
+  font-weight: 700;
+  display: block;
+}
+
+.game-sub {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  display: block;
+  margin-top: 2px;
+}
+
+.done-pill {
+  background: var(--emerald);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* 게임 플레이 영역 */
+.play-box {
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  box-shadow: var(--shadow);
+}
+
+.play-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 8px;
+}
+
+.play-progress {
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.btn-ghost {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.question-box {
+  background: var(--surface-warm);
+  border-radius: 16px;
+  padding: 20px 16px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.question-main {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.45;
+  margin: 0;
+  word-break: keep-all;
+}
+
+.question-hint {
+  font-size: 15px;
+  color: var(--ink-muted);
+  margin: 8px 0 0 0;
+}
+
+.options-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .options-col.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.opt-btn {
+  min-height: 54px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.opt-btn:active { transform: scale(0.98); }
+.opt-btn.correct { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+.opt-btn.wrong { background: var(--crimson-bg); border-color: var(--crimson); color: var(--crimson); }
+
+/* 짝 맞추기 보드 */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mem-card {
+  aspect-ratio: 1 / 1;
+  min-height: 62px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--gold-bg);
+  font-size: 28px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+}
+
+.mem-card.open, .mem-card.matched {
+  background: var(--surface);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+
+.mem-card.matched {
+  background: var(--emerald-bg);
+  border-color: var(--emerald);
+}
+
+/* 1~16 순서대로 톡톡 */
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.num-cell {
+  min-height: 60px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.num-cell.done {
+  background: var(--emerald-bg);
+  border-color: var(--emerald);
+  color: var(--emerald);
+  opacity: 0.45;
+}
+
+/* 웃기 버튼 */
+.laugh-big-btn {
+  width: 100%;
+  min-height: 110px;
+  border-radius: 22px;
+  border: 3px solid var(--gold);
+  background: var(--gold-bg);
+  color: var(--gold);
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 28px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.laugh-big-btn:active { transform: scale(0.96); }
+
+/* 순위표 & 장부 */
+.rank-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+
+.rank-row:last-child { border-bottom: none; }
+
+.rank-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rank-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gold-bg);
+  color: var(--gold);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rank-num.top1 { background: var(--gold); color: #FFFFFF; }
+
+.rank-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.rank-meta {
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+.rank-right {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.rank-coins {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.rank-won {
+  font-size: 14px;
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.log-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.log-item:last-child { border-bottom: none; }
+
+/* 입력 폼 & 버튼 */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.form-row label {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.input-box {
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 17px;
+  width: 100%;
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  border: none;
+  background: var(--gold);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-emerald {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: none;
+  background: var(--emerald);
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 하단 탭바 */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 2px solid var(--border);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  z-index: 50;
+}
+
+.nav-btn {
+  flex: 1;
+  min-height: 52px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border-radius: 12px;
+}
+
+.nav-btn.active {
+  color: var(--gold);
+  background: var(--gold-bg);
+}
+
+/* 인앱 알림/확인 모달 */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-box {
+  background: var(--surface);
+  border: 2px solid var(--gold);
+  border-radius: 22px;
+  padding: 24px 20px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.modal-title {
+  font-family: "Jua", "Pretendard", sans-serif;
+  font-size: 24px;
+  margin: 0 0 8px 0;
+}
+
+.modal-msg {
+  font-size: 17px;
+  color: var(--ink-muted);
+  margin: 0 0 18px 0;
+  word-break: keep-all;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="app-wrap">
+  <!-- 상단 모임 금고 현황판 -->
+  <header class="hero-vault">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">청춘 코인 놀이터</h1>
+        <p class="hero-sub">10가지 두뇌·건강 놀이를 다 채우면 황금 코인 1개! (모의 연습 중)</p>
+      </div>
+      <img class="hero-coin-img" src="coin-stack.png" alt="코인" />
+    </div>
+    <div class="vault-stats">
+      <div class="vault-stat-box">
+        <span class="vault-stat-label">모임 총 금고</span>
+        <span class="vault-stat-val" id="statTotalFund">0원</span>
+      </div>
+      <div class="vault-stat-box">
+        <span class="vault-stat-label">남은 발행 코인</span>
+        <span class="vault-stat-val" id="statTotalCoins">150 / 150</span>
+      </div>
+      <div class="vault-stat-box">
+        <span class="vault-stat-label">현재 1코인 시세</span>
+        <span class="vault-stat-val" id="statCoinPrice">1,000원</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 참여자 선택 바 -->
+  <section class="member-bar" aria-label="내 이름 선택">
+    <div class="member-bar-head">
+      <span class="member-bar-title">👤 지금 도전할 분을 눌러 주세요</span>
+      <span style="font-size:14px; color:var(--ink-muted);" id="memberCountText">0명 참여 중</span>
+    </div>
+    <div class="member-chips" id="memberChips"></div>
+  </section>
+
+  <!-- 탭 1: 두뇌 게임 & 코인 채굴 -->
+  <main id="tab-mine">
+    <div class="my-status" id="myStatusBanner"></div>
+
+    <div id="gameMenuArea" class="card">
+      <h2 class="card-title">⛏️ 10가지 채굴 도전 코스</h2>
+      <p class="card-desc">아래 10가지 분야를 모두 완료하면 <strong id="rewardDescText">1코인 (1,000원)</strong>이 쌓여요! (하루 최대 <strong id="dailyLimitText">2번</strong>)</p>
+
+      <div class="round-bar-wrap">
+        <div class="round-bar-top">
+          <span>이번 코인 진행률</span>
+          <span id="roundProgressText" style="color:var(--gold);">0 / 10 완료</span>
+        </div>
+        <div class="round-track">
+          <div class="round-fill" id="roundProgressFill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="game-grid" id="gameGrid"></div>
+    </div>
+
+    <div id="gamePlayArea" class="play-box hidden"></div>
+  </main>
+
+  <!-- 탭 2: 투명 코인 장부 -->
+  <main id="tab-ledger" class="hidden">
+    <div class="card">
+      <h2 class="card-title">🎁 코인 특전 교환소 (가치 올리기!)</h2>
+      <p class="card-desc">현금 대신 모임 특전으로 바꾸면 코인 가치가 더 커져요!</p>
+      <div class="game-grid" id="perkGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🏆 회원별 코인 순위표</h2>
+      <p class="card-desc">누가 몇 코인을 캤는지 모든 입회자가 똑같이 볼 수 있어요.</p>
+      <div id="rankList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📒 실시간 금고 장부 내역</h2>
+      <p class="card-desc">입회비 입금, 찬조금, 코인 채굴, 특전 교환 기록이 모두 남습니다.</p>
+      <div id="logList"></div>
+    </div>
+  </main>
+
+  <!-- 탭 3: 모임 관리 -->
+  <main id="tab-admin" class="hidden">
+    <div class="card">
+      <h2 class="card-title">➕ 새 회원 입회 등록</h2>
+      <p class="card-desc">5명 이상 모임 친구들을 등록해 주세요. 기본 입회비는 30,000원입니다.</p>
+      <div class="form-row">
+        <label for="newMemberName">회원 이름</label>
+        <input id="newMemberName" class="input-box" type="text" placeholder="예: 홍길동" />
+      </div>
+      <div class="form-row">
+        <label for="newMemberFee">입회비 (원)</label>
+        <input id="newMemberFee" class="input-box" type="number" value="30000" />
+      </div>
+      <button class="btn-primary" onclick="addMember()">회원으로 등록하고 입회비 적립하기</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">💰 회원별 보상 정산(인출) 및 관리</h2>
+      <p class="card-desc">모임 날 코인을 현금이나 커피·회식비로 바꿔 줄 때 정산 버튼을 누르세요.</p>
+      <div id="adminMemberList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">💎 금고에 찬조금·보너스 넣기</h2>
+      <p class="card-desc">누군가 찬조금을 내거나 이자·벌금이 쌓이면 금고가 커져서 코인 가치를 올릴 수 있어요.</p>
+      <div class="form-row">
+        <label for="bonusSponsor">낸 분 / 사유</label>
+        <input id="bonusSponsor" class="input-box" type="text" placeholder="예: 김순철 찬조금 / 모임 벌금" />
+      </div>
+      <div class="form-row">
+        <label for="bonusAmount">금액 (원)</label>
+        <input id="bonusAmount" class="input-box" type="number" value="10000" />
+      </div>
+      <button class="btn-primary" onclick="addVaultBonus()">금고에 찬조금 적립하기</button>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">⚙️ 모임 규칙 · 코인 시세 설정</h2>
+      <div class="form-row">
+        <label for="cfgFee">기본 입회비 (원)</label>
+        <input id="cfgFee" class="input-box" type="number" />
+      </div>
+      <div class="form-row">
+        <label for="cfgCoinVal">현재 1코인 시세/가치 (원 · 올리면 바로 반영)</label>
+        <input id="cfgCoinVal" class="input-box" type="number" />
+      </div>
+      <div class="form-row">
+        <label for="cfgMaxCoins">총 발행 코인 한도 (개 · 희소성 유지)</label>
+        <input id="cfgMaxCoins" class="input-box" type="number" />
+      </div>
+      <div class="form-row">
+        <label for="cfgDailyLimit">하루 최대 채굴 횟수 (기본 2번 · 0이면 무제한)</label>
+        <input id="cfgDailyLimit" class="input-box" type="number" />
+      </div>
+      <div class="form-row">
+        <label for="cfgAdminPin">관리자(순철 님) 비밀번호 (기본 0000)</label>
+        <input id="cfgAdminPin" class="input-box" type="text" maxlength="6" />
+      </div>
+      <button class="btn-primary" onclick="saveConfig()">규칙 저장하기</button>
+    </div>
+  </main>
+</div>
+
+<!-- 하단 탭 내비게이션 -->
+<nav class="bottom-nav" aria-label="화면 이동">
+  <button class="nav-btn active" id="nav-mine" onclick="switchTab('mine')">
+    <span>⛏️</span><span>코인 채굴</span>
+  </button>
+  <button class="nav-btn" id="nav-ledger" onclick="switchTab('ledger')">
+    <span>🏆</span><span>투명 장부</span>
+  </button>
+  <button class="nav-btn" id="nav-admin" onclick="switchTab('admin')">
+    <span>⚙️</span><span>모임 관리</span>
+  </button>
+</nav>
+
+<!-- 인앱 모달 -->
+<div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3 class="modal-title" id="modalTitle">알림</h3>
+    <p class="modal-msg" id="modalMsg"></p>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+// ========== 저장소 키 설계 (기존 회원/코인 데이터 보존) ==========
+const KEY_CFG = 'ycc_config_v1';
+const KEY_MEM_IDS = 'ycc_member_ids_v1';
+const KEY_MEM_PREFIX = 'ycc_member_v1_';
+const KEY_LOG_IDS = 'ycc_log_ids_v1';
+const KEY_LOG_PREFIX = 'ycc_log_v1_';
+const KEY_SELECTED_MEM = 'ycc_selected_member_session';
+const KEY_V2_MIGRATED = 'ycc_v2_daily2_migrated';
+const KEY_ADMIN_UNLOCKED = 'ycc_admin_unlocked_session';
+const KEY_VAULT_BONUS = 'ycc_vault_bonus_v1';
+
+const PERKS = [
+  { id: 'coffee', emoji: '☕', cost: 5,  title: '모임 카페·다과 대접권', desc: '5코인으로 다음 모임 커피 면제 또는 대접받기' },
+  { id: 'gift',   emoji: '🎁', cost: 10, title: '모임 특별 선물·우대권', desc: '10코인으로 모임 작은 선물 교환 (1.2배 가치)' },
+  { id: 'feeoff', emoji: '🎟️', cost: 15, title: '다음 모임 회비 2만원 할인', desc: '15코인을 모으면 20,000원 어치로 우대!' }
+];
+
+const TASK_LIST = [
+  { id: 'market',   emoji: '🧮', name: '시장 거스름돈 암산', sub: '물건값 계산 · 3문제' },
+  { id: 'color',    emoji: '🎨', name: '글자 색깔 맞히기', sub: '글자 뜻에 속지 않기 · 5문제' },
+  { id: 'proverb',  emoji: '📜', name: '옛 속담·사자성어', sub: '빈칸 알맞게 채우기 · 4문제' },
+  { id: 'memory',   emoji: '🃏', name: '기억력 짝 맞추기', sub: '12장 카드 같은 그림 찾기' },
+  { id: 'numbers',  emoji: '🔢', name: '1부터 16까지 톡톡!', sub: '순서대로 빠르게 누르기' },
+  { id: 'english',  emoji: '🗣️', name: '생활 영어 퀴즈', sub: '여행·일상 필수 영어 · 3문제' },
+  { id: 'ai',       emoji: '🤖', name: 'AI 용어 퀴즈', sub: '요즘 뜨는 AI 상식 · 3문제' },
+  { id: 'exercise', emoji: '🏃', name: '양심 건강 운동 실천', sub: '오늘 몸 움직였는지 체크!' },
+  { id: 'laugh',    emoji: '😆', name: '소리 내어 열 번 웃기', sub: '하하하! 10번 크게 웃기' },
+  { id: 'praise',   emoji: '💐', name: '하루 한 번 남 칭찬하기', sub: '오늘 누군가 칭찬하고 적기' }
+];
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function readJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function writeJSON(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+
+function getConfig() {
+  return readJSON(KEY_CFG, {
+    fee: 30000,
+    coinValue: 1000,
+    maxCoins: 150,
+    dailyLimit: 2,
+    adminPin: '0000'
+  });
+}
+
+function getMemberIds() {
+  return readJSON(KEY_MEM_IDS, []);
+}
+
+function getMembers() {
+  return getMemberIds()
+    .map(id => readJSON(KEY_MEM_PREFIX + id, null))
+    .filter(Boolean);
+}
+
+function saveMember(m) {
+  writeJSON(KEY_MEM_PREFIX + m.id, m);
+}
+
+function getLogs() {
+  const ids = readJSON(KEY_LOG_IDS, []);
+  return ids
+    .map(id => readJSON(KEY_LOG_PREFIX + id, null))
+    .filter(Boolean)
+    .sort((a, b) => b.ts - a.ts);
+}
+
+function appendLog(entry) {
+  const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  const item = { id, ts: Date.now(), ...entry };
+  writeJSON(KEY_LOG_PREFIX + id, item);
+  const ids = readJSON(KEY_LOG_IDS, []);
+  ids.push(id);
+  writeJSON(KEY_LOG_IDS, ids);
+}
+
+function getDailyCount(memberId) {
+  const key = `ycc_daily_${getTodayStr()}_${memberId}`;
+  return Number(localStorage.getItem(key) || '0');
+}
+
+function incDailyCount(memberId) {
+  const key = `ycc_daily_${getTodayStr()}_${memberId}`;
+  localStorage.setItem(key, String(getDailyCount(memberId) + 1));
+}
+
+function getRoundDone(memberId) {
+  const key = `ycc_round_${getTodayStr()}_${memberId}`;
+  return readJSON(key, []);
+}
+
+function setRoundDone(memberId, arr) {
+  const key = `ycc_round_${getTodayStr()}_${memberId}`;
+  writeJSON(key, arr);
+}
+
+function ensureInitialData() {
+  if (localStorage.getItem(KEY_MEM_IDS) === null) {
+    writeJSON(KEY_CFG, { fee: 30000, coinValue: 1000, dailyLimit: 2 });
+    const initMembers = [
+      { id: 'm_suncheol', name: '김순철', paid: 30000, coins: 0, settledCoins: 0, solved: 0 },
+      { id: 'm_friend2', name: '회원2', paid: 30000, coins: 0, settledCoins: 0, solved: 0 },
+      { id: 'm_friend3', name: '회원3', paid: 30000, coins: 0, settledCoins: 0, solved: 0 },
+      { id: 'm_friend4', name: '회원4', paid: 30000, coins: 0, settledCoins: 0, solved: 0 },
+      { id: 'm_friend5', name: '회원5', paid: 30000, coins: 0, settledCoins: 0, solved: 0 }
+    ];
+    const ids = [];
+    initMembers.forEach(m => {
+      ids.push(m.id);
+      saveMember(m);
+    });
+    writeJSON(KEY_MEM_IDS, ids);
+    appendLog({
+      memberId: 'm_suncheol',
+      memberName: '모임 개설',
+      type: 'join',
+      note: '최초 5명 모임 금고 개설 (1인 30,000원 기준)',
+      amount: 150000,
+      coins: 0
+    });
+  }
+  if (!localStorage.getItem(KEY_V2_MIGRATED)) {
+    const cfg = getConfig();
+    if (cfg.dailyLimit === 1) {
+      cfg.dailyLimit = 2;
+      writeJSON(KEY_CFG, cfg);
+    }
+    localStorage.setItem(KEY_V2_MIGRATED, '1');
+  }
+}
+
+let currentMemberId = sessionStorage.getItem(KEY_SELECTED_MEM) || '';
+let adminUnlocked = sessionStorage.getItem(KEY_ADMIN_UNLOCKED) === '1';
+
+function finishSelectMember(id) {
+  currentMemberId = id;
+  sessionStorage.setItem(KEY_SELECTED_MEM, id);
+  exitGame();
+  renderAll();
+}
+
+function selectMember(id) {
+  if (id === currentMemberId) return;
+  const m = readJSON(KEY_MEM_PREFIX + id, null);
+  if (!m) return;
+
+  // 아직 비밀번호가 없는 회원이면 -> 본인이 4자리 비밀번호 새로 설정
+  if (!m.pin) {
+    document.getElementById('modalTitle').textContent = `🔒 ${m.name} 님 비밀번호 만들기`;
+    document.getElementById('modalMsg').innerHTML = `남이 내 이름으로 들어오지 못하게 <strong>숫자 4자리</strong>를 정해 주세요.<br><br><input id="pinSetInput" class="input-box" type="password" inputmode="numeric" maxlength="4" placeholder="숫자 4자리 (예: 1234)" style="text-align:center; font-size:22px; letter-spacing:6px;" />`;
+    const act = document.getElementById('modalActions');
+    act.innerHTML = '';
+    const cancelBtn = document.createElement('button');
+    cancelBtn.className = 'btn-ghost';
+    cancelBtn.textContent = '취소';
+    cancelBtn.onclick = () => document.getElementById('modalBackdrop').classList.add('hidden');
+    const okBtn = document.createElement('button');
+    okBtn.className = 'btn-primary';
+    okBtn.textContent = '설정하고 입장';
+    okBtn.onclick = () => {
+      const val = (document.getElementById('pinSetInput').value || '').trim();
+      if (!/^\d{4}$/.test(val)) {
+        document.getElementById('pinSetInput').style.borderColor = 'var(--crimson)';
+        return;
+      }
+      m.pin = val;
+      saveMember(m);
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      finishSelectMember(id);
+    };
+    act.appendChild(cancelBtn);
+    act.appendChild(okBtn);
+    document.getElementById('modalBackdrop').classList.remove('hidden');
+    return;
+  }
+
+  // 이미 비밀번호가 설정된 회원이면 -> 4자리 확인
+  document.getElementById('modalTitle').textContent = `🔑 ${m.name} 님 비밀번호 입력`;
+  document.getElementById('modalMsg').innerHTML = `본인 확인을 위해 <strong>4자리 비밀번호</strong>를 눌러 주세요.<br><br><input id="pinCheckInput" class="input-box" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center; font-size:22px; letter-spacing:6px;" /><div id="pinErrText" style="color:var(--crimson); font-size:14px; margin-top:6px;"></div>`;
+  const act = document.getElementById('modalActions');
+  act.innerHTML = '';
+  const cancelBtn = document.createElement('button');
+  cancelBtn.className = 'btn-ghost';
+  cancelBtn.textContent = '취소';
+  cancelBtn.onclick = () => document.getElementById('modalBackdrop').classList.add('hidden');
+  const okBtn = document.createElement('button');
+  okBtn.className = 'btn-primary';
+  okBtn.textContent = '입장하기';
+  okBtn.onclick = () => {
+    const val = (document.getElementById('pinCheckInput').value || '').trim();
+    if (val !== m.pin) {
+      document.getElementById('pinErrText').textContent = '비밀번호가 틀렸어요. 잊으셨으면 관리자(순철 님)에게 물어보세요!';
+      return;
+    }
+    document.getElementById('modalBackdrop').classList.add('hidden');
+    finishSelectMember(id);
+  };
+  act.appendChild(cancelBtn);
+  act.appendChild(okBtn);
+  document.getElementById('modalBackdrop').classList.remove('hidden');
+}
+
+function formatWon(n) {
+  return Number(n).toLocaleString('ko-KR') + '원';
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ========== 모달 ==========
+function showModal(title, msg, buttons) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMsg').textContent = msg;
+  const act = document.getElementById('modalActions');
+  act.innerHTML = '';
+  buttons.forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = b.cls || 'btn-primary';
+    btn.textContent = b.label;
+    btn.onclick = () => {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      if (b.onClick) b.onClick();
+    };
+    act.appendChild(btn);
+  });
+  document.getElementById('modalBackdrop').classList.remove('hidden');
+}
+
+// ========== 화면 렌더링 ==========
+function renderAll() {
+  const cfg = getConfig();
+  const members = getMembers();
+  if (!currentMemberId || !members.find(m => m.id === currentMemberId)) {
+    currentMemberId = members[0] ? members[0].id : '';
+  }
+
+  const bonusFund = Number(localStorage.getItem(KEY_VAULT_BONUS) || '0');
+  const totalFund = members.reduce((s, m) => s + (m.paid || 0), 0) + bonusFund;
+  const totalMinedCoins = members.reduce((s, m) => s + (m.coins || 0) + (m.settledCoins || 0), 0);
+  const maxCoins = cfg.maxCoins || 150;
+  const remainCoins = Math.max(0, maxCoins - totalMinedCoins);
+  const totalSettledWon = members.reduce((s, m) => s + (m.settledCoins || 0) * cfg.coinValue, 0);
+  const remainFund = Math.max(0, totalFund - totalSettledWon);
+
+  document.getElementById('statTotalFund').textContent = formatWon(remainFund);
+  document.getElementById('statTotalCoins').textContent = `${remainCoins} / ${maxCoins}`;
+  document.getElementById('statCoinPrice').textContent = formatWon(cfg.coinValue);
+  document.getElementById('memberCountText').textContent = `${members.length}명 참여 중`;
+  document.getElementById('rewardDescText').textContent = `1코인 (${formatWon(cfg.coinValue)})`;
+  document.getElementById('dailyLimitText').textContent = cfg.dailyLimit === 0 ? '무제한' : `${cfg.dailyLimit}번`;
+
+  // 회원 칩
+  const chipsEl = document.getElementById('memberChips');
+  chipsEl.innerHTML = '';
+  members.forEach(m => {
+    const btn = document.createElement('button');
+    btn.className = 'member-chip' + (m.id === currentMemberId ? ' active' : '');
+    const lockMark = m.pin ? '🔒' : '';
+    btn.innerHTML = `<span>${lockMark}${escapeHtml(m.name)}</span><span class="member-chip-coin">🪙${m.coins}</span>`;
+    btn.onclick = () => selectMember(m.id);
+    chipsEl.appendChild(btn);
+  });
+
+  // 내 상태 배너 & 10개 진행률
+  const me = members.find(m => m.id === currentMemberId);
+  const banner = document.getElementById('myStatusBanner');
+  const doneList = me ? getRoundDone(me.id) : [];
+
+  if (me) {
+    const used = getDailyCount(me.id);
+    const limit = cfg.dailyLimit;
+    const canMine = limit === 0 || used < limit;
+    const badge = canMine
+      ? `<span class="badge-ok">${limit === 0 ? '연습 모드 · 무제한' : `오늘 코인 도전 (${used}/${limit})`}</span>`
+      : `<span class="badge-wait">오늘 2번 모두 채굴 완료 (${used}/${limit})</span>`;
+    banner.innerHTML = `
+      <div class="my-status-left">
+        <div><strong>${escapeHtml(me.name)}</strong> 님의 금고</div>
+        <div style="font-size:15px; color:var(--ink-muted);">보유 <strong>${me.coins}코인</strong> (${formatWon(me.coins * cfg.coinValue)}) · 정산 완료 ${me.settledCoins}개</div>
+      </div>
+      ${badge}
+    `;
+  } else {
+    banner.innerHTML = '<div>회원을 먼저 등록해 주세요.</div>';
+  }
+
+  document.getElementById('roundProgressText').textContent = `${doneList.length} / 10 완료`;
+  document.getElementById('roundProgressFill').style.width = `${(doneList.length / 10) * 100}%`;
+
+  // 10가지 분야 버튼
+  const gridEl = document.getElementById('gameGrid');
+  gridEl.innerHTML = '';
+  TASK_LIST.forEach(t => {
+    const isDone = doneList.includes(t.id);
+    const btn = document.createElement('button');
+    btn.className = 'game-btn' + (isDone ? ' done' : '');
+    btn.innerHTML = `
+      <div class="game-btn-left">
+        <span class="game-emoji">${t.emoji}</span>
+        <div>
+          <span class="game-name">${t.name}</span>
+          <span class="game-sub">${t.sub}</span>
+        </div>
+      </div>
+      ${isDone ? '<span class="done-pill">✅ 완료</span>' : ''}
+    `;
+    btn.onclick = () => startGame(t.id);
+    gridEl.appendChild(btn);
+  });
+
+  // 특전 교환소 렌더링
+  const perkEl = document.getElementById('perkGrid');
+  if (perkEl) {
+    perkEl.innerHTML = '';
+    PERKS.forEach(p => {
+      const b = document.createElement('button');
+      b.className = 'game-btn';
+      b.innerHTML = `
+        <div class="game-btn-left">
+          <span class="game-emoji">${p.emoji}</span>
+          <div>
+            <span class="game-name">${p.title} (${p.cost}코인)</span>
+            <span class="game-sub">${p.desc}</span>
+          </div>
+        </div>
+      `;
+      b.onclick = () => redeemPerk(p);
+      perkEl.appendChild(b);
+    });
+  }
+
+  // 순위표
+  const sorted = [...members].sort((a, b) => (b.coins + b.settledCoins) - (a.coins + a.settledCoins));
+  const rankEl = document.getElementById('rankList');
+  rankEl.innerHTML = '';
+  sorted.forEach((m, idx) => {
+    const div = document.createElement('div');
+    div.className = 'rank-row';
+    div.innerHTML = `
+      <div class="rank-left">
+        <div class="rank-num ${idx === 0 ? 'top1' : ''}">${idx + 1}</div>
+        <div>
+          <div class="rank-name">${escapeHtml(m.name)}</div>
+          <div class="rank-meta">입회비 ${formatWon(m.paid)} · 정산 ${m.settledCoins}코인</div>
+        </div>
+      </div>
+      <div class="rank-right">
+        <div class="rank-coins">🪙 ${m.coins}개</div>
+        <div class="rank-won">수령 가능 ${formatWon(m.coins * cfg.coinValue)}</div>
+      </div>
+    `;
+    rankEl.appendChild(div);
+  });
+
+  // 장부 내역
+  const logs = getLogs().slice(0, 40);
+  const logEl = document.getElementById('logList');
+  logEl.innerHTML = '';
+  if (logs.length === 0) {
+    logEl.innerHTML = '<div style="color:var(--ink-muted); padding:10px 0;">아직 기록이 없습니다.</div>';
+  } else {
+    logs.forEach(l => {
+      const dt = new Date(l.ts);
+      const tStr = `${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+      const div = document.createElement('div');
+      div.className = 'log-item';
+      const badge = l.type === 'mine' ? `🪙 +${l.coins}` : l.type === 'settle' ? `💸 -${l.coins}정산` : `💳 입금`;
+      div.innerHTML = `
+        <div>
+          <strong>${escapeHtml(l.memberName)}</strong> · ${escapeHtml(l.note)}
+          <div style="font-size:13px; color:var(--ink-muted);">${tStr}</div>
+        </div>
+        <div style="font-weight:700; color:${l.type === 'mine' ? 'var(--gold)' : l.type === 'settle' ? 'var(--crimson)' : 'var(--emerald)'}; white-space:nowrap;">${badge}</div>
+      `;
+      logEl.appendChild(div);
+    });
+  }
+
+  // 관리자 회원 목록 (비밀번호 확인 & 초기화 포함)
+  const admEl = document.getElementById('adminMemberList');
+  admEl.innerHTML = '';
+  members.forEach(m => {
+    const div = document.createElement('div');
+    div.className = 'rank-row';
+    const pinText = m.pin ? `🔑 비번: <strong>${escapeHtml(m.pin)}</strong>` : '🔑 비번: 미설정';
+    div.innerHTML = `
+      <div>
+        <div class="rank-name">${escapeHtml(m.name)}</div>
+        <div class="rank-meta">보유 ${m.coins}코인 (${formatWon(m.coins * cfg.coinValue)}) · ${pinText}</div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn-emerald" onclick="settleMember('${m.id}')">정산</button>
+        <button class="btn-ghost" onclick="resetMemberPin('${m.id}')">비번초기화</button>
+        <button class="btn-ghost" onclick="renameMemberPrompt('${m.id}')">이름수정</button>
+      </div>
+    `;
+    admEl.appendChild(div);
+  });
+
+  document.getElementById('cfgFee').value = cfg.fee;
+  document.getElementById('cfgCoinVal').value = cfg.coinValue;
+  document.getElementById('cfgMaxCoins').value = cfg.maxCoins || 150;
+  document.getElementById('cfgDailyLimit').value = cfg.dailyLimit;
+  document.getElementById('cfgAdminPin').value = cfg.adminPin || '0000';
+}
+
+function switchTab(tab) {
+  if (tab === 'admin' && !adminUnlocked) {
+    const cfg = getConfig();
+    const expected = cfg.adminPin || '0000';
+    document.getElementById('modalTitle').textContent = '🛡️ 관리자(순철 님) 확인';
+    document.getElementById('modalMsg').innerHTML = `모임 관리 화면은 관리자만 볼 수 있어요.<br>관리자 비밀번호를 입력해 주세요. (처음엔 <strong>0000</strong>)<br><br><input id="adminPinInput" class="input-box" type="password" inputmode="numeric" maxlength="6" placeholder="0000" style="text-align:center; font-size:22px; letter-spacing:6px;" /><div id="adminPinErr" style="color:var(--crimson); font-size:14px; margin-top:6px;"></div>`;
+    const act = document.getElementById('modalActions');
+    act.innerHTML = '';
+    const cancelBtn = document.createElement('button');
+    cancelBtn.className = 'btn-ghost';
+    cancelBtn.textContent = '취소';
+    cancelBtn.onclick = () => document.getElementById('modalBackdrop').classList.add('hidden');
+    const okBtn = document.createElement('button');
+    okBtn.className = 'btn-primary';
+    okBtn.textContent = '관리자 열기';
+    okBtn.onclick = () => {
+      const val = (document.getElementById('adminPinInput').value || '').trim();
+      if (val !== expected) {
+        document.getElementById('adminPinErr').textContent = '관리자 비밀번호가 틀렸어요.';
+        return;
+      }
+      adminUnlocked = true;
+      sessionStorage.setItem(KEY_ADMIN_UNLOCKED, '1');
+      document.getElementById('modalBackdrop').classList.add('hidden');
+      switchTab('admin');
+    };
+    act.appendChild(cancelBtn);
+    act.appendChild(okBtn);
+    document.getElementById('modalBackdrop').classList.remove('hidden');
+    return;
+  }
+  ['mine', 'ledger', 'admin'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+    document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+  });
+  if (tab !== 'mine') exitGame();
+  renderAll();
+}
+
+// ========== 모임 관리 기능 ==========
+function addMember() {
+  const name = document.getElementById('newMemberName').value.trim();
+  const fee = Number(document.getElementById('newMemberFee').value || 30000);
+  if (!name) {
+    showModal('이름을 입력해 주세요', '새로 들어오실 회원분 성함을 적어 주세요.', [{ label: '확인' }]);
+    return;
+  }
+  const id = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+  const m = { id, name, paid: fee, coins: 0, settledCoins: 0, solved: 0 };
+  saveMember(m);
+  const ids = getMemberIds();
+  ids.push(id);
+  writeJSON(KEY_MEM_IDS, ids);
+  appendLog({ memberId: id, memberName: name, type: 'join', note: `신규 입회 (${formatWon(fee)})`, amount: fee, coins: 0 });
+  document.getElementById('newMemberName').value = '';
+  currentMemberId = id;
+  renderAll();
+  showModal('환영합니다!', `${name} 님이 모임 회원으로 등록되었습니다.`, [{ label: '확인' }]);
+}
+
+function settleMember(id) {
+  const cfg = getConfig();
+  const m = readJSON(KEY_MEM_PREFIX + id, null);
+  if (!m || m.coins <= 0) {
+    showModal('정산할 코인이 없어요', '보유 코인이 1개 이상 있어야 정산할 수 있습니다.', [{ label: '확인' }]);
+    return;
+  }
+  const won = m.coins * cfg.coinValue;
+  showModal(
+    '보상 정산 확인',
+    `${m.name} 님의 보유 코인 ${m.coins}개 (${formatWon(won)})를 모두 정산 완료 처리할까요?`,
+    [
+      { label: '취소', cls: 'btn-ghost' },
+      {
+        label: '정산 완료',
+        cls: 'btn-primary',
+        onClick: () => {
+          const cnt = m.coins;
+          m.settledCoins = (m.settledCoins || 0) + cnt;
+          m.coins = 0;
+          saveMember(m);
+          appendLog({
+            memberId: m.id,
+            memberName: m.name,
+            type: 'settle',
+            note: `보상 정산 (${formatWon(won)})`,
+            amount: won,
+            coins: cnt
+          });
+          renderAll();
+        }
+      }
+    ]
+  );
+}
+
+function renameMemberPrompt(id) {
+  const m = readJSON(KEY_MEM_PREFIX + id, null);
+  if (!m) return;
+  document.getElementById('modalTitle').textContent = '회원 이름 고치기';
+  document.getElementById('modalMsg').innerHTML = `새 이름을 입력해 주세요.<br><br><input id="renameInput" class="input-box" value="${escapeHtml(m.name)}" />`;
+  const act = document.getElementById('modalActions');
+  act.innerHTML = '';
+  const cancelBtn = document.createElement('button');
+  cancelBtn.className = 'btn-ghost';
+  cancelBtn.textContent = '취소';
+  cancelBtn.onclick = () => document.getElementById('modalBackdrop').classList.add('hidden');
+  const saveBtn = document.createElement('button');
+  saveBtn.className = 'btn-primary';
+  saveBtn.textContent = '저장';
+  saveBtn.onclick = () => {
+    const nv = document.getElementById('renameInput').value.trim();
+    if (nv) {
+      m.name = nv;
+      saveMember(m);
+      renderAll();
+    }
+    document.getElementById('modalBackdrop').classList.add('hidden');
+  };
+  act.appendChild(cancelBtn);
+  act.appendChild(saveBtn);
+  document.getElementById('modalBackdrop').classList.remove('hidden');
+}
+
+function resetMemberPin(id) {
+  const m = readJSON(KEY_MEM_PREFIX + id, null);
+  if (!m) return;
+  m.pin = '';
+  saveMember(m);
+  renderAll();
+  showModal('비번 초기화 완료', `${m.name} 님의 비밀번호를 지웠습니다. 다음에 이름을 누르실 때 새 4자리를 다시 만드실 수 있어요.`, [{ label: '확인' }]);
+}
+
+function redeemPerk(perk) {
+  const me = readJSON(KEY_MEM_PREFIX + currentMemberId, null);
+  if (!me) return;
+  if (me.coins < perk.cost) {
+    showModal('코인이 조금 부족해요', `${perk.title}은 ${perk.cost}코인이 필요합니다. 현재 ${me.name} 님은 ${me.coins}코인 보유 중이에요.`, [{ label: '확인' }]);
+    return;
+  }
+  showModal(
+    `${perk.emoji} 특전 교환 확인`,
+    `${me.name} 님의 ${perk.cost}코인을 써서 '${perk.title}'으로 바꾸실까요? 장부에 바로 기록됩니다.`,
+    [
+      { label: '취소', cls: 'btn-ghost' },
+      {
+        label: '교환하기',
+        cls: 'btn-primary',
+        onClick: () => {
+          me.coins -= perk.cost;
+          me.settledCoins = (me.settledCoins || 0) + perk.cost;
+          saveMember(me);
+          appendLog({
+            memberId: me.id,
+            memberName: me.name,
+            type: 'settle',
+            note: `특전 교환: ${perk.title}`,
+            amount: 0,
+            coins: perk.cost
+          });
+          renderAll();
+          showModal('교환 완료!', `장부에 '${perk.title}' 사용이 기록되었습니다.`, [{ label: '확인' }]);
+        }
+      }
+    ]
+  );
+}
+
+function addVaultBonus() {
+  const sponsor = (document.getElementById('bonusSponsor').value || '').trim() || '모임 찬조금';
+  const amt = Math.max(0, Number(document.getElementById('bonusAmount').value || 0));
+  if (amt <= 0) return;
+  const cur = Number(localStorage.getItem(KEY_VAULT_BONUS) || '0');
+  localStorage.setItem(KEY_VAULT_BONUS, String(cur + amt));
+  appendLog({
+    memberId: 'bonus',
+    memberName: sponsor,
+    type: 'join',
+    note: `금고 찬조·보너스 적립 (${formatWon(amt)})`,
+    amount: amt,
+    coins: 0
+  });
+  document.getElementById('bonusSponsor').value = '';
+  renderAll();
+  showModal('적립 완료!', `금고에 ${formatWon(amt)}이 더해졌습니다. 이제 아래 '현재 1코인 시세'도 올려 보실 수 있어요!`, [{ label: '확인' }]);
+}
+
+function saveConfig() {
+  const fee = Math.max(0, Number(document.getElementById('cfgFee').value || 30000));
+  const coinValue = Math.max(100, Number(document.getElementById('cfgCoinVal').value || 1000));
+  const maxCoins = Math.max(10, Number(document.getElementById('cfgMaxCoins').value || 150));
+  const dailyLimit = Math.max(0, Number(document.getElementById('cfgDailyLimit').value || 0));
+  const adminPin = (document.getElementById('cfgAdminPin').value || '0000').trim() || '0000';
+  writeJSON(KEY_CFG, { fee, coinValue, maxCoins, dailyLimit, adminPin });
+  renderAll();
+  showModal('저장 완료', '모임 규칙과 코인 시세가 새 값으로 바뀌었습니다.', [{ label: '확인' }]);
+}
+
+// ========== 문제 풀 ==========
+const PROVERBS = [
+  { q: '가는 말이 고와야 (   ) 말이 곱다', a: '오는', opts: ['오는', '가는', '쉬운', '큰'] },
+  { q: '낮말은 새가 듣고 밤말은 (   )가 듣는다', a: '쥐', opts: ['쥐', '개', '소', '닭'] },
+  { q: '티끌 모아 (   )', a: '태산', opts: ['태산', '바다', '강산', '황금'] },
+  { q: '소 잃고 (   ) 고친다', a: '외양간', opts: ['외양간', '대문', '지붕', '마당'] },
+  { q: '백지장도 (   ) 들면 낫다', a: '맞', opts: ['맞', '함께', '같이', '둘이'] },
+  { q: '시작이 (   )이다', a: '반', opts: ['반', '끝', '전부', '열쇠'] },
+  { q: '청출어람(靑出於藍): 제자가 스승보다 (   )', a: '낫다', opts: ['낫다', '어리다', '빠르다', '멀다'] },
+  { q: '일석이조(一石二鳥): 돌 하나 던져 새 (   ) 마리 잡는다', a: '두', opts: ['두', '세', '네', '한'] },
+  { q: '고진감래(苦盡甘來): 쓴 것이 다하면 (   ) 것이 온다', a: '단', opts: ['단', '짠', '신', '매운'] },
+  { q: '등잔 밑이 (   )', a: '어둡다', opts: ['어둡다', '밝다', '따뜻하다', '시원하다'] }
+];
+
+const ENGLISH_QS = [
+  { q: '식당에서 "물 좀 주세요"는 영어로?', a: 'Water, please', opts: ['Water, please', 'Check, please', 'Thank you', 'Excuse me'] },
+  { q: '공항이나 식당에서 "계산서 좀 주세요"는?', a: 'Check, please', opts: ['Check, please', 'Menu, please', 'Help me', 'Good morning'] },
+  { q: '길을 비켜달라거나 부를 때 "실례합니다"는?', a: 'Excuse me', opts: ['Excuse me', 'See you', 'How much', 'No problem'] },
+  { q: '가게에서 물건 가격을 물을 때 "이거 얼마예요?"는?', a: 'How much is this?', opts: ['How much is this?', 'Where is this?', 'Who are you?', 'What time is it?'] },
+  { q: '"화장실이 어디예요?"를 영어로 하면?', a: 'Where is the restroom?', opts: ['Where is the restroom?', 'Where is the hotel?', 'How are you?', 'I am hungry'] },
+  { q: '반갑게 헤어질 때 "조심히 가세요 / 또 봅시다"는?', a: 'See you again', opts: ['See you again', 'Nice to meet you', 'Good night', 'Take it easy'] },
+  { q: '카페에서 "따뜻한 커피 한 잔 주세요" 할 때 "따뜻한"은?', a: 'Hot', opts: ['Hot', 'Iced', 'Small', 'Sweet'] },
+  { q: '"천만에요 / 괜찮습니다"는 영어로?', a: "You're welcome", opts: ["You're welcome", 'I am sorry', 'Thank you', 'Good job'] }
+];
+
+const AI_QS = [
+  { q: '챗GPT나 AI에게 시키고 싶은 말을 입력하는 질문·명령을 무엇이라 부를까요?', a: '프롬프트', opts: ['프롬프트', '와이파이', '블루투스', 'usb'] },
+  { q: '질문에 답만 하는 AI를 넘어, 비서처럼 직접 알아보고 일까지 처리해 주는 AI는?', a: 'AI 에이전트', opts: ['AI 에이전트', 'AI 포토', 'AI 스피커', 'AI 계산기'] },
+  { q: '구글 드라이브처럼 내 폰이 아닌 인터넷 공간에 파일을 보관하고 꺼내 쓰는 기술은?', a: '클라우드', opts: ['클라우드', '하드디스크', '모뎀', '키보드'] },
+  { q: 'AI가 실제로 없는 사실을 마치 진짜인 것처럼 그럴듯하게 지어내 말하는 현상은?', a: '환각(할루시네이션)', opts: ['환각(할루시네이션)', '바이러스', '업데이트', '백업'] },
+  { q: '목소리나 글, 사진, 영상을 AI가 새로 만들어 내는 기술을 무엇이라 할까요?', a: '생성형 AI', opts: ['생성형 AI', '계산형 AI', '단순 AI', '저장 AI'] },
+  { q: '문자·카톡으로 모르는 링크를 눌러 돈을 빼가는 범죄를 조심해야 합니다. 이 수법은?', a: '스미싱', opts: ['스미싱', '스트리밍', '로밍', '코딩'] },
+  { q: '웹사이트 주소나 정보를 네모난 흑백 무늬로 만들어 카메라로 찍어 여는 것은?', a: 'QR코드', opts: ['QR코드', '바코드', '비밀번호', '아이콘'] }
+];
+
+const COLORS = [
+  { name: '빨강', hex: '#DC2626' },
+  { name: '파랑', hex: '#2563EB' },
+  { name: '초록', hex: '#16A34A' },
+  { name: '노랑', hex: '#CA8A04' }
+];
+
+let activeGame = null;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function exitGame() {
+  activeGame = null;
+  document.getElementById('gamePlayArea').classList.add('hidden');
+  document.getElementById('gameMenuArea').classList.remove('hidden');
+}
+
+function startGame(type) {
+  const cfg = getConfig();
+  const me = getMembers().find(m => m.id === currentMemberId);
+  if (!me) {
+    showModal('회원을 선택해 주세요', '먼저 위에서 도전할 분 이름을 눌러 주세요.', [{ label: '확인' }]);
+    return;
+  }
+  if (cfg.dailyLimit > 0 && getDailyCount(me.id) >= cfg.dailyLimit) {
+    showModal(
+      '오늘 코인 채굴은 끝났어요!',
+      `${me.name} 님은 오늘 ${cfg.dailyLimit}번 몫을 다 채굴하셨습니다. 내일 다시 도전하시거나, '모임 관리 → 하루 최대 채굴 횟수'를 0으로 바꾸면 연습용으로 계속 하실 수 있어요.`,
+      [{ label: '확인' }]
+    );
+    return;
+  }
+
+  document.getElementById('gameMenuArea').classList.add('hidden');
+  document.getElementById('gamePlayArea').classList.remove('hidden');
+
+  if (type === 'market') initMarketGame();
+  else if (type === 'color') initColorGame();
+  else if (type === 'proverb') initProverbGame();
+  else if (type === 'memory') initMemoryGame();
+  else if (type === 'numbers') initNumberGame();
+  else if (type === 'english') initEnglishGame();
+  else if (type === 'ai') initAiGame();
+  else if (type === 'exercise') initExerciseTask();
+  else if (type === 'laugh') initLaughTask();
+  else if (type === 'praise') initPraiseTask();
+}
+
+function completeTask(taskId, taskLabel, extraNote) {
+  const cfg = getConfig();
+  const me = readJSON(KEY_MEM_PREFIX + currentMemberId, null);
+  if (!me) return;
+
+  let doneList = getRoundDone(me.id);
+  const alreadyDone = doneList.includes(taskId);
+  if (!alreadyDone) {
+    doneList.push(taskId);
+    setRoundDone(me.id, doneList);
+  }
+
+  exitGame();
+
+  if (doneList.length >= 10) {
+    // 10개 분야 모두 완료 -> 1코인 채굴!
+    me.coins = (me.coins || 0) + 1;
+    me.solved = (me.solved || 0) + 1;
+    saveMember(me);
+    incDailyCount(me.id);
+    setRoundDone(me.id, []); // 다음 라운드(오늘 2번째 도전)를 위해 도장판 초기화
+
+    appendLog({
+      memberId: me.id,
+      memberName: me.name,
+      type: 'mine',
+      note: `10개 분야 모두 완료 · 1코인 채굴`,
+      amount: cfg.coinValue,
+      coins: 1
+    });
+    renderAll();
+    const used = getDailyCount(me.id);
+    const leftMsg = (cfg.dailyLimit === 0 || used < cfg.dailyLimit)
+      ? `오늘 한 번 더 10개 도전하시면 1코인 더 캐실 수 있어요!`
+      : `오늘 하루 채굴 목표(${cfg.dailyLimit}번)를 모두 채우셨습니다!`;
+    showModal(
+      '🪙 1코인 채굴 성공!',
+      `${me.name} 님 축하합니다! 10가지 분야를 모두 통과해 1코인(${formatWon(cfg.coinValue)})이 투명 장부에 쌓였습니다. ${leftMsg}`,
+      [{ label: '장부 보러 가기', cls: 'btn-primary', onClick: () => switchTab('ledger') }, { label: '계속하기', cls: 'btn-ghost' }]
+    );
+  } else {
+    renderAll();
+    const remain = 10 - doneList.length;
+    showModal(
+      `✅ ${taskLabel} 완료!`,
+      alreadyDone
+        ? `이미 완료한 분야를 연습으로 한 번 더 푸셨어요! 남은 ${remain}개 분야를 채우면 1코인이 쌓입니다.`
+        : `${extraNote ? extraNote + ' ' : ''}도장 1개 획득! 이제 남은 ${remain}개 분야를 채우면 1코인(${formatWon(cfg.coinValue)})이 쌓입니다.`,
+      [{ label: '다음 분야 고르기', cls: 'btn-primary' }]
+    );
+  }
+}
+
+// 1) 시장 거스름돈 암산
+function initMarketGame() {
+  const items = [
+    ['두부 한 모', 2500], ['콩나물', 1500], ['사과 한 봉지', 6000], ['막걸리 두 병', 4000],
+    ['계란 한 판', 7500], ['배추 한 포기', 4500], ['고등어 한 손', 8000], ['우유', 3000]
+  ];
+  const qs = [];
+  for (let i = 0; i < 3; i++) {
+    const pick = shuffle(items).slice(0, 2);
+    const sum = pick[0][1] + pick[1][1];
+    const paid = sum <= 10000 ? 10000 : 20000;
+    const ans = paid - sum;
+    const opts = shuffle([ans, ans + 500, Math.max(500, ans - 500), ans + 1000]);
+    qs.push({
+      text: `${pick[0][0]}(${formatWon(pick[0][1])})과 ${pick[1][0]}(${formatWon(pick[1][1])})을 사고 ${formatWon(paid)}을 냈어요. 거스름돈은 얼마일까요?`,
+      ans,
+      opts
+    });
+  }
+  activeGame = { type: 'market', emoji: '🧮', label: '시장 거스름돈 암산', qs, idx: 0 };
+  renderQuizStep();
+}
+
+// 2) 글자 색깔 맞히기
+function initColorGame() {
+  const qs = [];
+  for (let i = 0; i < 5; i++) {
+    const word = COLORS[Math.floor(Math.random() * COLORS.length)];
+    const ink = COLORS[Math.floor(Math.random() * COLORS.length)];
+    qs.push({
+      text: word.name,
+      hex: ink.hex,
+      ans: ink.name,
+      opts: COLORS.map(c => c.name)
+    });
+  }
+  activeGame = { type: 'color', emoji: '🎨', label: '글자 색깔 맞히기', qs, idx: 0 };
+  renderColorStep();
+}
+
+function renderColorStep() {
+  const g = activeGame;
+  const q = g.qs[g.idx];
+  const box = document.getElementById('gamePlayArea');
+  box.innerHTML = `
+    <div class="play-head">
+      <span class="play-progress">🎨 ${g.idx + 1} / ${g.qs.length} 문제</span>
+      <button class="btn-ghost" onclick="exitGame()">그만하기</button>
+    </div>
+    <div class="question-box">
+      <p class="question-hint" style="margin-top:0; margin-bottom:10px;">글자 뜻이 아니라 <strong>실제 글자 색깔</strong>을 고르세요!</p>
+      <p class="question-main" style="font-size:44px; color:${q.hex};">${q.text}</p>
+    </div>
+    <div class="options-col two-col" id="quizOpts"></div>
+  `;
+  const optsEl = document.getElementById('quizOpts');
+  q.opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = o;
+    b.onclick = () => handleQuizAns(b, o === q.ans, () => {
+      g.idx++;
+      if (g.idx >= g.qs.length) completeTask(g.type, g.label);
+      else renderColorStep();
+    });
+    optsEl.appendChild(b);
+  });
+}
+
+// 3) 옛 속담·사자성어
+function initProverbGame() {
+  const qs = shuffle(PROVERBS).slice(0, 4).map(p => ({
+    text: p.q,
+    ans: p.a,
+    opts: shuffle(p.opts)
+  }));
+  activeGame = { type: 'proverb', emoji: '📜', label: '옛 속담·사자성어', qs, idx: 0 };
+  renderQuizStep();
+}
+
+// 6) 생활 영어 퀴즈
+function initEnglishGame() {
+  const qs = shuffle(ENGLISH_QS).slice(0, 3).map(p => ({
+    text: p.q,
+    ans: p.a,
+    opts: shuffle(p.opts)
+  }));
+  activeGame = { type: 'english', emoji: '🗣️', label: '생활 영어 퀴즈', qs, idx: 0 };
+  renderQuizStep();
+}
+
+// 7) AI 용어 퀴즈
+function initAiGame() {
+  const qs = shuffle(AI_QS).slice(0, 3).map(p => ({
+    text: p.q,
+    ans: p.a,
+    opts: shuffle(p.opts)
+  }));
+  activeGame = { type: 'ai', emoji: '🤖', label: 'AI 용어 퀴즈', qs, idx: 0 };
+  renderQuizStep();
+}
+
+function renderQuizStep() {
+  const g = activeGame;
+  const q = g.qs[g.idx];
+  const box = document.getElementById('gamePlayArea');
+  box.innerHTML = `
+    <div class="play-head">
+      <span class="play-progress">${g.emoji} ${g.idx + 1} / ${g.qs.length} 문제</span>
+      <button class="btn-ghost" onclick="exitGame()">그만하기</button>
+    </div>
+    <div class="question-box">
+      <p class="question-main">${escapeHtml(q.text)}</p>
+    </div>
+    <div class="options-col two-col" id="quizOpts"></div>
+  `;
+  const optsEl = document.getElementById('quizOpts');
+  q.opts.forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = typeof o === 'number' ? formatWon(o) : o;
+    b.onclick = () => handleQuizAns(b, o === q.ans, () => {
+      g.idx++;
+      if (g.idx >= g.qs.length) completeTask(g.type, g.label);
+      else renderQuizStep();
+    });
+    optsEl.appendChild(b);
+  });
+}
+
+function handleQuizAns(btn, ok, nextFn) {
+  if (ok) {
+    btn.classList.add('correct');
+    setTimeout(nextFn, 320);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(() => {
+      showModal('아깝네요!', '다시 한번 도전해 볼까요? 처음부터 새로 풀면 됩니다.', [
+        { label: '그만하기', cls: 'btn-ghost', onClick: exitGame },
+        { label: '다시 도전', cls: 'btn-primary', onClick: () => startGame(activeGame.type) }
+      ]);
+    }, 250);
+  }
+}
+
+// 4) 기억력 짝 맞추기 (12장)
+function initMemoryGame() {
+  const icons = ['🍎', '🌻', '🐟', '⛳', '🍵', '🎵'];
+  const deck = shuffle([...icons, ...icons]).map((sym, i) => ({ i, sym, open: false, matched: false }));
+  activeGame = { type: 'memory', label: '기억력 짝 맞추기', deck, picked: [], lock: false };
+  renderMemoryBoard();
+}
+
+function renderMemoryBoard() {
+  const g = activeGame;
+  const matchedCnt = g.deck.filter(c => c.matched).length / 2;
+  const box = document.getElementById('gamePlayArea');
+  box.innerHTML = `
+    <div class="play-head">
+      <span class="play-progress">🃏 찾은 짝: ${matchedCnt} / 6쌍</span>
+      <button class="btn-ghost" onclick="exitGame()">그만하기</button>
+    </div>
+    <p class="card-desc" style="margin-bottom:8px;">같은 그림 카드 두 장을 차례로 눌러 주세요.</p>
+    <div class="memory-grid" id="memGrid"></div>
+  `;
+  const grid = document.getElementById('memGrid');
+  g.deck.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'mem-card' + (c.open ? ' open' : '') + (c.matched ? ' matched' : '');
+    b.textContent = (c.open || c.matched) ? c.sym : '?';
+    b.onclick = () => tapMemCard(c.i);
+    grid.appendChild(b);
+  });
+}
+
+function tapMemCard(idx) {
+  const g = activeGame;
+  if (!g || g.lock) return;
+  const card = g.deck[idx];
+  if (card.open || card.matched) return;
+  card.open = true;
+  g.picked.push(card);
+  renderMemoryBoard();
+  if (g.picked.length === 2) {
+    g.lock = true;
+    const [a, b] = g.picked;
+    if (a.sym === b.sym) {
+      a.matched = true;
+      b.matched = true;
+      g.picked = [];
+      g.lock = false;
+      renderMemoryBoard();
+      if (g.deck.every(c => c.matched)) {
+        setTimeout(() => completeTask(g.type, g.label), 350);
+      }
+    } else {
+      setTimeout(() => {
+        a.open = false;
+        b.open = false;
+        g.picked = [];
+        g.lock = false;
+        renderMemoryBoard();
+      }, 650);
+    }
+  }
+}
+
+// 5) 1부터 16까지 톡톡!
+function initNumberGame() {
+  const nums = shuffle(Array.from({ length: 16 }, (_, i) => i + 1));
+  activeGame = { type: 'numbers', label: '1부터 16까지 톡톡!', nums, next: 1 };
+  renderNumberBoard();
+}
+
+function renderNumberBoard() {
+  const g = activeGame;
+  const box = document.getElementById('gamePlayArea');
+  box.innerHTML = `
+    <div class="play-head">
+      <span class="play-progress">🔢 다음 숫자: <strong style="font-size:22px;">${g.next}</strong></span>
+      <button class="btn-ghost" onclick="exitGame()">그만하기</button>
+    </div>
+    <p class="card-desc" style="margin-bottom:8px;">1부터 16까지 순서대로 빠르게 눌러 주세요!</p>
+    <div class="num-grid" id="numGrid"></div>
+  `;
+  const grid = document.getElementById('numGrid');
+  g.nums.forEach(n => {
+    const b = document.createElement('button');
+    b.className = 'num-cell' + (n < g.next ? ' done' : '');
+    b.textContent = n;
+    b.onclick = () => {
+      if (n === g.next) {
+        g.next++;
+        if (g.next > 16) completeTask(g.type, g.label);
+        else renderNumberBoard();
+      }
+    };
+    grid.appendChild(b);
+  });
+}
+
+// 8) 양심적으로 건강 운동 실천
+function initExerciseTask() {
+  const box = document.getElementById('gamePlayArea');
+  const choices = ['🚶 30분 이상 산책하기', '🧘 스트레칭·체조 15분', '🦵 스쿼트·계단 오르기', '⛳ 골프 연습·스윙하기'];
+  let picked = choices[0];
+  box.innerHTML = `
+    <div class="play-head">
+      <span class="play-progress">🏃 양심 건강 운동 실천</span>
+      <button class="btn-ghost" onclick="exitGame()">그만하기</button>
+    </div>
+    <div class="question-box">
+      <p class="question-main">오늘 어떤 건강 운동을 실천하셨나요?</p>
+      <p class="question-hint">친구들과의 약속이니 꼭 실제로 움직이신 뒤 눌러 주세요!</p>
+    </div>
+    <div class="options-col two-col" id="exOpts" style="margin-bottom:14px;"></div>
+    <button class="btn-primary" id="exDoneBtn">네, 양심껏 운동 실천 완료!</button>
+  `;
+  const el = document.getElementById('exOpts');
+  choices.forEach((c, idx) => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn' + (idx === 0 ? ' correct' : '');
+    b.textContent = c;
+    b.onclick = () => {
+      picked = c;
+      Array.from(el.children).forEach(x => x.classList.remove('correct'));
+      b.classList.add('correct');
+    };
+    el.appendChild(b);
+  });
+  document.getElementById('exDoneBtn').onclick = () => {
+    completeTask('exercise', '양심 건강 운동 실천', `(${picked})`);
+  };
+}
+
+// 9) 소리 내어 열 번 웃기
+function initLaughTask() {
+  let cnt = 0;
+  const cheers = [
+    '좋아요! 크게 "하하하!"',
+    '배에 힘 딱 주고 한 번 더!',
+    '얼굴이 벌써 환해지셨어요!',
+    '반 왔어요! 크게 웃으세요!',
+    '소리 내어 웃으면 보약이 따로 없죠!',
+    '거의 다 왔습니다! 하하하!'
+  ];
+  const box = document.getElementById('gamePlayArea');
+  box.innerHTML = `
+    <div class="play-head">
+      <span class="play-progress">😆 소리 내어 열 번 웃기</span>
+      <button class="btn-ghost" onclick="exitGame()">그만하기</button>
+    </div>
+    <div class="question-box">
+      <p class="question-main" id="laughCountText">0 / 10 번</p>
+      <p class="question-hint" id="laughCheer">입을 크게 열고 "하하하!" 소리 내며 버튼을 눌러 주세요</p>
+    </div>
+    <button class="laugh-big-btn" id="laughTapBtn">
+      <span>😂 하하하! 크게 웃기</span>
+      <span style="font-size:16px; font-family:'Pretendard',sans-serif;">(여기를 10번 눌러 주세요)</span>
+    </button>
+  `;
+  document.getElementById('laughTapBtn').onclick = () => {
+    cnt++;
+    document.getElementById('laughCountText').textContent = `${cnt} / 10 번`;
+    document.getElementById('laughCheer').textContent = cheers[Math.min(cheers.length - 1, Math.floor(cnt / 2))];
+    if (cnt >= 10) {
+      setTimeout(() => completeTask('laugh', '소리 내어 열 번 웃기', '10번 웃기 성공!'), 250);
+    }
+  };
+}
+
+// 10) 하루 한 번 남 칭찬하기
+function initPraiseTask() {
+  const box = document.getElementById('gamePlayArea');
+  box.innerHTML = `
+    <div class="play-head">
+      <span class="play-progress">💐 하루 한 번 남 칭찬하기</span>
+      <button class="btn-ghost" onclick="exitGame()">그만하기</button>
+    </div>
+    <div class="question-box">
+      <p class="question-main">오늘 누구에게 따뜻한 말 한마디 건네셨나요?</p>
+      <p class="question-hint">가족, 친구, 이웃 누구든 좋아요. 마음을 전한 뒤 기록해 보세요.</p>
+    </div>
+    <div class="form-row">
+      <label for="praiseNote">오늘 한 칭찬 한 줄 (선택)</label>
+      <input id="praiseNote" class="input-box" type="text" placeholder="예: 집사람에게 밥 맛있다고 함 / 친구 옷 멋지다고 칭찬" />
+    </div>
+    <button class="btn-primary" id="praiseDoneBtn">네, 오늘 따뜻한 칭찬 했어요!</button>
+  `;
+  document.getElementById('praiseDoneBtn').onclick = () => {
+    const note = document.getElementById('praiseNote').value.trim();
+    completeTask('praise', '하루 한 번 남 칭찬하기', note ? `("${note}")` : '');
+  };
+}
+
+ensureInitialData();
+renderAll();
+</script>
+</body>
+</html>
