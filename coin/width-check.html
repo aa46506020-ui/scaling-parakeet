@@ -95,6 +95,8 @@
         && res.nav.scrollWidth <= res.nav.clientWidth;
       out.textContent = JSON.stringify(res, null, 2);
       document.title = 'DONE overflowOk=' + res.overflowOk;
+      const card = q('#tab-chat .card');
+      w.scrollTo(0, card.getBoundingClientRect().top + w.scrollY - 8);
     } catch (e) {
       out.textContent = 'HARNESS ERROR: ' + (e && e.stack || e);
       document.title = 'ERROR';
