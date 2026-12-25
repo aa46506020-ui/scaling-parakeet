@@ -3707,7 +3707,7 @@ function setMembersPublic(open) {
   );
 }
 
-// ---------- 회원 삭제 (인앱 확인창 · confirm() 사용 안 함) ----------
+// ---------- 회원 삭제 (인앱 확인창으로 한 번 더 묻고 지움) ----------
 function deleteMemberPrompt(id) {
   const m = findMember(id);
   if (!m) return;
