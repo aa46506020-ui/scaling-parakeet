@@ -1,0 +1,38 @@
+{
+  "name": "청춘 놀이터 · 3분 퀴즈 & 코인방",
+  "short_name": "청춘놀이터",
+  "description": "하루 3분, 골프·두뇌 퀴즈 3문제! 입회비도 비밀번호도 없이 바로 풀고, 모임 코인 장부도 함께 보는 청춘 놀이터",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7EE",
+  "theme_color": "#B45309",
+  "categories": [
+    "entertainment",
+    "education",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "coin-stack.png",
+      "sizes": "111x111",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -3,8 +3,33 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>청춘 코인 놀이터 · 두뇌 채굴방</title>
+<title>청춘 놀이터 · 3분 퀴즈 &amp; 코인방</title>
+<meta name="description" content="하루 3분, 골프·두뇌 퀴즈 3문제! 입회비도 비밀번호도 없이 바로 풀고, 모임 코인 장부도 함께 보는 청춘 놀이터" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#FBF7EE" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#171412" media="(prefers-color-scheme: dark)" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="청춘놀이터" />
+<meta name="format-detection" content="telephone=no" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="청춘 놀이터" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="청춘 놀이터 · 3분 퀴즈 &amp; 코인방" />
+<meta property="og:description" content="하루 3분, 골프·두뇌 퀴즈 3문제! 입회비도 비밀번호도 없이 바로 풀어요." />
+<meta property="og:url" content="https://aa46506020-ui.github.io/scaling-parakeet/coin/" />
+<meta property="og:image" content="https://aa46506020-ui.github.io/scaling-parakeet/coin/og-coin.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="청춘 놀이터 - 하루 3분 골프·두뇌 퀴즈" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="청춘 놀이터 · 3분 퀴즈 &amp; 코인방" />
+<meta name="twitter:description" content="하루 3분, 골프·두뇌 퀴즈 3문제! 입회비도 비밀번호도 없이 바로 풀어요." />
+<meta name="twitter:image" content="https://aa46506020-ui.github.io/scaling-parakeet/coin/og-coin.png" />
+<link rel="manifest" href="manifest.json" />
 <link rel="icon" type="image/png" href="coin-stack.png" />
+<link rel="apple-touch-icon" href="coin-stack.png" />
 <style>
 /*
  * Visual Identity Exploration:
@@ -913,6 +938,156 @@ html, body {
 }
 
 .hidden { display: none !important; }
+
+/* ===== 3분 놀이터 & 이번 업데이트 스타일 ===== */
+.play-util-row { display: flex; gap: 8px; margin-bottom: 14px; }
+.play-util-row .btn-ghost { flex: 1; min-height: 48px; font-size: 15px; padding: 8px 6px; white-space: nowrap; }
+
+.reward-card { border: 3px solid var(--gold); background: var(--surface-warm); }
+.reward-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 2px; }
+.reward-card .card-title { margin: 0; color: var(--gold); }
+.reward-month { font-size: 15px; font-weight: 800; color: var(--emerald); }
+.reward-note { font-size: 15.5px; color: var(--ink); margin: 0 0 10px; font-weight: 600; word-break: keep-all; }
+.reward-group { margin-top: 12px; }
+.reward-group-name { font-size: 15px; font-weight: 800; color: var(--emerald); margin-bottom: 6px; }
+.reward-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.reward-chip { display: inline-block; background: var(--surface); border: 1.5px solid var(--gold); border-radius: 999px; padding: 6px 12px; font-size: 15.5px; font-weight: 700; color: var(--ink); }
+.reward-updated { margin: 10px 0 0; font-size: 13px; color: var(--ink-muted); }
+.reward-summary { font-size: 15.5px; font-weight: 800; margin: 0 0 8px; color: var(--emerald); line-height: 1.5; word-break: keep-all; }
+.reward-toggle { width: 100%; min-height: 44px; font-size: 14.5px; margin-bottom: 2px; }
+
+.y3-level-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.y3-level-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.y3-level-title { font-family: "Jua", "Pretendard", sans-serif; font-size: 20px; margin: 0; }
+.y3-level-current { font-size: 14px; font-weight: 700; color: var(--gold); margin: 0; }
+.y3-level-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.y3-level-btn { min-height: 74px; padding: 8px 4px; border-radius: 14px; border: 2px solid var(--border); background: var(--bg); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-align: center; }
+.y3-level-btn:active { transform: scale(0.98); }
+.y3-level-btn .y3-level-name { font-size: 17px; font-weight: 800; }
+.y3-level-btn .y3-level-desc { font-size: 11.5px; line-height: 1.3; color: var(--ink-muted); font-weight: 600; word-break: keep-all; }
+.y3-level-btn .y3-level-check { font-size: 11px; font-weight: 800; color: var(--emerald); }
+.y3-level-btn.is-on { background: var(--gold-bg); border-color: var(--gold); }
+.y3-level-btn.is-on .y3-level-desc { color: var(--ink); }
+
+.y3-entry-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 12px; }
+@media (min-width: 560px) { .y3-entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.y3-entry { width: 100%; min-height: 118px; border: none; border-radius: 20px; padding: 16px; color: #FFFFFF; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22); }
+.y3-entry:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.22); }
+.y3-entry-golf { background: linear-gradient(135deg, #065F46, #0F766E); }
+.y3-entry-brain { background: linear-gradient(135deg, #1E3A8A, #1D4ED8); }
+.y3-entry-top { display: flex; align-items: center; gap: 10px; }
+.y3-entry-emoji { font-size: 30px; line-height: 1; }
+.y3-entry-name { font-family: "Jua", "Pretendard", sans-serif; font-size: 22px; }
+.y3-entry-desc { font-size: 14.5px; opacity: 0.95; }
+.y3-entry-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 2px; width: 100%; font-size: 14.5px; }
+.y3-entry-done { font-weight: 700; color: #FDE68A; }
+.y3-entry-go { font-weight: 800; margin-left: auto; background: rgba(255, 255, 255, 0.2); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.y3-home-note { text-align: center; font-size: 14.5px; color: var(--ink-muted); margin: 4px 0 14px; line-height: 1.5; }
+
+.y3-attend-card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.y3-attend-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.y3-attend-title { font-family: "Jua", "Pretendard", sans-serif; font-size: 20px; margin: 0; }
+.y3-attend-stats { font-size: 14px; color: var(--ink-muted); font-weight: 700; margin: 0; }
+.y3-week-strip { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; padding: 0; margin: 0 0 8px; }
+.y3-day { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 12px; background: var(--bg); border: 1.5px solid var(--border); }
+.y3-day-name { font-size: 12px; color: var(--ink-muted); font-weight: 700; }
+.y3-day-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: var(--emerald); }
+.y3-day.is-stamped .y3-day-dot { border: 2px solid var(--crimson); background: var(--crimson-bg); color: var(--crimson); }
+.y3-day.is-today .y3-day-dot { box-shadow: 0 0 0 3px var(--gold-bg); }
+.y3-day.is-today .y3-day-name { color: var(--gold); font-weight: 800; }
+.y3-day-date { font-size: 11.5px; color: var(--ink-muted); }
+.y3-today-status { font-size: 14.5px; font-weight: 700; margin: 0; color: var(--ink); }
+.y3-name-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.y3-name-label { font-size: 14px; font-weight: 700; color: var(--ink-muted); white-space: nowrap; }
+.y3-name-input { flex: 1; min-width: 0; min-height: 46px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg); color: var(--ink); font-size: 16px; }
+.y3-greet { font-size: 18px; font-weight: 800; margin: 0 0 12px; }
+
+.y3-quiz-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.y3-quiz-mode-tag { font-size: 14.5px; font-weight: 800; color: var(--gold); text-align: right; }
+.y3-hops { list-style: none; display: flex; gap: 8px; padding: 0; margin: 0 0 12px; }
+.y3-hop { width: 40px; height: 40px; border-radius: 12px; border: 2px solid var(--border); background: var(--surface); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: var(--ink-muted); }
+.y3-hop.is-now { border-color: var(--gold); background: var(--gold-bg); color: var(--gold); }
+.y3-hop.is-done { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+.y3-q-card { background: var(--surface); border: 2px solid var(--gold); border-radius: var(--radius); padding: 18px 16px; box-shadow: var(--shadow); margin-bottom: 12px; }
+.y3-q-cat { display: inline-block; font-size: 13px; font-weight: 800; color: var(--emerald); background: var(--emerald-bg); border-radius: 999px; padding: 3px 10px; margin: 0 0 8px; }
+.y3-q-text { font-size: 22px; font-weight: 800; line-height: 1.45; margin: 0 0 14px; word-break: keep-all; }
+.y3-q-opts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 520px) { .y3-q-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.y3-opt { min-height: 54px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--border); background: var(--bg); color: var(--ink); font-size: 17.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; }
+.y3-opt:active { transform: scale(0.98); }
+.y3-opt:disabled { cursor: default; }
+.y3-opt.is-correct { background: var(--emerald-bg); border-color: var(--emerald); color: var(--emerald); }
+.y3-opt.is-wrong { background: var(--crimson-bg); border-color: var(--crimson); color: var(--crimson); }
+.y3-opt-mark { font-size: 19px; font-weight: 900; flex-shrink: 0; }
+.y3-feedback { border: 2px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; background: var(--surface); }
+.y3-feedback.is-ok { border-color: var(--emerald); background: var(--emerald-bg); }
+.y3-feedback.is-no { border-color: var(--crimson); background: var(--crimson-bg); }
+.y3-fb-title { font-size: 18px; font-weight: 800; margin: 0 0 4px; }
+.y3-fb-exp { font-size: 15.5px; margin: 0 0 12px; color: var(--ink); word-break: keep-all; }
+
+.y3-result-card { background: var(--surface); border: 2px solid var(--gold); border-radius: var(--radius); padding: 18px 16px; box-shadow: var(--shadow); margin-bottom: 14px; text-align: center; }
+.y3-res-mode-tag { font-size: 14.5px; font-weight: 800; color: var(--gold); margin: 0 0 6px; }
+.y3-res-headline { font-family: "Jua", "Pretendard", sans-serif; font-size: 22px; margin: 0 0 10px; word-break: keep-all; }
+.y3-res-score-big { font-family: "Jua", "Pretendard", sans-serif; font-size: 46px; margin: 0; color: var(--gold); line-height: 1.1; }
+.y3-res-score-sub { font-size: 15.5px; color: var(--ink-muted); margin: 2px 0 12px; }
+.y3-stamp-row { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+.y3-stamp { width: 84px; height: 84px; border-radius: 50%; border: 4px solid var(--crimson); color: var(--crimson); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-8deg); background: var(--crimson-bg); flex-shrink: 0; }
+.y3-stamp.is-new { animation: y3stamp 0.35s ease both; }
+@keyframes y3stamp { from { transform: scale(1.5) rotate(-8deg); opacity: 0; } to { transform: scale(1) rotate(-8deg); opacity: 1; } }
+.y3-stamp-date { font-size: 17px; font-weight: 900; line-height: 1.1; }
+.y3-stamp-word { font-size: 15px; font-weight: 900; }
+.y3-res-stamp-text { text-align: left; }
+.y3-res-stamp-msg { font-size: 16px; font-weight: 800; margin: 0 0 2px; }
+.y3-res-stats { font-size: 14px; color: var(--ink-muted); margin: 0; }
+.y3-peer-box { background: var(--surface-warm); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+.y3-peer-line { font-size: 16px; font-weight: 800; margin: 0; }
+.y3-peer-note { font-size: 13.5px; color: var(--ink-muted); margin: 2px 0 0; }
+.y3-reward-box { background: var(--gold-bg); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+.y3-reward-line { font-size: 15.5px; font-weight: 800; margin: 0; color: var(--ink); word-break: keep-all; }
+.y3-reward-note { font-size: 13px; color: var(--ink-muted); margin: 3px 0 0; }
+.y3-btn-kakao { width: 100%; min-height: 52px; border-radius: 14px; border: none; background: #FEE500; color: #3C1E1E; font-size: 17px; font-weight: 800; cursor: pointer; margin-bottom: 8px; }
+.y3-btn-kakao:active { transform: scale(0.98); }
+.y3-copy-msg { font-size: 14px; color: var(--ink-muted); margin: 0 0 8px; min-height: 20px; }
+.y3-copy-box { width: 100%; min-height: 86px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--border); background: var(--bg); color: var(--ink); font-size: 15px; font-family: "Pretendard", sans-serif; resize: vertical; }
+.y3-res-actions { display: flex; gap: 8px; margin-top: 10px; }
+.y3-res-actions .btn-primary, .y3-res-actions .btn-ghost { flex: 1; min-height: 50px; width: auto; }
+
+.gate-card { text-align: center; }
+.gate-icon { font-size: 44px; margin: 4px 0 6px; }
+.gate-msg { font-size: 16.5px; font-weight: 700; color: var(--ink); margin: 0 0 14px; word-break: keep-all; }
+
+.btn-danger { border-color: var(--crimson) !important; color: var(--crimson) !important; background: var(--crimson-bg) !important; }
+.reward-btn-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 6px; }
+@media (min-width: 520px) { .reward-btn-row { grid-template-columns: 1fr 1fr; } }
+.reward-btn-row .btn-primary, .reward-btn-row .btn-ghost { width: 100%; min-height: 50px; }
+.pub-toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.pub-btn { min-height: 52px; padding: 8px; border-radius: 14px; border: 2px solid var(--border); background: var(--bg); color: var(--ink); font-size: 16px; font-weight: 800; cursor: pointer; }
+.pub-btn.is-on { border-color: var(--emerald); background: var(--emerald-bg); color: var(--emerald); }
+.pub-btn.is-on[data-pub="public"] { border-color: var(--crimson); background: var(--crimson-bg); color: var(--crimson); }
+.pub-state { font-size: 14px; color: var(--ink-muted); margin: 0; word-break: keep-all; }
+
+.bottom-nav .nav-btn { font-size: 12px; letter-spacing: -0.4px; padding: 4px 1px; }
+.bottom-nav .nav-btn > span:first-child { font-size: 19px; }
+textarea.input-box { min-height: 64px; resize: vertical; line-height: 1.45; }
+
+@media (prefers-reduced-motion: reduce) {
+  .y3-stamp.is-new { animation: none; }
+}
+
+/* 3분 놀이터 첫 화면을 조금 더 빨리 시작할 수 있게 여백 다듬기 */
+.hero-vault { padding: 16px; margin-bottom: 12px; }
+.reward-card { padding: 14px 16px; }
+.reward-card .card-title { font-size: 20px; }
+.reward-note { margin-bottom: 6px; }
+.reward-updated { margin-top: 6px; }
+.reward-toggle { min-height: 42px; }
+.y3-greet { margin-bottom: 6px; }
+.y3-name-row { margin-bottom: 8px; }
+.y3-level-card { padding: 12px 14px; margin-bottom: 12px; }
+.y3-level-head { margin-bottom: 6px; }
+.y3-level-title { font-size: 18px; }
+.y3-level-btn { min-height: 60px; }
+.y3-entry-grid { gap: 10px; margin-bottom: 10px; }
 </style>
 </head>
 <body>
@@ -922,12 +1097,12 @@ html, body {
   <header class="hero-vault">
     <div class="hero-top">
       <div>
-        <h1 class="hero-title">청춘 코인 놀이터</h1>
-        <p class="hero-sub">10가지 두뇌·건강 놀이를 다 채우면 황금 코인 1개! (모의 연습 중)</p>
+        <h1 class="hero-title">청춘 놀이터</h1>
+        <p class="hero-sub">3분 퀴즈 &amp; 코인 놀이터 · 하루 3분, 웃으며 머리 쓰는 곳</p>
       </div>
       <img class="hero-coin-img" src="coin-stack.png" alt="코인" />
     </div>
-    <div class="vault-stats">
+    <div class="vault-stats" id="vaultStats">
       <div class="vault-stat-box">
         <span class="vault-stat-label">모임 총 금고</span>
         <span class="vault-stat-val" id="statTotalFund">0원</span>
@@ -948,7 +1123,7 @@ html, body {
   </header>
 
   <!-- 참여자 선택 바 -->
-  <section class="member-bar" aria-label="내 이름 선택">
+  <section class="member-bar hidden" id="memberBar" aria-label="내 이름 선택">
     <div class="member-bar-head">
       <span class="member-bar-title">👤 지금 도전할 분을 눌러 주세요</span>
       <span style="font-size:14px; color:var(--ink-muted);" id="memberCountText">0명 참여 중</span>
@@ -956,8 +1131,172 @@ html, body {
     <div class="member-chips" id="memberChips"></div>
   </section>
 
+  <!-- 탭 0: 3분 놀이터 (첫 화면 · 비밀번호 없이 바로 시작) -->
+  <main id="tab-play">
+    <div class="card reward-card" id="playRewardCard">
+      <div class="reward-title-line">
+        <h2 class="card-title" id="playRewardTitle">🎁 이번 달 보상</h2>
+        <span class="reward-month" id="playRewardMonth"></span>
+      </div>
+      <p class="reward-note" id="playRewardNote"></p>
+      <p class="reward-summary" id="playRewardSummary"></p>
+      <button type="button" class="btn-ghost reward-toggle" id="playRewardToggle" onclick="togglePlayReward()" aria-expanded="false">보상 15가지 자세히 보기 ▾</button>
+      <div id="playRewardBody" class="hidden"></div>
+      <p class="reward-updated" id="playRewardFoot"></p>
+    </div>
+
+    <div id="y3ScreenHome">
+      <p class="y3-greet" id="y3Greet">청춘도전자님, 오늘도 반가워요!</p>
+
+      <div class="y3-name-row">
+        <label class="y3-name-label" for="y3NameInput">별명 (안 써도 돼요)</label>
+        <input id="y3NameInput" class="y3-name-input" type="text" maxlength="12" placeholder="청춘도전자" autocomplete="off" enterkeyhint="done" />
+      </div>
+
+      <section class="y3-level-card" aria-label="오늘의 난이도">
+        <div class="y3-level-head">
+          <h2 class="y3-level-title">오늘은 어떤 난이도로 놀까요?</h2>
+          <p class="y3-level-current" id="y3LevelCurrent">지금 고른 난이도: 보통</p>
+        </div>
+        <div class="y3-level-grid" role="radiogroup" aria-label="난이도 선택">
+          <button class="y3-level-btn" type="button" data-level="easy" role="radio" aria-checked="false">
+            <span class="y3-level-name">쉬움</span>
+            <span class="y3-level-check" hidden>✓ 고른 난이도</span>
+            <span class="y3-level-desc">처음 해 보는 분 · 기본 상식</span>
+          </button>
+          <button class="y3-level-btn" type="button" data-level="normal" role="radio" aria-checked="false">
+            <span class="y3-level-name">보통</span>
+            <span class="y3-level-check" hidden>✓ 고른 난이도</span>
+            <span class="y3-level-desc">적당히 머리 쓰는 수준</span>
+          </button>
+          <button class="y3-level-btn" type="button" data-level="hard" role="radio" aria-checked="false">
+            <span class="y3-level-name">고수</span>
+            <span class="y3-level-check" hidden>✓ 고른 난이도</span>
+            <span class="y3-level-desc">실전 · 심화</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="y3-entry-grid">
+        <button class="y3-entry y3-entry-golf" id="y3StartGolf" type="button">
+          <span class="y3-entry-top">
+            <span class="y3-entry-emoji" aria-hidden="true">⛳</span>
+            <span class="y3-entry-name">연습장 3분 골프 퀴즈</span>
+          </span>
+          <span class="y3-entry-desc">골프 룰·매너·스윙·퍼팅 상식 3문제</span>
+          <span class="y3-entry-foot">
+            <span id="y3GolfToday" class="y3-entry-done"></span>
+            <span class="y3-entry-go">3분 시작 →</span>
+          </span>
+        </button>
+        <button class="y3-entry y3-entry-brain" id="y3StartBrain" type="button">
+          <span class="y3-entry-top">
+            <span class="y3-entry-emoji" aria-hidden="true">🧠</span>
+            <span class="y3-entry-name">모임 3분 두뇌 퀴즈</span>
+          </span>
+          <span class="y3-entry-desc">옛 속담·거스름돈 암산·생활 상식 3문제</span>
+          <span class="y3-entry-foot">
+            <span id="y3BrainToday" class="y3-entry-done"></span>
+            <span class="y3-entry-go">3분 시작 →</span>
+          </span>
+        </button>
+      </div>
+
+      <section class="y3-attend-card" aria-label="출석 도장">
+        <div class="y3-attend-head">
+          <h2 class="y3-attend-title">오늘의 출석 도장</h2>
+          <p class="y3-attend-stats" id="y3AttendStats">누적 도장 0개 · 연속 0일</p>
+        </div>
+        <ol class="y3-week-strip" id="y3WeekStrip" aria-label="최근 7일 도장"></ol>
+        <p class="y3-today-status" id="y3TodayStatus"></p>
+      </section>
+
+      <div class="play-util-row">
+        <button type="button" class="btn-ghost" onclick="showInstallGuide()">📲 홈 화면에 추가</button>
+        <button type="button" class="btn-ghost" onclick="showShareGuide()">💬 카톡 링크 복사</button>
+      </div>
+
+      <p class="y3-home-note">입회비도, 비밀번호도 없어요.<br>난이도를 고르고 누르면 바로 시작! 문제는 3개예요.</p>
+    </div>
+
+    <div id="y3ScreenQuiz" class="hidden">
+      <div class="y3-quiz-top">
+        <button id="y3QuitBtn" class="btn-ghost" type="button">← 그만두기</button>
+        <span id="y3QuizModeTag" class="y3-quiz-mode-tag"></span>
+      </div>
+      <ol id="y3Hops" class="y3-hops" aria-label="3문제 진행">
+        <li class="y3-hop is-now">1</li>
+        <li class="y3-hop">2</li>
+        <li class="y3-hop">3</li>
+      </ol>
+      <div class="y3-q-card">
+        <p id="y3QCat" class="y3-q-cat"></p>
+        <h2 id="y3QText" class="y3-q-text"></h2>
+        <div id="y3QOpts" class="y3-q-opts" role="group" aria-label="보기"></div>
+      </div>
+      <div id="y3Feedback" class="y3-feedback" role="status" aria-live="polite" hidden>
+        <p id="y3FbTitle" class="y3-fb-title"></p>
+        <p id="y3FbExp" class="y3-fb-exp"></p>
+        <button id="y3NextBtn" class="btn-primary" type="button" hidden>다음 문제 →</button>
+      </div>
+    </div>
+
+    <div id="y3ScreenResult" class="hidden">
+      <div class="y3-result-card">
+        <p id="y3ResModeTag" class="y3-res-mode-tag"></p>
+        <h2 id="y3ResHeadline" class="y3-res-headline"></h2>
+        <p id="y3ResScoreBig" class="y3-res-score-big">0점</p>
+        <p id="y3ResScoreSub" class="y3-res-score-sub"></p>
+        <div class="y3-stamp-row">
+          <div id="y3ResStamp" class="y3-stamp" aria-hidden="true">
+            <span id="y3ResStampDate" class="y3-stamp-date">1.1</span>
+            <span class="y3-stamp-word">도장</span>
+          </div>
+          <div class="y3-res-stamp-text">
+            <p id="y3ResStampMsg" class="y3-res-stamp-msg"></p>
+            <p id="y3ResStats" class="y3-res-stats"></p>
+          </div>
+        </div>
+        <div class="y3-peer-box">
+          <p id="y3ResAvg" class="y3-peer-line">예시 또래 평균 72점</p>
+          <p id="y3ResPeerNote" class="y3-peer-note">(예시 숫자예요 · 아직 실제 집계 전이에요)</p>
+        </div>
+        <div class="y3-reward-box">
+          <p id="y3ResReward" class="y3-reward-line"></p>
+          <p class="y3-reward-note">※ 이번 달 보상은 위 ‘이번 달 보상’ 카드에서 확인하세요</p>
+        </div>
+        <button id="y3CopyBtn" class="y3-btn-kakao" type="button">📋 카톡 도전장 복사</button>
+        <p id="y3CopyMsg" class="y3-copy-msg" aria-live="polite"></p>
+        <div id="y3CopyFallback">
+          <label for="y3CopyBox" style="display:block; text-align:left; font-size:14px; font-weight:700; margin-bottom:4px;">카톡에 보낼 도전장 글 (길게 눌러 복사)</label>
+          <textarea id="y3CopyBox" class="y3-copy-box" readonly rows="3"></textarea>
+        </div>
+        <div class="y3-res-actions">
+          <button id="y3AgainBtn" class="btn-primary" type="button">다시 한 판 하기</button>
+          <button id="y3HomeBtn" class="btn-ghost" type="button">입구로 돌아가기</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 회원 전용 잠금 안내 -->
+  <main id="tab-gate" class="hidden">
+    <div class="card gate-card">
+      <div class="gate-icon" aria-hidden="true">🔒</div>
+      <h2 class="card-title">기존 회원 전용 공간이에요</h2>
+      <p class="gate-msg">본인 4자리 비밀번호 또는 관리자 비밀번호를 입력해 주세요.</p>
+      <div class="form-row" style="text-align:left;">
+        <label for="gatePinInput">비밀번호</label>
+        <input id="gatePinInput" class="input-box" type="password" inputmode="numeric" maxlength="6" placeholder="••••" style="text-align:center; font-size:22px; letter-spacing:6px;" />
+      </div>
+      <p id="gateErr" style="color:var(--crimson); font-size:14.5px; margin:0 0 10px; min-height:20px;"></p>
+      <button type="button" class="btn-primary" onclick="submitGatePin()">입장하기</button>
+      <p style="font-size:13.5px; color:var(--ink-muted); margin:10px 0 0;">비밀번호를 잊으셨으면 모임 관리자에게 물어보세요.</p>
+    </div>
+  </main>
+
   <!-- 탭 1: 두뇌 게임 & 코인 채굴 -->
-  <main id="tab-mine">
+  <main id="tab-mine" class="hidden">
     <div class="my-status" id="myStatusBanner"></div>
 
     <div id="gameMenuArea" class="card">
@@ -1035,14 +1374,14 @@ html, body {
   <main id="tab-admin" class="hidden">
     <div class="card">
       <h2 class="card-title">➕ 새 회원 입회 등록</h2>
-      <p class="card-desc">5명 이상 모임 친구들을 등록해 주세요. 기본 입회비는 30,000원입니다.</p>
+      <p class="card-desc">5명 이상 모임 친구들을 등록해 주세요. 기본 입회비는 <strong id="newMemberFeeHint">50,000원</strong>입니다.</p>
       <div class="form-row">
         <label for="newMemberName">회원 이름</label>
         <input id="newMemberName" class="input-box" type="text" placeholder="예: 홍길동" />
       </div>
       <div class="form-row">
         <label for="newMemberFee">입회비 (원)</label>
-        <input id="newMemberFee" class="input-box" type="number" value="30000" />
+        <input id="newMemberFee" class="input-box" type="number" />
       </div>
       <button class="btn-primary" onclick="addMember()">회원으로 등록하고 입회비 적립하기</button>
     </div>
@@ -1091,12 +1430,59 @@ html, body {
       </div>
       <button class="btn-primary" onclick="saveConfig()">규칙 저장하기</button>
     </div>
+
+    <div class="card" id="rewardSettingsCard">
+      <h2 class="card-title">🎁 달별 보상 설정</h2>
+      <p class="card-desc">달마다 3분 놀이터에 보여 줄 보상을 바꿀 수 있어요. 저장한 값은 3분 놀이터의 ‘이번 달 보상’ 카드에 바로 보여요.</p>
+      <div class="form-row">
+        <label for="cfgRewardMonth">보상을 바꿀 달</label>
+        <input id="cfgRewardMonth" class="input-box" type="month" />
+      </div>
+      <div class="form-row">
+        <label for="cfgRewardTitle">이 달 안내 제목</label>
+        <input id="cfgRewardTitle" class="input-box" type="text" maxlength="40" placeholder="예: 12월 청춘 보상" />
+      </div>
+      <div class="form-row">
+        <label for="cfgRewardNote">한 줄 문구</label>
+        <input id="cfgRewardNote" class="input-box" type="text" maxlength="80" placeholder="예: 3분 놀이터에 도전해 주셔서 고맙습니다!" />
+      </div>
+      <div class="form-row">
+        <label for="cfgRewardLesson">골프 · 레슨 단계 보상 (쉼표 또는 줄바꿈으로 구분)</label>
+        <textarea id="cfgRewardLesson" class="input-box" rows="2" placeholder="1회, 2회, 3회, 4회, 5회"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="cfgRewardRange">골프 · 타석 이용 추가 (쉼표 또는 줄바꿈으로 구분)</label>
+        <textarea id="cfgRewardRange" class="input-box" rows="2" placeholder="5일 추가, 10일 추가, 15일 추가, 20일 추가"></textarea>
+      </div>
+      <div class="form-row">
+        <label for="cfgRewardCommon">공통 보상 (쉼표 또는 줄바꿈으로 구분)</label>
+        <textarea id="cfgRewardCommon" class="input-box" rows="3" placeholder="이본가 석갈비 1인분 식사이용권, 2인분, 3인분, 4인분, 5인분 식사이용권"></textarea>
+      </div>
+      <div class="reward-btn-row">
+        <button type="button" class="btn-ghost" onclick="loadPrevMonthRewards()">↩ 지난 달 설정 불러오기</button>
+        <button type="button" class="btn-primary" onclick="saveMonthRewards()">이 달 보상 저장</button>
+      </div>
+      <p class="pub-state" style="margin-top:8px;" id="rewardSavedNote"></p>
+    </div>
+
+    <div class="card" id="membersPublicCard">
+      <h2 class="card-title">👀 기존 회원 명단 공개</h2>
+      <p class="card-desc">비공개(보호)로 두면 3분 놀이터 화면과 비로그인 상태에서 회원 이름·코인·거래내역·이야기방 글이 보이지 않고, 회원 비밀번호나 관리자 비밀번호를 넣어야 회원 공간이 열려요.</p>
+      <div class="pub-toggle-row">
+        <button type="button" class="pub-btn" id="btnMembersPrivate" data-pub="private" onclick="setMembersPublic(false)">🔒 비공개 (보호)</button>
+        <button type="button" class="pub-btn" id="btnMembersPublic" data-pub="public" onclick="setMembersPublic(true)">👀 공개</button>
+      </div>
+      <p class="pub-state" id="membersPublicState"></p>
+    </div>
   </main>
 </div>
 
 <!-- 하단 탭 내비게이션 -->
 <nav class="bottom-nav" aria-label="화면 이동">
-  <button class="nav-btn active" id="nav-mine" onclick="switchTab('mine')">
+  <button class="nav-btn active" id="nav-play" onclick="switchTab('play')">
+    <span>🎯</span><span>3분놀이터</span>
+  </button>
+  <button class="nav-btn" id="nav-mine" onclick="switchTab('mine')">
     <span>⛏️</span><span>코인 채굴</span>
   </button>
   <button class="nav-btn" id="nav-ledger" onclick="switchTab('ledger')">
@@ -1126,7 +1512,118 @@ const KEY_STATE_BACKUP = 'ycc_shared_state_v1';   // 기기 내 임시 백업 (�
 const KEY_SELECTED_MEM = 'ycc_selected_member_v1'; // 현재 선택된 회원 ID 기억
 const KEY_ADMIN_UNLOCKED = 'ycc_admin_unlocked_session';
 
-const DEFAULT_CONFIG = { fee: 30000, coinValue: 1000, maxCoins: 150, dailyLimit: 2, adminPin: '0000' };
+const APP_MODE = 'web'; // 'web' = 공동 장부(구글 시트) · 'local' = 이 기기 저장(미니앱)
+const KEY_MEMBER_SPACE = 'ycc_member_space_unlocked_session';
+
+const DEFAULT_CONFIG = {
+  fee: 30000, coinValue: 1000, maxCoins: 150, dailyLimit: 2, adminPin: '0000',
+  showMembersPublic: false,
+  monthlyRewards: {}
+};
+
+// ---------- 달별 보상 기본 템플릿 ----------
+const REWARD_TEMPLATE = {
+  golfLesson: ['1회', '2회', '3회', '4회', '5회'],
+  golfRange: ['5일 추가', '10일 추가', '15일 추가', '20일 추가'],
+  common: [
+    '이본가 석갈비 1인분 식사이용권',
+    '이본가 석갈비 2인분 식사이용권',
+    '이본가 석갈비 3인분 식사이용권',
+    '이본가 석갈비 4인분 식사이용권',
+    '이본가 석갈비 5인분 식사이용권'
+  ]
+};
+
+function makeRewardEntry(title, note) {
+  return {
+    title: title,
+    note: note,
+    golfLesson: REWARD_TEMPLATE.golfLesson.slice(),
+    golfRange: REWARD_TEMPLATE.golfRange.slice(),
+    common: REWARD_TEMPLATE.common.slice()
+  };
+}
+
+// 2026-12, 2027-01에 미리 채워 둔 기본 템플릿
+const DEFAULT_MONTHLY_REWARDS = {
+  '2026-12': makeRewardEntry('12월 청춘 보상', '3분 놀이터에 도전해 주셔서 고맙습니다! 이번 달 보상이에요.'),
+  '2027-01': makeRewardEntry('1월 새해 청춘 보상', '새해에도 3분 놀이터와 함께해요! 이번 달 보상이에요.')
+};
+
+function currentMonthStr() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+}
+
+function prevMonthStr(month) {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(month || ''));
+  if (!m) return '';
+  let y = Number(m[1]);
+  let mo = Number(m[2]) - 1;
+  if (mo < 1) { mo = 12; y -= 1; }
+  return y + '-' + String(mo).padStart(2, '0');
+}
+
+function cleanRewardList(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr
+    .map(x => String(x == null ? '' : x).replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .slice(0, 20)
+    .map(x => x.slice(0, 60));
+}
+
+function sanitizeRewardEntry(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const golfLesson = cleanRewardList(raw.golfLesson);
+  const golfRange = cleanRewardList(raw.golfRange);
+  const common = cleanRewardList(raw.common);
+  const title = String(raw.title == null ? '' : raw.title).slice(0, 40);
+  const note = String(raw.note == null ? '' : raw.note).slice(0, 80);
+  if (!golfLesson.length && !golfRange.length && !common.length && !title && !note) return null;
+  return { title, note, golfLesson, golfRange, common };
+}
+
+function sanitizeMonthlyRewards(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  Object.keys(raw).forEach(k => {
+    if (!/^\d{4}-\d{2}$/.test(k)) return;
+    const e = sanitizeRewardEntry(raw[k]);
+    if (e) out[k] = e;
+  });
+  return out;
+}
+
+function parseRewardList(text) {
+  return cleanRewardList(String(text || '').split(/[\n,，、;；·]+/));
+}
+
+// 이 달의 보상: 저장된 이 달 → 저장된 지난 달 → 기본 템플릿(이 달 → 2026-12) → 기본값
+function getMonthRewards(month) {
+  const mr = (getConfig().monthlyRewards && typeof getConfig().monthlyRewards === 'object') ? getConfig().monthlyRewards : {};
+  if (mr[month]) return sanitizeRewardEntry(mr[month]);
+  const prev = prevMonthStr(month);
+  if (prev && mr[prev]) return sanitizeRewardEntry(mr[prev]);
+  if (DEFAULT_MONTHLY_REWARDS[month]) return sanitizeRewardEntry(DEFAULT_MONTHLY_REWARDS[month]);
+  if (prev && DEFAULT_MONTHLY_REWARDS[prev]) return sanitizeRewardEntry(DEFAULT_MONTHLY_REWARDS[prev]);
+  if (DEFAULT_MONTHLY_REWARDS['2026-12']) return sanitizeRewardEntry(DEFAULT_MONTHLY_REWARDS['2026-12']);
+  return { title: '청춘 보상', note: '', golfLesson: REWARD_TEMPLATE.golfLesson.slice(), golfRange: REWARD_TEMPLATE.golfRange.slice(), common: REWARD_TEMPLATE.common.slice() };
+}
+
+// 관리자 입력칸에 채울 값: 저장된 이 달 → 저장된 지난 달 → 기본 템플릿 순서
+function getMonthRewardsForEdit(month) {
+  const mr = (getConfig().monthlyRewards && typeof getConfig().monthlyRewards === 'object') ? getConfig().monthlyRewards : {};
+  if (mr[month]) return { entry: sanitizeRewardEntry(mr[month]), saved: true };
+  const prev = prevMonthStr(month);
+  if (prev && mr[prev]) return { entry: sanitizeRewardEntry(mr[prev]), saved: false };
+  if (DEFAULT_MONTHLY_REWARDS[month]) return { entry: sanitizeRewardEntry(DEFAULT_MONTHLY_REWARDS[month]), saved: false };
+  if (prev && DEFAULT_MONTHLY_REWARDS[prev]) return { entry: sanitizeRewardEntry(DEFAULT_MONTHLY_REWARDS[prev]), saved: false };
+  if (DEFAULT_MONTHLY_REWARDS['2026-12']) return { entry: sanitizeRewardEntry(DEFAULT_MONTHLY_REWARDS['2026-12']), saved: false };
+  return { entry: { title: '', note: '', golfLesson: REWARD_TEMPLATE.golfLesson.slice(), golfRange: REWARD_TEMPLATE.golfRange.slice(), common: REWARD_TEMPLATE.common.slice() }, saved: false };
+}
+
+
 
 const PERKS = [
   { id: 'coffee', emoji: '☕', cost: 5,  title: '모임 카페·다과 대접권', desc: '5코인으로 다음 모임 커피 면제 또는 대접받기' },
@@ -1206,7 +1703,7 @@ function createDefaultState() {
   ].map(normalizeMember);
   return {
     version: 2,
-    config: { ...DEFAULT_CONFIG },
+    config: { ...DEFAULT_CONFIG, monthlyRewards: {} },
     members: initMembers,
     txs: [{
       id: makeTxId(),
@@ -1249,7 +1746,9 @@ function normalizeState(raw) {
     coinValue: num(rawCfg.coinValue, DEFAULT_CONFIG.coinValue),
     maxCoins: num(rawCfg.maxCoins, DEFAULT_CONFIG.maxCoins),
     dailyLimit: num(rawCfg.dailyLimit, DEFAULT_CONFIG.dailyLimit),
-    adminPin: String(rawCfg.adminPin || DEFAULT_CONFIG.adminPin)
+    adminPin: String(rawCfg.adminPin || DEFAULT_CONFIG.adminPin),
+    showMembersPublic: rawCfg.showMembersPublic === true,
+    monthlyRewards: sanitizeMonthlyRewards(rawCfg.monthlyRewards)
   };
   const issued = num(s.totalIssued, members.reduce((sum, m) => sum + m.coins + m.settledCoins, 0));
   // 참여자 이야기방 글 (최근 100개 보관 · 서버 state에 없어도 빈 배열로 안전 초기화)
@@ -1281,6 +1780,10 @@ let currentMemberId = '';
 let unlockedMemberId = ''; // 이번 화면에서 4자리 비밀번호로 확인된 회원 (새로고침하면 다시 확인)
 try { currentMemberId = localStorage.getItem(KEY_SELECTED_MEM) || ''; } catch (e) {}
 let adminUnlocked = sessionStorage.getItem(KEY_ADMIN_UNLOCKED) === '1';
+let memberSpaceUnlocked = false;
+try { memberSpaceUnlocked = sessionStorage.getItem(KEY_MEMBER_SPACE) === '1'; } catch (e) {}
+let pendingGateTab = '';
+let lastCfgFee = null;
 let connLoading = false;
 let writeQueue = Promise.resolve();
 let pendingOps = []; // 연결 실패로 아직 전송 못한 요청
@@ -1309,6 +1812,99 @@ function setConnStatus(kind, customText) {
   if (!el) return;
   el.textContent = customText || texts[kind] || '';
   el.dataset.state = kind;
+}
+
+// ---------- 이 기기 저장 모드 (미니앱 · localStorage) ----------
+// 미니앱은 인터넷(공동 장부)에 닿지 못하므로, 기존 미니앱이 쓰던 localStorage 키를 그대로 읽고 쓴다.
+const LK = {
+  CFG: 'ycc_config_v1',
+  MEM_IDS: 'ycc_member_ids_v1',
+  MEM_PREFIX: 'ycc_member_v1_',
+  LOG_IDS: 'ycc_log_ids_v1',
+  LOG_PREFIX: 'ycc_log_v1_',
+  BONUS: 'ycc_vault_bonus_v1',
+  CHAT: 'ycc_chat_v1',
+  MONTHLY: 'ycc:monthlyRewards',
+  SHOW_MEMBERS: 'ycc:showMembersPublic'
+};
+
+function lkGet(key, fb) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fb;
+  } catch (e) { return fb; }
+}
+
+function lkSet(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+
+function readLocalState() {
+  const cfgRaw = lkGet(LK.CFG, {}) || {};
+  const ids = lkGet(LK.MEM_IDS, null);
+  if (!Array.isArray(ids)) return createDefaultState();
+  const members = ids.map(id => lkGet(LK.MEM_PREFIX + id, null)).filter(Boolean);
+  const today = getTodayStr();
+  members.forEach(m => {
+    try {
+      const dn = localStorage.getItem('ycc_daily_' + today + '_' + m.id);
+      if (dn != null) { m.dailyDate = today; m.dailyCount = Number(dn || 0); }
+      const rd = lkGet('ycc_round_' + today + '_' + m.id, null);
+      if (Array.isArray(rd)) { m.roundDate = today; m.roundDone = rd; }
+    } catch (e) {}
+  });
+  const logIds = lkGet(LK.LOG_IDS, []) || [];
+  const txs = logIds.map(id => lkGet(LK.LOG_PREFIX + id, null)).filter(Boolean);
+  const chatRaw = lkGet(LK.CHAT, []) || [];
+  let showPub = false;
+  let bonusRaw = '0';
+  try {
+    showPub = localStorage.getItem(LK.SHOW_MEMBERS) === '1';
+    bonusRaw = localStorage.getItem(LK.BONUS) || '0';
+  } catch (e) {}
+  const mr = lkGet(LK.MONTHLY, {}) || {};
+  return normalizeState({
+    version: 2,
+    config: {
+      fee: cfgRaw.fee, coinValue: cfgRaw.coinValue, maxCoins: cfgRaw.maxCoins,
+      dailyLimit: cfgRaw.dailyLimit, adminPin: cfgRaw.adminPin,
+      showMembersPublic: showPub,
+      monthlyRewards: mr
+    },
+    members: members,
+    txs: txs,
+    bonusFund: Number(bonusRaw),
+    totalIssued: members.reduce((s, m) => s + (Number(m.coins) || 0) + (Number(m.settledCoins) || 0), 0),
+    chatMessages: chatRaw,
+    updatedAt: ''
+  });
+}
+
+function writeLocalState(s) {
+  const cfg = s.config || {};
+  lkSet(LK.CFG, { fee: cfg.fee, coinValue: cfg.coinValue, maxCoins: cfg.maxCoins, dailyLimit: cfg.dailyLimit, adminPin: cfg.adminPin });
+  const keepIds = {};
+  (s.members || []).forEach(m => { keepIds[m.id] = true; lkSet(LK.MEM_PREFIX + m.id, m); });
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.indexOf(LK.MEM_PREFIX) === 0 && !keepIds[k.slice(LK.MEM_PREFIX.length)]) localStorage.removeItem(k);
+    }
+  } catch (e) {}
+  lkSet(LK.MEM_IDS, (s.members || []).map(m => m.id));
+  lkSet(LK.LOG_IDS, (s.txs || []).map(t => t.id));
+  (s.txs || []).forEach(t => lkSet(LK.LOG_PREFIX + t.id, t));
+  try { localStorage.setItem(LK.BONUS, String(Number(s.bonusFund || 0))); } catch (e) {}
+  lkSet(LK.CHAT, s.chatMessages || []);
+  try { localStorage.setItem(LK.SHOW_MEMBERS, cfg.showMembersPublic ? '1' : '0'); } catch (e) {}
+  lkSet(LK.MONTHLY, cfg.monthlyRewards || {});
+  const today = getTodayStr();
+  (s.members || []).forEach(m => {
+    try {
+      if (m.dailyDate === today) localStorage.setItem('ycc_daily_' + today + '_' + m.id, String(m.dailyCount || 0));
+      if (m.roundDate === today) lkSet('ycc_round_' + today + '_' + m.id, m.roundDone || []);
+    } catch (e) {}
+  });
 }
 
 // ---------- 공동 장부 API ----------
@@ -1348,6 +1944,23 @@ async function flushPending() {
 
 // 페이지 로드·새로고침·투명 장부 탭: 최신 공동 장부 GET
 async function loadFromServer() {
+  if (APP_MODE === 'local') {
+    if (connLoading) return;
+    connLoading = true;
+    try {
+      state = readLocalState();
+      saveBackup();
+      if (currentMemberId && !findMember(currentMemberId)) currentMemberId = '';
+      if (unlockedMemberId !== currentMemberId) unlockedMemberId = '';
+      renderAll();
+      setConnStatus('connected', '🟢 이 기기에 저장됨');
+    } catch (e) {
+      console.error('[이 기기 저장] 불러오기 실패', e);
+      setConnStatus('error');
+    }
+    connLoading = false;
+    return;
+  }
   if (connLoading) return;
   connLoading = true;
   const btn = document.getElementById('refreshBtn');
@@ -1396,6 +2009,24 @@ function enqueue(task) {
 
 // 회원 1명만 병합 저장 (sync_member): 도장, 1코인 채굴, 비밀번호 설정/변경, 이름 수정
 function queueMemberSync(memberId, mutateFn, onDone) {
+  if (APP_MODE === 'local') {
+    return enqueue(async () => {
+      const me = findMember(memberId);
+      if (!me) return;
+      const extra = (mutateFn ? mutateFn(me, state) : null) || {};
+      if (extra.cancelled) return;
+      const newTx = extra.newTx || null;
+      const delta = Number(extra.totalIssuedDelta || 0);
+      if (newTx && !state.txs.some(t => t.id === newTx.id)) state.txs.unshift(newTx);
+      if (delta) state.totalIssued = Number(state.totalIssued || 0) + delta;
+      state.updatedAt = new Date().toISOString();
+      saveBackup();
+      writeLocalState(state);
+      renderAll();
+      setConnStatus('connected', '🟢 이 기기에 저장됨');
+      if (onDone) onDone(true, extra);
+    });
+  }
   return enqueue(async () => {
     if (pendingOps.length) {
       try { await flushPending(); } catch (e) { console.warn('[공동 장부] 밀린 저장 전송 실패', e); }
@@ -1438,6 +2069,24 @@ function queueMemberSync(memberId, mutateFn, onDone) {
 
 // 전체 state 저장 (save_full): 특전 교환, 찬조금, 회원 추가·정산·규칙/시세 변경·비번 초기화
 function queueFullSave(mutateFn, onDone) {
+  if (APP_MODE === 'local') {
+    return enqueue(async () => {
+      state = readLocalState();
+      const extra = (mutateFn ? mutateFn(state) : null) || {};
+      if (extra.cancelled) {
+        saveBackup();
+        renderAll();
+        if (onDone) onDone(true, extra);
+        return;
+      }
+      state.updatedAt = new Date().toISOString();
+      saveBackup();
+      writeLocalState(state);
+      renderAll();
+      setConnStatus('connected', '🟢 이 기기에 저장됨');
+      if (onDone) onDone(true, extra);
+    });
+  }
   return enqueue(async () => {
     setConnStatus('saving');
     if (pendingOps.length) {
@@ -1625,6 +2274,13 @@ function renderAll() {
   }
   if (unlockedMemberId !== currentMemberId) unlockedMemberId = '';
 
+  // 비공개(보호) 중이고 아직 비밀번호로 열지 않았으면 회원 정보를 그리지 않는다
+  const canSee = canSeeMembers();
+  const memberBarEl = document.getElementById('memberBar');
+  if (memberBarEl) memberBarEl.classList.toggle('hidden', !canSee);
+  const vaultStatsEl = document.getElementById('vaultStats');
+  if (vaultStatsEl) vaultStatsEl.classList.toggle('hidden', !canSee);
+
   const bonusFund = getBonusFund();
   const totalFund = members.reduce((s, m) => s + (m.paid || 0), 0) + bonusFund;
   const minedFromMembers = members.reduce((s, m) => s + (m.coins || 0) + (m.settledCoins || 0), 0);
@@ -1641,20 +2297,22 @@ function renderAll() {
   document.getElementById('rewardDescText').textContent = `1코인 (${formatWon(cfg.coinValue)})`;
   document.getElementById('dailyLimitText').textContent = cfg.dailyLimit === 0 ? '무제한' : `${cfg.dailyLimit}번`;
 
-  // 회원 칩
+  // 회원 칩 (비공개 보호 중에는 이름·코인을 그리지 않는다)
   const chipsEl = document.getElementById('memberChips');
   chipsEl.innerHTML = '';
-  members.forEach(m => {
-    const btn = document.createElement('button');
-    btn.className = 'member-chip' + (m.id === currentMemberId ? ' active' : '');
-    const lockMark = m.pin ? '🔒' : '';
-    btn.innerHTML = `<span>${lockMark}${escapeHtml(m.name)}</span><span class="member-chip-coin">🪙${m.coins}</span>`;
-    btn.onclick = () => selectMember(m.id);
-    chipsEl.appendChild(btn);
-  });
+  if (canSee) {
+    members.forEach(m => {
+      const btn = document.createElement('button');
+      btn.className = 'member-chip' + (m.id === currentMemberId ? ' active' : '');
+      const lockMark = m.pin ? '🔒' : '';
+      btn.innerHTML = `<span>${lockMark}${escapeHtml(m.name)}</span><span class="member-chip-coin">🪙${m.coins}</span>`;
+      btn.onclick = () => selectMember(m.id);
+      chipsEl.appendChild(btn);
+    });
+  }
 
   // 내 상태 배너 & 10개 진행률
-  const me = members.find(m => m.id === currentMemberId);
+  const me = canSee ? members.find(m => m.id === currentMemberId) : null;
   const banner = document.getElementById('myStatusBanner');
   const doneList = me ? getRoundDoneOf(me) : [];
 
@@ -1673,6 +2331,8 @@ function renderAll() {
       </div>
       ${badge}
     `;
+  } else if (!canSee) {
+    banner.innerHTML = '';
   } else {
     banner.innerHTML = '<div>위에서 <strong>내 이름</strong>을 눌러 4자리 비밀번호로 들어와 주세요.</div>';
   }
@@ -1722,79 +2382,106 @@ function renderAll() {
     });
   }
 
-  // 순위표
-  const sorted = [...members].sort((a, b) => (b.coins + b.settledCoins) - (a.coins + a.settledCoins));
+  // 순위표 (비공개 보호 중에는 그리지 않는다)
   const rankEl = document.getElementById('rankList');
   rankEl.innerHTML = '';
-  sorted.forEach((m, idx) => {
-    const div = document.createElement('div');
-    div.className = 'rank-row';
-    div.innerHTML = `
-      <div class="rank-left">
-        <div class="rank-num ${idx === 0 ? 'top1' : ''}">${idx + 1}</div>
-        <div>
-          <div class="rank-name">${escapeHtml(m.name)}</div>
-          <div class="rank-meta">입회비 ${formatWon(m.paid)} · 정산 ${m.settledCoins}코인</div>
-        </div>
-      </div>
-      <div class="rank-right">
-        <div class="rank-coins">🪙 ${m.coins}개</div>
-        <div class="rank-won">수령 가능 ${formatWon(m.coins * cfg.coinValue)}</div>
-      </div>
-    `;
-    rankEl.appendChild(div);
-  });
-
-  // 장부 내역
-  const logs = getLogs().slice(0, 40);
-  const logEl = document.getElementById('logList');
-  logEl.innerHTML = '';
-  if (logs.length === 0) {
-    logEl.innerHTML = '<div style="color:var(--ink-muted); padding:10px 0;">아직 기록이 없습니다.</div>';
-  } else {
-    logs.forEach(l => {
-      const dt = new Date(l.ts);
-      const tStr = `${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+  if (canSee) {
+    const sorted = [...members].sort((a, b) => (b.coins + b.settledCoins) - (a.coins + a.settledCoins));
+    sorted.forEach((m, idx) => {
       const div = document.createElement('div');
-      div.className = 'log-item';
-      const badge = l.type === 'mine' ? `🪙 +${l.coins}` : l.type === 'settle' ? `💸 -${l.coins}정산` : `💳 입금`;
+      div.className = 'rank-row';
       div.innerHTML = `
-        <div>
-          <strong>${escapeHtml(l.memberName)}</strong> · ${escapeHtml(l.note)}
-          <div style="font-size:13px; color:var(--ink-muted);">${tStr}</div>
+        <div class="rank-left">
+          <div class="rank-num ${idx === 0 ? 'top1' : ''}">${idx + 1}</div>
+          <div>
+            <div class="rank-name">${escapeHtml(m.name)}</div>
+            <div class="rank-meta">입회비 ${formatWon(m.paid)} · 정산 ${m.settledCoins}코인</div>
+          </div>
         </div>
-        <div style="font-weight:700; color:${l.type === 'mine' ? 'var(--gold)' : l.type === 'settle' ? 'var(--crimson)' : 'var(--emerald)'}; white-space:nowrap;">${badge}</div>
+        <div class="rank-right">
+          <div class="rank-coins">🪙 ${m.coins}개</div>
+          <div class="rank-won">수령 가능 ${formatWon(m.coins * cfg.coinValue)}</div>
+        </div>
       `;
-      logEl.appendChild(div);
+      rankEl.appendChild(div);
     });
   }
 
-  // 관리자 회원 목록 (비밀번호 확인 & 초기화 포함)
+  // 장부 내역 (비공개 보호 중에는 그리지 않는다)
+  const logEl = document.getElementById('logList');
+  logEl.innerHTML = '';
+  if (canSee) {
+    const logs = getLogs().slice(0, 40);
+    if (logs.length === 0) {
+      logEl.innerHTML = '<div style="color:var(--ink-muted); padding:10px 0;">아직 기록이 없습니다.</div>';
+    } else {
+      logs.forEach(l => {
+        const dt = new Date(l.ts);
+        const tStr = `${dt.getMonth()+1}/${dt.getDate()} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+        const div = document.createElement('div');
+        div.className = 'log-item';
+        const badge = l.type === 'mine' ? `🪙 +${l.coins}`
+          : l.type === 'settle' ? `💸 -${l.coins}정산`
+          : l.type === 'remove' ? '🗑 삭제' : `💳 입금`;
+        const color = l.type === 'mine' ? 'var(--gold)' : l.type === 'settle' ? 'var(--crimson)' : l.type === 'remove' ? 'var(--ink-muted)' : 'var(--emerald)';
+        div.innerHTML = `
+          <div>
+            <strong>${escapeHtml(l.memberName)}</strong> · ${escapeHtml(l.note)}
+            <div style="font-size:13px; color:var(--ink-muted);">${tStr}</div>
+          </div>
+          <div style="font-weight:700; color:${color}; white-space:nowrap;">${badge}</div>
+        `;
+        logEl.appendChild(div);
+      });
+    }
+  }
+
+  // 관리자 회원 목록 (비밀번호 확인 & 초기화 & 회원 삭제 포함)
   const admEl = document.getElementById('adminMemberList');
   admEl.innerHTML = '';
-  members.forEach(m => {
-    const div = document.createElement('div');
-    div.className = 'rank-row';
-    const pinText = m.pin ? `🔑 비번: <strong>${escapeHtml(m.pin)}</strong>` : '🔑 비번: 미설정';
-    div.innerHTML = `
-      <div>
-        <div class="rank-name">${escapeHtml(m.name)}</div>
-        <div class="rank-meta">보유 ${m.coins}코인 (${formatWon(m.coins * cfg.coinValue)}) · ${pinText}</div>
-      </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button class="btn-emerald" onclick="settleMember('${m.id}')">정산</button>
-        <button class="btn-ghost" onclick="resetMemberPin('${m.id}')">비번초기화</button>
-        <button class="btn-ghost" onclick="renameMemberPrompt('${m.id}')">이름수정</button>
-      </div>
-    `;
-    admEl.appendChild(div);
-  });
+  if (canSee) {
+    members.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'rank-row';
+      const pinText = m.pin ? `🔑 비번: <strong>${escapeHtml(m.pin)}</strong>` : '🔑 비번: 미설정';
+      div.innerHTML = `
+        <div>
+          <div class="rank-name">${escapeHtml(m.name)}</div>
+          <div class="rank-meta">보유 ${m.coins}코인 (${formatWon(m.coins * cfg.coinValue)}) · ${pinText}</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn-emerald" onclick="settleMember('${m.id}')">정산</button>
+          <button class="btn-ghost" onclick="resetMemberPin('${m.id}')">비번초기화</button>
+          <button class="btn-ghost" onclick="renameMemberPrompt('${m.id}')">이름수정</button>
+          <button class="btn-ghost btn-danger" onclick="deleteMemberPrompt('${m.id}')">회원 삭제</button>
+        </div>
+      `;
+      admEl.appendChild(div);
+    });
+  }
 
   document.getElementById('cfgFee').value = cfg.fee;
   document.getElementById('cfgCoinVal').value = cfg.coinValue;
   document.getElementById('cfgMaxCoins').value = cfg.maxCoins || 150;
   document.getElementById('cfgDailyLimit').value = cfg.dailyLimit;
   document.getElementById('cfgAdminPin').value = cfg.adminPin || '0000';
+
+  // 새 회원 입회 등록: 안내 문구·기본값이 하드코딩 30,000원이 아니라 config.fee 를 따르게
+  const feeHint = document.getElementById('newMemberFeeHint');
+  if (feeHint) feeHint.textContent = formatWon(cfg.fee);
+  const feeInput = document.getElementById('newMemberFee');
+  if (feeInput) {
+    if (lastCfgFee === null || lastCfgFee !== cfg.fee) { feeInput.value = cfg.fee; lastCfgFee = cfg.fee; }
+    else if (!feeInput.value) feeInput.value = cfg.fee;
+  }
+
+  renderMembersPublicUI();
+  renderPlayRewardCard();
+  const rewardMonthEl = document.getElementById('cfgRewardMonth');
+  if (rewardMonthEl && !rewardMonthEl.value) {
+    rewardMonthEl.value = currentMonthStr();
+    renderAdminRewardForm(rewardMonthEl.value);
+  }
 
   renderChat();
 }
@@ -1808,6 +2495,17 @@ function formatChatTime(t) {
 }
 
 function renderChat() {
+  if (!canSeeMembers()) {
+    const guardNote = document.getElementById('chatLockedNote');
+    const guardWrite = document.getElementById('chatWriteArea');
+    if (guardNote) guardNote.classList.add('hidden');
+    if (guardWrite) guardWrite.classList.add('hidden');
+    const guardCount = document.getElementById('chatCount');
+    if (guardCount) guardCount.textContent = '';
+    const guardList = document.getElementById('chatList');
+    if (guardList) guardList.innerHTML = '';
+    return;
+  }
   const me = currentMemberId && unlockedMemberId === currentMemberId ? findMember(currentMemberId) : null;
   const noteEl = document.getElementById('chatLockedNote');
   const writeEl = document.getElementById('chatWriteArea');
@@ -1934,8 +2632,14 @@ function deleteChatMessage(id) {
 }
 
 function switchTab(tab) {
+  const cfg = getConfig();
+  const memberTabs = ['mine', 'ledger', 'chat'];
+  // 비공개(보호) 중이면 코인 채굴·투명 장부·이야기방은 회원/관리자 비밀번호를 확인한 뒤에만 연다
+  if (memberTabs.indexOf(tab) !== -1 && cfg.showMembersPublic !== true && !memberSpaceUnlocked) {
+    showGate(tab);
+    return;
+  }
   if (tab === 'admin' && !adminUnlocked) {
-    const cfg = getConfig();
     const expected = cfg.adminPin || '0000';
     document.getElementById('modalTitle').textContent = '🛡️ 관리자(순철 님) 확인';
     document.getElementById('modalMsg').innerHTML = `모임 관리 화면은 관리자만 볼 수 있어요.<br>관리자 비밀번호를 입력해 주세요. (처음엔 <strong>0000</strong>)<br><br><input id="adminPinInput" class="input-box" type="password" inputmode="numeric" maxlength="6" placeholder="0000" style="text-align:center; font-size:22px; letter-spacing:6px;" /><div id="adminPinErr" style="color:var(--crimson); font-size:14px; margin-top:6px;"></div>`;
@@ -1956,6 +2660,8 @@ function switchTab(tab) {
       }
       adminUnlocked = true;
       sessionStorage.setItem(KEY_ADMIN_UNLOCKED, '1');
+      memberSpaceUnlocked = true;
+      try { sessionStorage.setItem(KEY_MEMBER_SPACE, '1'); } catch (e) {}
       document.getElementById('modalBackdrop').classList.add('hidden');
       switchTab('admin');
     };
@@ -1964,20 +2670,28 @@ function switchTab(tab) {
     document.getElementById('modalBackdrop').classList.remove('hidden');
     return;
   }
-  ['mine', 'ledger', 'chat', 'admin'].forEach(t => {
-    document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
-    document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+  ['play', 'mine', 'ledger', 'chat', 'admin', 'gate'].forEach(t => {
+    const tabEl = document.getElementById('tab-' + t);
+    if (tabEl) tabEl.classList.toggle('hidden', t !== tab);
+    const navEl = document.getElementById('nav-' + t);
+    if (navEl) navEl.classList.toggle('active', t === tab);
   });
   if (tab !== 'mine') exitGame();
   renderAll();
   // 투명 장부·이야기방 탭을 누르면 최신 공동 장부를 GET으로 다시 불러옴
   if (tab === 'ledger' || tab === 'chat') loadFromServer();
+  if (tab === 'play' && typeof window.y3ShowHome === 'function') window.y3ShowHome();
+  if (tab === 'admin') {
+    const rm = document.getElementById('cfgRewardMonth');
+    renderAdminRewardForm((rm && rm.value) ? rm.value : currentMonthStr());
+  }
+  try { window.scrollTo(0, 0); } catch (e) {}
 }
 
 // ========== 모임 관리 기능 ==========
 function addMember() {
   const name = document.getElementById('newMemberName').value.trim();
-  const fee = Math.max(0, Number(document.getElementById('newMemberFee').value || 30000));
+  const fee = Math.max(0, Number(document.getElementById('newMemberFee').value || getConfig().fee || 50000));
   if (!name) {
     showModal('이름을 입력해 주세요', '새로 들어오실 회원분 성함을 적어 주세요.', [{ label: '확인' }]);
     return;
@@ -2154,7 +2868,8 @@ function saveConfig() {
   const dailyLimit = Math.max(0, Number(document.getElementById('cfgDailyLimit').value || 0));
   const adminPin = (document.getElementById('cfgAdminPin').value || '0000').trim() || '0000';
   queueFullSave((s) => {
-    s.config = { fee, coinValue, maxCoins, dailyLimit, adminPin };
+    // 기존 config 의 monthlyRewards · showMembersPublic 을 잃지 않게 나머지 필드는 그대로 둔다
+    s.config = Object.assign({}, s.config, { fee, coinValue, maxCoins, dailyLimit, adminPin });
   }, (ok) => {
     showModal(
       ok ? '저장 완료' : '기기에 임시 저장했어요',
@@ -2762,11 +3477,1031 @@ function initPraiseTask() {
   };
 }
 
+// ========== 달별 보상 · 회원 명단 보호 · 새 관리 기능 ==========
+function showModalHtml(title, html, buttons) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMsg').innerHTML = html;
+  const act = document.getElementById('modalActions');
+  act.innerHTML = '';
+  (buttons || [{ label: '확인' }]).forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = b.cls || 'btn-primary';
+    btn.textContent = b.label;
+    btn.onclick = () => {
+      if (!b.keepOpen) document.getElementById('modalBackdrop').classList.add('hidden');
+      if (b.onClick) b.onClick(btn);
+    };
+    act.appendChild(btn);
+  });
+  document.getElementById('modalBackdrop').classList.remove('hidden');
+}
+
+function canSeeMembers() {
+  return getConfig().showMembersPublic === true || memberSpaceUnlocked === true;
+}
+
+// ---------- 이번 달 보상 카드 (3분 놀이터 첫 화면) ----------
+let playRewardOpen = false;
+
+function togglePlayReward() {
+  playRewardOpen = !playRewardOpen;
+  const body = document.getElementById('playRewardBody');
+  const btn = document.getElementById('playRewardToggle');
+  if (body) body.classList.toggle('hidden', !playRewardOpen);
+  if (btn) {
+    btn.textContent = playRewardOpen ? '보상 접어 두기 ▴' : '보상 자세히 보기 ▾';
+    btn.setAttribute('aria-expanded', playRewardOpen ? 'true' : 'false');
+  }
+}
+
+function shortRangeText(items) {
+  if (!items || !items.length) return '';
+  if (items.length === 1) return items[0];
+  return items[0] + ' ~ ' + items[items.length - 1];
+}
+
+function renderPlayRewardCard() {
+  const bodyEl = document.getElementById('playRewardBody');
+  if (!bodyEl) return;
+  const month = currentMonthStr();
+  const mr = (getConfig().monthlyRewards && typeof getConfig().monthlyRewards === 'object') ? getConfig().monthlyRewards : {};
+  const r = getMonthRewards(month);
+  const titleEl = document.getElementById('playRewardTitle');
+  const monthEl = document.getElementById('playRewardMonth');
+  const noteEl = document.getElementById('playRewardNote');
+  const footEl = document.getElementById('playRewardFoot');
+  if (titleEl) titleEl.textContent = '🎁 ' + (r.title || '이번 달 보상');
+  if (monthEl) monthEl.textContent = Number(month.slice(5)) + '월 (' + month + ')';
+  if (noteEl) {
+    noteEl.textContent = r.note || '';
+    noteEl.classList.toggle('hidden', !r.note);
+  }
+  bodyEl.innerHTML = '';
+  const groups = [
+    ['⛳ 골프 · 레슨 단계 보상', r.golfLesson],
+    ['⛳ 골프 · 타석 이용 추가', r.golfRange],
+    ['🎁 공통 보상', r.common]
+  ];
+  groups.forEach(pair => {
+    const name = pair[0];
+    const items = pair[1];
+    if (!items || !items.length) return;
+    const g = document.createElement('div');
+    g.className = 'reward-group';
+    const gn = document.createElement('div');
+    gn.className = 'reward-group-name';
+    gn.textContent = name;
+    const chips = document.createElement('div');
+    chips.className = 'reward-chips';
+    items.forEach(it => {
+      const c = document.createElement('span');
+      c.className = 'reward-chip';
+      c.textContent = it;
+      chips.appendChild(c);
+    });
+    g.appendChild(gn);
+    g.appendChild(chips);
+    bodyEl.appendChild(g);
+  });
+  const sumEl = document.getElementById('playRewardSummary');
+  if (sumEl) {
+    const parts = [];
+    if (r.golfLesson && r.golfLesson.length) parts.push('⛳ 레슨 ' + shortRangeText(r.golfLesson));
+    if (r.golfRange && r.golfRange.length) parts.push('⛳ 타석 ' + shortRangeText(r.golfRange));
+    if (r.common && r.common.length) parts.push('🎁 ' + r.common[0] + (r.common.length > 1 ? ' 등 ' + r.common.length + '가지' : ''));
+    sumEl.textContent = parts.join(' · ');
+  }
+  const bodyElNow = document.getElementById('playRewardBody');
+  if (bodyElNow) bodyElNow.classList.toggle('hidden', !playRewardOpen);
+  const togBtn = document.getElementById('playRewardToggle');
+  if (togBtn) {
+    const totalCount = (r.golfLesson || []).length + (r.golfRange || []).length + (r.common || []).length;
+    togBtn.textContent = playRewardOpen ? '보상 접어 두기 ▴' : ('보상 ' + totalCount + '가지 자세히 보기 ▾');
+    togBtn.setAttribute('aria-expanded', playRewardOpen ? 'true' : 'false');
+  }
+  if (footEl) {
+    const prev = prevMonthStr(month);
+    if (mr[month]) footEl.textContent = '이 달 보상은 모임 관리에서 정한 값이에요.';
+    else if (prev && mr[prev]) footEl.textContent = '이 달은 따로 정하지 않아 지난 달 보상을 그대로 보여 드려요.';
+    else footEl.textContent = '이 달은 아직 따로 정하지 않아 기본 보상을 보여 드려요.';
+  }
+}
+
+// ---------- 달별 보상 설정 (모임 관리) ----------
+function renderAdminRewardForm(month) {
+  const monthEl = document.getElementById('cfgRewardMonth');
+  if (!monthEl) return;
+  if (month) monthEl.value = month;
+  if (!monthEl.value) monthEl.value = currentMonthStr();
+  const m = monthEl.value;
+  const res = getMonthRewardsForEdit(m);
+  const e = res.entry;
+  document.getElementById('cfgRewardTitle').value = e.title || '';
+  document.getElementById('cfgRewardNote').value = e.note || '';
+  document.getElementById('cfgRewardLesson').value = (e.golfLesson || []).join(', ');
+  document.getElementById('cfgRewardRange').value = (e.golfRange || []).join(', ');
+  document.getElementById('cfgRewardCommon').value = (e.common || []).join(', ');
+  const noteEl = document.getElementById('rewardSavedNote');
+  if (noteEl) noteEl.textContent = res.saved
+    ? (m + '에 저장된 보상을 불러왔어요.')
+    : (m + '에 저장된 보상이 없어 지난 달/기본 값을 채워 두었어요. 고친 뒤 저장을 누르세요.');
+}
+
+function loadPrevMonthRewards() {
+  const monthEl = document.getElementById('cfgRewardMonth');
+  const m = (monthEl && monthEl.value) ? monthEl.value : currentMonthStr();
+  const prev = prevMonthStr(m);
+  if (!prev) return;
+  const mr = (getConfig().monthlyRewards && typeof getConfig().monthlyRewards === 'object') ? getConfig().monthlyRewards : {};
+  const src = mr[prev] ? sanitizeRewardEntry(mr[prev]) : getMonthRewardsForEdit(prev).entry;
+  document.getElementById('cfgRewardTitle').value = src.title || '';
+  document.getElementById('cfgRewardNote').value = src.note || '';
+  document.getElementById('cfgRewardLesson').value = (src.golfLesson || []).join(', ');
+  document.getElementById('cfgRewardRange').value = (src.golfRange || []).join(', ');
+  document.getElementById('cfgRewardCommon').value = (src.common || []).join(', ');
+  const noteEl = document.getElementById('rewardSavedNote');
+  if (noteEl) noteEl.textContent = prev + ' 설정을 불러왔어요. ' + m + '에 저장하려면 아래 저장 버튼을 누르세요.';
+}
+
+function saveMonthRewards() {
+  const monthEl = document.getElementById('cfgRewardMonth');
+  const m = monthEl ? String(monthEl.value || '').trim() : '';
+  if (!/^\d{4}-\d{2}$/.test(m)) {
+    showModal('달을 골라 주세요', '보상을 바꿀 달을 먼저 골라 주세요.', [{ label: '확인' }]);
+    return;
+  }
+  const entry = {
+    title: (document.getElementById('cfgRewardTitle').value || '').trim().slice(0, 40) || (Number(m.slice(5)) + '월 청춘 보상'),
+    note: (document.getElementById('cfgRewardNote').value || '').trim().slice(0, 80),
+    golfLesson: parseRewardList(document.getElementById('cfgRewardLesson').value),
+    golfRange: parseRewardList(document.getElementById('cfgRewardRange').value),
+    common: parseRewardList(document.getElementById('cfgRewardCommon').value)
+  };
+  if (!entry.golfLesson.length || !entry.golfRange.length || !entry.common.length) {
+    showModal('보상 항목을 채워 주세요', '골프 레슨 단계 보상, 골프 타석 이용 추가, 공통 보상을 하나 이상씩 적어 주세요. (쉼표나 줄바꿈으로 나눠요)', [{ label: '확인' }]);
+    return;
+  }
+  queueFullSave((s) => {
+    if (!s.config.monthlyRewards || typeof s.config.monthlyRewards !== 'object') s.config.monthlyRewards = {};
+    s.config.monthlyRewards[m] = entry;
+  }, (ok) => {
+    renderPlayRewardCard();
+    const noteEl = document.getElementById('rewardSavedNote');
+    if (noteEl) noteEl.textContent = m + ' 보상을 저장했어요.';
+    showModal(
+      ok ? '저장 완료' : '기기에 임시 저장했어요',
+      ok
+        ? (m + ' 보상이 ' + (APP_MODE === 'local' ? '이 기기에' : '공동 장부에') + ' 저장되어 3분 놀이터에 바로 보여요.')
+        : (m + ' 보상을 이 기기에 저장했지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.'),
+      [{ label: '확인' }]
+    );
+  });
+}
+
+// ---------- 기존 회원 명단 공개 / 비공개(보호) ----------
+function renderMembersPublicUI() {
+  const pub = getConfig().showMembersPublic === true;
+  const bPriv = document.getElementById('btnMembersPrivate');
+  const bPub = document.getElementById('btnMembersPublic');
+  if (!bPriv || !bPub) return;
+  bPriv.classList.toggle('is-on', !pub);
+  bPub.classList.toggle('is-on', pub);
+  bPriv.setAttribute('aria-pressed', pub ? 'false' : 'true');
+  bPub.setAttribute('aria-pressed', pub ? 'true' : 'false');
+  const st = document.getElementById('membersPublicState');
+  if (st) st.textContent = pub
+    ? '지금은 공개 상태예요. 누구나 회원 명단과 장부를 볼 수 있어요.'
+    : '지금은 비공개(보호) 상태예요. 회원 비밀번호나 관리자 비밀번호를 넣어야 회원 공간이 열려요.';
+}
+
+function setMembersPublic(open) {
+  const want = open === true;
+  if ((getConfig().showMembersPublic === true) === want) {
+    showModal(
+      '이미 ' + (want ? '공개' : '비공개') + ' 상태예요',
+      want ? '이미 회원 명단이 공개되어 있어요.' : '이미 회원 명단이 비공개로 보호되고 있어요.',
+      [{ label: '확인' }]
+    );
+    return;
+  }
+  showModalHtml(
+    want ? '👀 기존 회원 명단을 공개할까요?' : '🔒 기존 회원 명단을 비공개로 보호할까요?',
+    want
+      ? '공개하면 3분 놀이터 화면과 비로그인 상태에서도 회원 이름·코인·거래내역·이야기방 글이 누구에게나 보여요.'
+      : '비공개로 바꾸면 회원 이름·코인·거래내역·이야기방 글이 보이지 않고, 회원 비밀번호나 관리자 비밀번호를 넣어야 회원 공간이 열려요.',
+    [
+      { label: '취소', cls: 'btn-ghost' },
+      { label: want ? '공개하기' : '비공개로 바꾸기', cls: 'btn-primary', onClick: () => {
+          queueFullSave((s) => { s.config.showMembersPublic = want; }, (ok) => {
+            renderAll();
+            showModal(
+              ok ? '바뀌었어요' : '기기에 임시 저장했어요',
+              ok
+                ? (want ? '이제 누구나 회원 명단을 볼 수 있어요.' : '이제 회원 비밀번호를 넣어야 회원 공간이 열려요.')
+                : '서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.',
+              [{ label: '확인' }]
+            );
+          });
+        } }
+    ]
+  );
+}
+
+// ---------- 회원 삭제 (인앱 확인창 · confirm() 사용 안 함) ----------
+function deleteMemberPrompt(id) {
+  const m = findMember(id);
+  if (!m) return;
+  showModalHtml(
+    '🗑 회원 삭제 확인',
+    `<strong>${escapeHtml(m.name)}</strong> 님을 회원 명단에서 지울까요?<br><br>보유 ${m.coins}코인 · 납입 ${formatWon(m.paid)} 기록이 이 명단에서 함께 빠져요.<br><strong>지운 뒤에는 되돌릴 수 없어요.</strong>`,
+    [
+      { label: '취소', cls: 'btn-ghost' },
+      { label: '회원 삭제', cls: 'btn-primary', onClick: () => {
+          queueFullSave((s) => {
+            const idx = s.members.findIndex(x => x.id === id);
+            if (idx === -1) return { cancelled: true };
+            const removed = s.members[idx];
+            s.members.splice(idx, 1);
+            s.txs.unshift({
+              id: makeTxId(), ts: Date.now(), memberId: removed.id, memberName: removed.name,
+              type: 'remove', note: '회원 삭제 (관리자)', amount: 0, coins: 0
+            });
+            if (currentMemberId === id) {
+              currentMemberId = '';
+              unlockedMemberId = '';
+              try { localStorage.removeItem(KEY_SELECTED_MEM); } catch (e) {}
+            }
+          }, (ok) => {
+            if (findMember(id)) {
+              showModal('회원을 찾을 수 없어요', '이미 지워졌거나 명단에 없는 회원이에요.', [{ label: '확인' }]);
+              return;
+            }
+            showModal(
+              ok ? '회원을 지웠어요' : '기기에 임시 저장했어요',
+              ok
+                ? `${m.name} 님이 회원 명단에서 삭제되었습니다.`
+                : `${m.name} 님을 기기에서 지웠지만 서버 연결이 약해요. 새로고침을 눌러 다시 전송해 주세요.`,
+              [{ label: '확인' }]
+            );
+          });
+        } }
+    ]
+  );
+}
+
+// ---------- 회원 전용 공간 잠금(PIN) 안내 ----------
+function showGate(tab) {
+  pendingGateTab = tab;
+  ['play', 'mine', 'ledger', 'chat', 'admin', 'gate'].forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.classList.toggle('hidden', t !== 'gate');
+    const nav = document.getElementById('nav-' + t);
+    if (nav) nav.classList.toggle('active', t === tab);
+  });
+  const err = document.getElementById('gateErr');
+  if (err) err.textContent = '';
+  const inp = document.getElementById('gatePinInput');
+  if (inp) inp.value = '';
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
+function submitGatePin() {
+  const inp = document.getElementById('gatePinInput');
+  const val = (inp ? inp.value : '').trim();
+  const err = document.getElementById('gateErr');
+  if (!/^\d{4,6}$/.test(val)) {
+    if (err) err.textContent = '숫자 4자리 비밀번호를 입력해 주세요.';
+    return;
+  }
+  const cfg = getConfig();
+  const isAdmin = val === String(cfg.adminPin || '0000');
+  const matched = getMembers().filter(m => m.pin && String(m.pin) === val);
+  if (!isAdmin && matched.length === 0) {
+    if (err) err.textContent = '비밀번호가 맞지 않아요. 잊으셨으면 모임 관리자에게 물어보세요.';
+    return;
+  }
+  memberSpaceUnlocked = true;
+  try { sessionStorage.setItem(KEY_MEMBER_SPACE, '1'); } catch (e) {}
+  if (isAdmin) {
+    adminUnlocked = true;
+    try { sessionStorage.setItem(KEY_ADMIN_UNLOCKED, '1'); } catch (e) {}
+  }
+  if (matched.length === 1) {
+    const m = matched[0];
+    currentMemberId = m.id;
+    unlockedMemberId = m.id;
+    try { localStorage.setItem(KEY_SELECTED_MEM, m.id); } catch (e) {}
+  } else {
+    currentMemberId = '';
+    unlockedMemberId = '';
+  }
+  const target = (pendingGateTab && pendingGateTab !== 'gate') ? pendingGateTab : 'mine';
+  pendingGateTab = '';
+  switchTab(target);
+  if (matched.length > 1) {
+    showModal('이름을 골라 주세요', '위의 회원 이름 중에서 본인 이름을 누르고 4자리 비밀번호를 한 번 더 넣어 주세요.', [{ label: '확인' }]);
+  }
+}
+
+// ---------- 홈 화면에 추가 · 카톡 링크 복사 ----------
+function showInstallGuide() {
+  showModalHtml(
+    '📲 홈 화면에 추가하는 방법',
+    '<div style="text-align:left; font-size:16.5px; line-height:1.75; color:var(--ink);">' +
+      '<strong>📱 안드로이드 폰</strong><br>① 오른쪽 위 <strong>⋮</strong> (점 세 개) 누르기<br>② <strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong> 누르기' +
+      '<hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />' +
+      '<strong>🍎 아이폰</strong><br>① 아래 가운데 <strong>공유</strong> 버튼(⬆) 누르기<br>② <strong>홈 화면에 추가</strong> 누르기' +
+    '</div>',
+    [{ label: '알겠어요' }]
+  );
+}
+
+function getShareUrl() { return 'https://aa46506020-ui.github.io/scaling-parakeet/coin/'; }
+
+function getShareText() {
+  return '🎯 청춘 놀이터 · 3분 퀴즈 & 코인방\n하루 3분! 골프·두뇌 퀴즈 3문제를 입회비도 비밀번호도 없이 바로 풀어 보세요.\n👉 ' + getShareUrl();
+}
+
+function showShareGuide() {
+  const text = getShareText();
+  showModalHtml(
+    '💬 카톡에 보낼 링크',
+    '<p style="font-size:15.5px; color:var(--ink-muted); margin:0 0 10px; word-break:keep-all;">아래 글을 복사해서 카톡방에 붙여 넣으면 돼요.<br>복사 버튼이 안 되면 <strong>글 상자를 길게 눌러</strong> ‘복사’를 누르세요.</p>' +
+    '<textarea id="shareTextBox" class="input-box" readonly rows="4" style="font-size:14.5px; line-height:1.5; text-align:left;">' + escapeHtml(text) + '</textarea>' +
+    '<p id="shareCopyMsg" style="font-size:14px; color:var(--emerald); margin:8px 0 0; min-height:20px;"></p>',
+    [
+      { label: '닫기', cls: 'btn-ghost' },
+      { label: '📋 복사하기', cls: 'btn-primary', keepOpen: true, onClick: () => {
+          const ta = document.getElementById('shareTextBox');
+          const msg = document.getElementById('shareCopyMsg');
+          let ok = false;
+          try {
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            ok = document.execCommand('copy');
+          } catch (e) { ok = false; }
+          if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+            try { navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+          }
+          if (msg) msg.textContent = ok
+            ? '복사됐어요! 카톡방에 붙여 넣어 보내 보세요.'
+            : '자동 복사가 안 되니, 글 상자를 길게 눌러 복사해 주세요.';
+        } }
+    ]
+  );
+  const ta = document.getElementById('shareTextBox');
+  if (ta) {
+    ta.addEventListener('click', () => { try { ta.select(); } catch (e) {} });
+    ta.addEventListener('focus', () => { try { ta.select(); } catch (e) {} });
+  }
+}
+
+// ========== 3분 놀이터 (골프·두뇌 3단 난이도 123문제) ==========
+(function () {
+  'use strict';
+
+  /* ── 저장 규칙 ──
+     키 하나에 한 가지씩: 별명(y3:name), 날짜·분야별 결과(y3:day:YYYY-MM-DD:golf|brain), 난이도(y3:level).
+     페이지가 열릴 때는 아무것도 쓰지 않고, 사용자가 누르거나 입력할 때만 저장한다. */
+  var PREFIX = 'y3:';
+  var NAME_KEY = PREFIX + 'name';
+  var DAY_PREFIX = PREFIX + 'day:';
+  var QUIZ_SIZE = 3;
+
+  var LEVEL_KEY = PREFIX + 'level';
+  var DEFAULT_LEVEL = 'normal';
+  var LEVEL_ORDER = ['easy', 'normal', 'hard'];
+  var LEVELS = {
+    easy:   { id: 'easy',   label: '쉬움', avg: 82 },
+    normal: { id: 'normal', label: '보통', avg: 70 },
+    hard:   { id: 'hard',   label: '고수', avg: 54 }
+  };
+
+  var MODES = {
+    golf: {
+      id: 'golf',
+      tag: '⛳ 연습장 골프 퀴즈',
+      shortTag: '⛳ 골프 퀴즈',
+      share: function (score, levelLabel) {
+        return '오늘 3분 골프 퀴즈 [' + levelLabel + '] ' + score + '점 맞혔어요! 당신도 도전해 보세요 ⛳\n' + 'https://aa46506020-ui.github.io/scaling-parakeet/coin/';
+      }
+    },
+    brain: {
+      id: 'brain',
+      tag: '🧠 모임 두뇌 퀴즈',
+      shortTag: '🧠 두뇌 퀴즈',
+      share: function (score, levelLabel) {
+        return '오늘 3분 두뇌 퀴즈 [' + levelLabel + '] ' + score + '점 맞혔어요! 당신도 도전해 보세요 🧠\n' + 'https://aa46506020-ui.github.io/scaling-parakeet/coin/';
+      }
+    }
+  };
+
+  /* ── 문제 풀: 2개 입구 × 3개 난이도 = 123문제 ── */
+  var QUESTION_SETS = {
+      golf: {
+        easy: [
+          {"cat": "기본 규칙", "q": "기준 타수(파)보다 1타 적게 치면 무엇이라고 할까요?", "opts": ["버디", "보기", "이글", "파"], "a": "버디", "exp": "파보다 1타 적으면 버디, 2타 적으면 이글이에요."},
+          {"cat": "기본 규칙", "q": "기준 타수(파)보다 1타 많이 치면 무엇이라고 할까요?", "opts": ["보기", "버디", "이글", "홀인원"], "a": "보기", "exp": "파보다 1타 많으면 보기, 2타 많으면 더블보기예요."},
+          {"cat": "기본 규칙", "q": "기준 타수(파)보다 2타 적게 치면 무엇이라고 할까요?", "opts": ["이글", "버디", "보기", "알바트로스"], "a": "이글", "exp": "파보다 2타 적으면 이글이에요. 아주 멋진 샷이지요!"},
+          {"cat": "기본 규칙", "q": "공을 단 한 번에 홀에 넣는 것은 무엇이라고 할까요?", "opts": ["홀인원", "이글", "버디", "파"], "a": "홀인원", "exp": "한 번에 넣으면 홀인원이라고 해요."},
+          {"cat": "기본 규칙", "q": "코스 경계선 밖으로 공이 나가는 것을 무엇이라고 할까요?", "opts": ["OB(아웃 오브 바운즈)", "해저드", "러프", "페어웨이"], "a": "OB(아웃 오브 바운즈)", "exp": "코스 경계 밖으로 나간 공은 OB라고 해요."},
+          {"cat": "기본 규칙", "q": "보통 한 조에 몇 명이 함께 라운딩할까요?", "opts": ["4명", "2명", "6명", "8명"], "a": "4명", "exp": "보통 4명이 한 조로 도는데, 3명이 치기도 해요."},
+          {"cat": "기본 규칙", "q": "공을 올려놓고 첫 샷을 하는 작은 받침대의 이름은?", "opts": ["티", "마커", "레이크", "퍼터"], "a": "티", "exp": "티 위에 공을 올려놓고 티샷을 해요."},
+          {"cat": "기본 규칙", "q": "홀마다 친 타수를 적는 종이를 무엇이라고 할까요?", "opts": ["스코어카드", "티켓", "레슨노트", "영수증"], "a": "스코어카드", "exp": "점수를 적는 종이가 스코어카드예요."},
+          {"cat": "클럽", "q": "티샷을 멀리 보낼 때 가장 많이 쓰는 가장 긴 클럽은?", "opts": ["드라이버", "퍼터", "샌드웨지", "7번 아이언"], "a": "드라이버", "exp": "드라이버는 클럽 가운데 가장 길고 멀리 보내는 클럽이에요."},
+          {"cat": "클럽", "q": "그린 위에서 공을 굴려 넣을 때 쓰는 클럽은?", "opts": ["퍼터", "드라이버", "우드", "웨지"], "a": "퍼터", "exp": "그린에서는 퍼터로 공을 굴려 넣어요."},
+          {"cat": "클럽", "q": "그린 주변에서 공을 높이 띄워 짧게 보내기 좋은 클럽은?", "opts": ["샌드웨지", "드라이버", "퍼터", "3번 우드"], "a": "샌드웨지", "exp": "웨지는 공을 높이 띄워 그린에 멈추기 좋아요."},
+          {"cat": "스윙", "q": "오른손잡이가 친 공이 오른쪽으로 심하게 휘어 나가면?", "opts": ["슬라이스", "훅", "이글", "홀인원"], "a": "슬라이스", "exp": "오른손잡이 공이 오른쪽으로 크게 휘면 슬라이스예요."},
+          {"cat": "스윙", "q": "오른손잡이가 친 공이 왼쪽으로 심하게 휘어 나가면?", "opts": ["훅", "슬라이스", "버디", "파"], "a": "훅", "exp": "왼쪽으로 크게 휘면 훅이에요."},
+          {"cat": "스윙", "q": "공의 윗부분을 맞아 땅에 닿은 채로 굴러가면 무엇이라고 할까요?", "opts": ["토핑", "슬라이스", "훅", "이글"], "a": "토핑", "exp": "공 윗부분을 맞으면 공이 땅에 닿은 채로 굴러가요."},
+          {"cat": "매너", "q": "다른 사람이 공을 칠 때 어디에 서 있는 게 좋을까요?", "opts": ["치는 사람 뒤쪽 안전한 곳", "공 바로 앞", "그린 한가운데", "홀 옆"], "a": "치는 사람 뒤쪽 안전한 곳", "exp": "공에 맞지 않게 치는 사람 뒤쪽이나 옆에서 기다려요."},
+          {"cat": "매너", "q": "벙커에서 공을 친 뒤에는 어떻게 해야 할까요?", "opts": ["발자국을 레이크로 고르고 나온다", "그냥 나온다", "모래를 한 줌 가져간다", "발로 더 밟고 나온다"], "a": "발자국을 레이크로 고르고 나온다", "exp": "다음 사람도 편하게 칠 수 있게 모래를 고르고 나와요."},
+          {"cat": "용어", "q": "그린에서 퍼팅 순서는 어떻게 정할까요?", "opts": ["홀에서 먼 공을 가진 사람부터", "홀에서 가까운 사람부터", "나이 많은 사람부터", "순서는 상관없다"], "a": "홀에서 먼 공을 가진 사람부터", "exp": "홀에서 먼 공부터 차례로 퍼팅해요."},
+          {"cat": "용어", "q": "18개 홀의 기본 타수는 보통 몇 타일까요?", "opts": ["72타", "36타", "54타", "100타"], "a": "72타", "exp": "18홀 기본 타수는 보통 72타예요."}
+        ],
+        normal: [
+          {"cat": "룰·깃대", "q": "2019년부터 깃대를 꽂아 둔 채 그린에서 퍼팅한 공이 깃대에 맞고 들어갔어요. 룰은?", "opts": ["페널티 없이 홀 아웃", "1벌타 추가", "2벌타 추가", "다시 퍼팅"], "a": "페널티 없이 홀 아웃", "exp": "지금 룰에서는 그린에서 친 공이 꽂힌 깃대에 맞아도 페널티가 없어요. 옛날에는 2벌타였지요."},
+          {"cat": "룰·드롭", "q": "2019년부터 구제를 받을 때 공을 어느 높이에서 떨어뜨리나요?", "opts": ["무릎 높이", "어깨 높이", "허리 높이", "머리 높이"], "a": "무릎 높이", "exp": "2019년 개정으로 어깨 높이에서 무릎 높이로 낮아졌어요. 서서 팔을 늘어뜨린 무릎 높이에서 떨어뜨려요."},
+          {"cat": "룰·분실구", "q": "공을 잃어버렸거나 OB가 났을 때 공을 찾을 수 있는 시간은?", "opts": ["3분", "5분", "2분", "10분"], "a": "3분", "exp": "2019년부터 찾는 시간이 5분에서 3분으로 줄었어요. 3분이 지나면 분실구로 보고 1벌타 후 다시 쳐요."},
+          {"cat": "룰·페널티 구역", "q": "빨간 말뚝으로 표시된 페널티 구역(예전 해저드)에 공이 들어갔을 때 구제를 받으면 벌타는?", "opts": ["1벌타", "2벌타", "벌타 없음", "3벌타"], "a": "1벌타", "exp": "페널티 구역 구제는 1벌타예요. 공이 마지막으로 경계를 넘은 지점을 기준으로 구제해요."},
+          {"cat": "룰·OB", "q": "공이 화이트 말뚝 밖으로 나가는 OB가 났어요. 어떻게 하나요?", "opts": ["1벌타를 받고 나갔던 자리에서 다시 친다", "2벌타를 받고 공이 멈춘 곳에서 친다", "벌타 없이 그 자리에서 친다", "1벌타를 받고 공이 멈춘 곳에서 친다"], "a": "1벌타를 받고 나갔던 자리에서 다시 친다", "exp": "OB는 \"스트로크 앤 디스턴스\"예요. 1벌타를 받고 방금 친 그 자리에서 다시 쳐요."},
+          {"cat": "룰·드롭", "q": "구제 드롭을 했는데 공이 구제 구역 밖으로 굴러 멈췄어요. 어떻게 해야 할까요?", "opts": ["다시 드롭한다", "그 자리에서 그냥 친다", "1벌타를 받고 다시 드롭한다", "공을 주워서 손으로 놓는다"], "a": "다시 드롭한다", "exp": "구제 구역 밖에 멈추면 다시 드롭해요. 두 번 해도 밖이면 두 번째 공이 처음 닿은 자리에 놓고 쳐요."},
+          {"cat": "경기 방식", "q": "각 홀의 점수 합이 아니라, 홀마다 이기고 지는 것으로 승패를 가르는 경기 방식은?", "opts": ["매치 플레이", "스트로크 플레이", "스킨스 게임", "베터 볼"], "a": "매치 플레이", "exp": "매치 플레이는 홀 단위 승패를 겨루고, 스트로크 플레이는 18홀 총 타수로 겨뤄요."},
+          {"cat": "룰·티박스", "q": "스트로크 플레이에서 티박스 밖에서 티샷을 했어요. 어떻게 되나요?", "opts": ["2벌타를 받고 티박스 안에서 다시 친다", "그대로 진행한다", "1벌타를 받고 그 자리에서 친다", "실격이다"], "a": "2벌타를 받고 티박스 안에서 다시 친다", "exp": "스트로크 플레이에서 티박스 밖에서 친 공은 2벌타예요. 반드시 티박스 안에서 다시 쳐야 해요."},
+          {"cat": "용어", "q": "이제 \"해저드\"라는 말 대신 쓰는 새 이름은?", "opts": ["페널티 구역", "장해 구역", "러프 구역", "벙커 구역"], "a": "페널티 구역", "exp": "2019년 개정으로 해저드가 페널티 구역으로 이름이 바뀌었어요."},
+          {"cat": "룰·벙커", "q": "벙커에서 연습 스윙을 하다가 클럽이 모래를 쳤어요. 벌타는?", "opts": ["2벌타", "1벌타", "벌타 없음", "실격"], "a": "2벌타", "exp": "벙커에서 연습 스윙이나 백스윙으로 모래를 건드리면 2벌타예요(일반 벌타)."},
+          {"cat": "그린", "q": "그린 위 공의 자리를 표시할 때 쓰는 것은?", "opts": ["볼마커", "티", "레이크", "수건"], "a": "볼마커", "exp": "공을 집기 전에 공 뒤에 볼마커(동전·티 등)를 놓고 자리를 표시해요."},
+          {"cat": "그린", "q": "2019년부터 그린 위에서 고칠 수 있게 된 것은?", "opts": ["스파이크 자국(발자국)", "벙커 모래", "러프의 긴 풀", "페어웨이 흙"], "a": "스파이크 자국(발자국)", "exp": "2019년 개정으로 그린 위의 볼 자국뿐 아니라 스파이크 자국 등 손상도 고칠 수 있게 되었어요."},
+          {"cat": "코스 관리", "q": "바람이 부는 날 그린을 향해 높은 탄도로 띄우면 안 좋은 이유로 맞는 것은?", "opts": ["바람에 밀려 거리와 방향이 크게 흔들린다", "공이 무거워진다", "그린이 좁아진다", "퍼터를 못 쓴다"], "a": "바람에 밀려 거리와 방향이 크게 흔들린다", "exp": "바람이 있을 때는 낮은 탄도로 쳐야 바람 영향을 덜 받아요."},
+          {"cat": "코스 관리", "q": "앞 페어웨이가 좁고 옆에 페널티 구역이 있을 때 좋은 전략은?", "opts": ["숫자 큰 클럽으로 페어웨이 한가운데를 노린다", "드라이버로 최대한 멀리 친다", "페널티 구역 쪽을 노린다", "눈을 감고 친다"], "a": "숫자 큰 클럽으로 페어웨이 한가운데를 노린다", "exp": "코스 매니지먼트의 기본은 위험을 피해 페어웨이에 안전하게 올리는 거예요."},
+          {"cat": "벙커 샷", "q": "벙커 샷을 할 때 공을 맞혀야 하는 곳은?", "opts": ["공 뒤의 모래", "공의 한가운데", "공의 윗부분", "공 앞의 모래만"], "a": "공 뒤의 모래", "exp": "웨지로 공 뒤 모래를 먼저 때리며 공을 모래와 함께 띄워요."},
+          {"cat": "티박스", "q": "티샷은 티박스 안 어디에나 공을 놓고 쳐도 되나요?", "opts": ["네, 티박스 안이면 어디든 좋아요", "아니요, 가운데에만 놔야 해요", "아니요, 마커 바깥에 놔야 해요", "아니요, 왼쪽 끝에만 놔야 해요"], "a": "네, 티박스 안이면 어디든 좋아요", "exp": "티박스는 티 마커 두 개를 잇는 선에서 뒤쪽으로 2클럽 길이예요. 그 안이면 어디에 놓고 쳐도 되어요."}
+        ],
+        hard: [
+          {"cat": "룰·임시수", "q": "공이 홀까지 150m 지점에 있는 임시수(임시 장애물, TIO) 바로 옆에 멈췄어요. 홈에 더 가깝지 않게 임시수에서 완전히 벗어나는 가장 가까운 지점은 홀까지 152m 지점이에요. 임시수 구제의 기준점은 어디인가요?", "opts": ["홀까지 152m인 가장 가까운 완전 구제 지점", "홀까지 150m인 공 옆 지점", "홀까지 148m인 더 가까운 지점", "임시수에서 1클럽 길이 뒤"], "a": "홀까지 152m인 가장 가까운 완전 구제 지점", "exp": "임시수나 수리지 같은 장애물 구제의 기준점은 \"홈에 더 가깝지 않은, 장애물을 완전히 벗어나는 가장 가까운 지점\"이에요."},
+          {"cat": "룰·언플레이어블", "q": "벙커 밖에 있는 공을 언플레이어블로 선언했을 때, 1벌타로 쓸 수 있는 구제 방법이 아닌 것은?", "opts": ["홀에 더 가까운 쪽 2클럽 길이 이내에 드롭", "공에서 2클럽 길이 이내, 홈에 가깝지 않게 드롭", "공과 홈을 잇는 선 뒤쪽으로 얼마든지 물러나 드롭", "이전에 친 자리로 돌아가 다시 치기"], "a": "홀에 더 가까운 쪽 2클럽 길이 이내에 드롭", "exp": "옵션은 스트로크 앤 디스턴스, 백온더라인, 측면 2클럽 길이(홈에 더 가깝지 않게) 세 가지예요. 홀에 가까운 쪽은 안 돼요."},
+          {"cat": "룰·벙커", "q": "벙커 안 공을 언플레이어블로 선언하고, 벙커 밖으로 나와 공과 홈을 잇는 선 뒤에 드롭하려면 벌타는?", "opts": ["2벌타", "1벌타", "3벌타", "벌타 없음"], "a": "2벌타", "exp": "벙커 안에서 측면·백온더라인 구제는 1벌타(벙커 안에서만)이고, 벙커 밖으로 빠지는 방법은 1벌타가 더해져 모두 2벌타예요."},
+          {"cat": "룰·클럽", "q": "스트로크 플레이에서 14개가 넘는 15개 클럽을 가방에 넣고 스타트했어요. 벌타는?", "opts": ["2벌타 (그 이상도 최대 4벌타)", "1벌타", "4벌타", "실격"], "a": "2벌타 (그 이상도 최대 4벌타)", "exp": "클럽은 14개까지예요. 초과하면 스트로크 플레이는 2벌타(최대 4벌타), 매치 플레이는 홀 하나를 빼앗겨요(최대 2홀)."},
+          {"cat": "룰·캐디", "q": "퍼팅을 하려고 자세를 잡았는데, 캐디가 공 뒤에 서서 정렬을 도와주고 있어요. 페널티를 피하려면?", "opts": ["공을 치기 전에 자세를 풀고 캐디도 공 뒤에서 빠지면 된다", "그대로 쳐도 된다", "캐디가 옆에 있으면 1벌타만 내면 된다", "캐디가 손가락으로 방향만 가리키면 된다"], "a": "공을 치기 전에 자세를 풀고 캐디도 공 뒤에서 빠지면 된다", "exp": "어드레스를 잡은 뒤 캐디가 공 뒤쪽 \"제한 구역\"에서 정렬을 도우면 일반 벌타(스트로크 플레이 2벌타)예요. 자세를 풀고 캐디가 빠지면 페널티가 없어요."},
+          {"cat": "룰·움직이는 볼", "q": "아직 마크하지 않은 그린 위의 공이 바람에 굴러 다른 자리에 멈췄어요. 어떻게 하나요?", "opts": ["페널티 없이 새 자리에서 친다", "페널티 없이 원래 자리에 놓는다", "1벌타를 받고 원래 자리에 놓는다", "1벌타를 받고 새 자리에서 친다"], "a": "페널티 없이 새 자리에서 친다", "exp": "그린 위 공이라도 마크해 들었다 다시 놓은 공이 아니면, 자연 힘(바람·물)에 움직였을 때 페널티 없이 새 자리에서 쳐요."},
+          {"cat": "룰·움직이는 볼", "q": "마크하고 집었다가 제자리에 다시 놓은 그린 위 공이 바람에 굴러갔어요. 어떻게 하나요?", "opts": ["페널티 없이 원래 자리에 다시 놓는다", "페널티 없이 새 자리에서 친다", "1벌타를 받고 원래 자리에 놓는다", "1벌타를 받고 새 자리에서 친다"], "a": "페널티 없이 원래 자리에 다시 놓는다", "exp": "한 번 집었다가 다시 놓은 그린 위 공은 바람에 움직여도 원래 자리에 다시 놓아요. 페널티는 없어요."},
+          {"cat": "룰·그린", "q": "퍼팅 라인을 살피다가 발이 스쳐 그린 위 공이 움직였어요. 어떻게 하나요?", "opts": ["페널티 없이 원래 자리에 놓고 친다", "1벌타를 받고 원래 자리에 놓고 친다", "페널티 없이 새 자리에서 친다", "1벌타를 받고 새 자리에서 친다"], "a": "페널티 없이 원래 자리에 놓고 친다", "exp": "그린 위에서 일어난 우연한 움직임은 2019년 개정으로 페널티가 없어요. 공만 원래 자리에 놓으면 돼요."},
+          {"cat": "룰·외부 영향", "q": "동반자가 친 공이 내 공에 맞아 내 공이 OB 쪽으로 굴러갔어요. 내 공은?", "opts": ["페널티 없이 원래 자리에 놓고 친다", "새 자리에서 친다", "1벌타를 받고 원래 자리에 놓는다", "OB로 처리한다"], "a": "페널티 없이 원래 자리에 놓고 친다", "exp": "동반자의 공이나 외부 영향이 내 공을 움직이면 페널티 없이 원래 자리에 다시 놓고 쳐요."},
+          {"cat": "룰·마커", "q": "그린에서 볼마커를 놓지 않고 공을 집어 올렸어요. 어떻게 되나요?", "opts": ["1벌타를 받고 원래 자리에 놓고 친다", "벌타 없이 원래 자리에 놓고 친다", "2벌타를 받고 원래 자리에 놓고 친다", "그 공을 다른 자리에서 친다"], "a": "1벌타를 받고 원래 자리에 놓고 친다", "exp": "그린 위 공을 자리를 표시하지 않고 집으면 1벌타예요. 원래 자리에 놓고 쳐요."},
+          {"cat": "스윙 물리", "q": "오른손잡이가 드라이버 페이스의 토우(끝) 쪽에 맞히면 공에 어떤 스핀이 생기기 쉬운가요?", "opts": ["훅 스핀 (왼쪽으로 휘는 쪽)", "슬라이스 스핀 (오른쪽으로 휘는 쪽)", "백스핀만 세진다", "스핀이 전혀 없다"], "a": "훅 스핀 (왼쪽으로 휘는 쪽)", "exp": "기어 이펙트 때문이에요. 토우에 맞으면 공은 훅 방향, 힐에 맞으면 슬라이스 방향으로 휘어요."},
+          {"cat": "스윙 물리", "q": "드라이버로 최대 거리를 내기 좋은 어택 앵글(클럽헤드가 공에 닿는 방향)은?", "opts": ["조금 위로 올라가는 상향 (약 +2~5도)", "많이 내려치는 하향 (약 -5도)", "완전히 수평 (0도)", "공을 위에서 찍어 누르는 하향"], "a": "조금 위로 올라가는 상향 (약 +2~5도)", "exp": "드라이버는 공을 약간 위로 올려 치면 탄도와 거리가 좋아져요. 반대로 아이언은 내려치는 하향이 좋아요."},
+          {"cat": "클럽 선택", "q": "모래가 단단한 벙커나 단단한 페어웨이에서 좋은 웨지는?", "opts": ["바운스가 낮은 웨지", "바운스가 높은 웨지", "페이스가 넓은 퍼터", "드라이버"], "a": "바운스가 낮은 웨지", "exp": "바운스가 낮은 웨지는 단단한 바닥에서 클럽이 튕겨 올라가지 않아 공을 깔끔하게 맞히기 좋아요. 부드러운 모래에는 높은 바운스가 좋아요."},
+          {"cat": "그린 스피드", "q": "스팀프미터는 무엇을 재는 기구인가요?", "opts": ["그린에서 공이 굴러가는 빠르기(그린 스피드)", "그린의 경사도", "공의 비거리", "그린 잔디 길이"], "a": "그린에서 공이 굴러가는 빠르기(그린 스피드)", "exp": "스팀프미터 경사판에서 공을 굴려 멈춘 거리를 재요. 보통 \"10피트\"처럼 그린 스피드를 말해요."},
+          {"cat": "경사 샷", "q": "오른손잡이가 공이 발보다 높은 경사지(발이 낮은 곳)에서 치면 공은 어느 쪽으로 휘기 쉬운가요?", "opts": ["왼쪽", "오른쪽", "똑바로만 간다", "위로만 뜬다"], "a": "왼쪽", "exp": "공이 발보다 높으면 스윙이 눕게 되어 왼쪽으로 휘기 쉬워요. 반대로 공이 발보다 낮으면 오른쪽으로 휘기 쉬워요."},
+          {"cat": "바람 전략", "q": "바람이 오른쪽에서 왼쪽으로 부를 때, 오른손잡이는 평소보다 어디를 조준하는 게 좋을까요?", "opts": ["바람이 불어오는 오른쪽", "바람이 가는 왼쪽", "바람은 무시하고 똑바로", "아래를 보고"], "a": "바람이 불어오는 오른쪽", "exp": "바람을 맞는 쪽으로 조금 더 조준해야 공이 그린 쪽으로 가요."},
+          {"cat": "룰·오구", "q": "스트로크 플레이에서 내 공인 줄 알고 동반자의 공을 쳤어요. 어떻게 되나요?", "opts": ["2벌타를 받고 내 공이 있던 자리에서 다시 친다", "벌타 없이 그대로 진행한다", "1벌타를 받고 다시 친다", "실격된다"], "a": "2벌타를 받고 내 공이 있던 자리에서 다시 친다", "exp": "다른 사람의 공(오구)을 친 경우 스트로크 플레이는 2벌타예요. 내 공 자리로 가서 다시 쳐요."},
+          {"cat": "룰·스트로크", "q": "스윙하다 클럽이 공을 우연히 두 번 맞혔어요(더블 히트). 2019년 개정 룰은?", "opts": ["페널티 없이 1타로 친다", "1벌타를 더한다", "2벌타를 더한다", "다시 친다"], "a": "페널티 없이 1타로 친다", "exp": "일부러 두 번 맞히는 게 아니면 실수로 두 번 맞혀도 페널티가 없고 한 타수만 세요."},
+          {"cat": "룰·그린", "q": "스트로크 플레이에서 그린 위 내 공을 쳤는데, 마크하지 않고 그린 위에 있던 동반자의 공에 맞았어요. 페널티는?", "opts": ["2벌타", "1벌타", "벌타 없음", "실격"], "a": "2벌타", "exp": "스트로크 플레이에서 그린 위에서 친 공이 그린 위에 있던 다른 공에 맞으면 2벌타예요."}
+        ]
+      },
+      brain: {
+        easy: [
+          {"cat": "옛 속담", "q": "가는 말이 고와야 ( ) 말이 곱다 — 빈칸에 들어갈 말은?", "opts": ["오는", "가는", "쉬운", "높은"], "a": "오는", "exp": "내가 고운 말을 해야 남도 고운 말로 답해요."},
+          {"cat": "옛 속담", "q": "티끌 모아 ( ) — 빈칸에 들어갈 말은?", "opts": ["태산", "바다", "나무", "구름"], "a": "태산", "exp": "작은 것이 모여 큰 것이 된다는 뜻이에요."},
+          {"cat": "옛 속담", "q": "소 잃고 ( ) 고친다 — 빈칸에 들어갈 말은?", "opts": ["외양간", "대문", "우물", "지붕"], "a": "외양간", "exp": "일이 잘못된 뒤에야 뒤늦게 깨닫는다는 말이에요."},
+          {"cat": "옛 속담", "q": "세 살 버릇 ( )까지 간다 — 빈칸에 들어갈 말은?", "opts": ["여든", "서른", "쉰", "백 살"], "a": "여든", "exp": "어릴 때 배운 버릇은 늙어서도 남는다는 뜻이에요."},
+          {"cat": "옛 속담", "q": "우물 안 ( ) — 빈칸에 들어갈 말은?", "opts": ["개구리", "고등어", "토끼", "참새"], "a": "개구리", "exp": "넓은 세상을 모르고 좁게만 아는 사람을 빗대어요."},
+          {"cat": "옛 속담", "q": "고래 싸움에 ( ) 등 터진다 — 빈칸에 들어갈 말은?", "opts": ["새우", "멸치", "조개", "게"], "a": "새우", "exp": "힘센 사람들 사이에서 약한 쪽이 피해를 본다는 뜻이에요."},
+          {"cat": "옛 속담", "q": "천 리 길도 ( )부터 — 빈칸에 들어갈 말은?", "opts": ["한 걸음", "두 걸음", "큰 마음", "빠른 길"], "a": "한 걸음", "exp": "아무리 먼 길도 첫걸음부터 시작된다는 뜻이에요."},
+          {"cat": "옛 속담", "q": "금강산도 ( ) — 빈칸에 들어갈 말은?", "opts": ["식후경", "아침 풍경", "한여름", "단풍"], "a": "식후경", "exp": "아무리 좋은 것도 배가 불러야 눈에 들어온다는 뜻이에요."},
+          {"cat": "거스름돈 암산", "q": "시장에서 3,000원어치를 사고 5,000원을 냈어요. 거스름돈은?", "opts": ["2,000원", "1,000원", "3,000원", "2,500원"], "a": "2,000원", "exp": "5,000 - 3,000 = 2,000원이에요."},
+          {"cat": "거스름돈 암산", "q": "4,500원어치를 사고 10,000원을 냈어요. 거스름돈은?", "opts": ["5,500원", "6,500원", "4,500원", "5,000원"], "a": "5,500원", "exp": "10,000 - 4,500 = 5,500원이에요."},
+          {"cat": "거스름돈 암산", "q": "한 봉지 1,200원인 과자 3봉지는 모두 얼마일까요?", "opts": ["3,600원", "2,400원", "3,200원", "4,200원"], "a": "3,600원", "exp": "1,200 × 3 = 3,600원이에요."},
+          {"cat": "거스름돈 암산", "q": "2,800원어치를 사고 5,000원을 냈어요. 거스름돈은?", "opts": ["2,200원", "1,800원", "2,800원", "3,200원"], "a": "2,200원", "exp": "5,000 - 2,800 = 2,200원이에요."},
+          {"cat": "거스름돈 암산", "q": "한 개 700원인 사과 5개는 모두 얼마일까요?", "opts": ["3,500원", "3,000원", "4,000원", "2,800원"], "a": "3,500원", "exp": "700 × 5 = 3,500원이에요."},
+          {"cat": "거스름돈 암산", "q": "1,500원짜리 두부 두 모를 사고 10,000원을 냈어요. 거스름돈은?", "opts": ["7,000원", "8,500원", "6,500원", "7,500원"], "a": "7,000원", "exp": "1,500 × 2 = 3,000원, 10,000 - 3,000 = 7,000원이에요."},
+          {"cat": "생활 상식", "q": "불이 나거나 급한 환자가 생기면 누르는 번호는?", "opts": ["119", "112", "129", "1339"], "a": "119", "exp": "불이 나거나 구급차가 필요할 때는 119예요."},
+          {"cat": "생활 상식", "q": "전화로 “돈을 보내 달라”며 계좌번호를 묻는다면 어떻게 할까요?", "opts": ["끊고 가족에게 확인한다", "바로 알려 준다", "문자로 보내 준다", "누구냐고 크게 묻는다"], "a": "끊고 가족에게 확인한다", "exp": "보이스피싱일 수 있으니 끊고 꼭 가족에게 확인하세요."},
+          {"cat": "생활 상식", "q": "1년은 모두 몇 주일까요?", "opts": ["52주", "50주", "48주", "60주"], "a": "52주", "exp": "1년은 365일, 52주하고 하루 더예요."},
+          {"cat": "생활 상식", "q": "겨울철 빙판길을 걸을 때 좋은 방법은?", "opts": ["보폭을 짧게, 천천히 걷는다", "빨리 뛰어간다", "한 손을 주머니에 넣고 걷는다", "휴대폰을 보며 걷는다"], "a": "보폭을 짧게, 천천히 걷는다", "exp": "주머니에서 손을 빼고 보폭을 짧게 걸어요."}
+        ],
+        normal: [
+          {"cat": "사자성어", "q": "사면초가(四面楚歌)의 뜻은?", "opts": ["사방이 적에게 둘러싸여 고립됨", "사계절이 뚜렷함", "노래를 잘 부름", "마음이 편안함"], "a": "사방이 적에게 둘러싸여 고립됨", "exp": "사방에서 초나라 노랫소리가 들린다는 뜻으로, 적에게 둘러싸여 고립된 상황이에요."},
+          {"cat": "사자성어", "q": "오리무중(五里霧中)의 뜻은?", "opts": ["짙은 안개 속처럼 방향을 잡지 못함", "오리가 모여 사는 연못", "다섯 리를 빨리 달림", "안개가 곧 걷힘"], "a": "짙은 안개 속처럼 방향을 잡지 못함", "exp": "오 리 안이 안개 속이라는 뜻이에요."},
+          {"cat": "사자성어", "q": "전화위복(轉禍爲福)의 뜻은?", "opts": ["재앙이 바뀌어 오히려 복이 됨", "복이 화로 바뀜", "화를 참고 버팀", "기쁨이 두 배가 됨"], "a": "재앙이 바뀌어 오히려 복이 됨", "exp": "화가 바뀌어 복이 된다는 뜻이에요."},
+          {"cat": "사자성어", "q": "새옹지마(塞翁之馬)의 뜻은?", "opts": ["인생의 길흉 화복은 예측하기 어렵다", "변방의 말은 달리기가 빠르다", "늙은이가 사는 집", "말을 잘 키우면 복이 온다"], "a": "인생의 길흉 화복은 예측하기 어렵다", "exp": "변방 노인의 말처럼 좋고 나쁜 일은 미리 알 수 없다는 뜻이에요."},
+          {"cat": "사자성어", "q": "죽마고우(竹馬故友)의 뜻은?", "opts": ["어릴 적 대나무 말을 타고 놀던 친구", "죽기 전에 만난 친구", "말을 타고 함께 다니는 친구", "어른이 되어 만난 친구"], "a": "어릴 적 대나무 말을 타고 놀던 친구", "exp": "어릴 때부터 함께 자란 가까운 친구예요."},
+          {"cat": "속담", "q": "벼는 익을수록 고개를 숙인다 — 무슨 뜻일까요?", "opts": ["훌륭한 사람일수록 겸손하다", "벼농사는 가을에 거둔다", "키가 큰 사람이 힘이 세다", "쓸모없는 사람이 더 떠든다"], "a": "훌륭한 사람일수록 겸손하다", "exp": "실력이 많을수록 더 겸손하다는 뜻이에요."},
+          {"cat": "암산", "q": "20,000원짜리 옷을 30% 할인하여 샀어요. 낸 돈은?", "opts": ["14,000원", "15,000원", "16,000원", "13,000원"], "a": "14,000원", "exp": "20,000 × 30% = 6,000원 할인, 20,000 - 6,000 = 14,000원이에요."},
+          {"cat": "암산", "q": "정가 8,000원인 과자를 25% 할인받아 사고 10,000원을 냈어요. 거스름돈은?", "opts": ["4,000원", "3,000원", "2,000원", "5,000원"], "a": "4,000원", "exp": "8,000 × 25% = 2,000원 할인 → 6,000원, 10,000 - 6,000 = 4,000원이에요."},
+          {"cat": "암산", "q": "한 개 1,500원인 붕어빵 4개를 사고 10,000원을 냈어요. 거스름돈은?", "opts": ["4,000원", "5,000원", "3,000원", "6,000원"], "a": "4,000원", "exp": "1,500 × 4 = 6,000원, 10,000 - 6,000 = 4,000원이에요."},
+          {"cat": "암산", "q": "국밥 9,000원 두 그릇과 음료수 5,000원을 사고 30,000원을 냈어요. 거스름돈은?", "opts": ["7,000원", "6,000원", "8,000원", "5,000원"], "a": "7,000원", "exp": "9,000 × 2 + 5,000 = 23,000원, 30,000 - 23,000 = 7,000원이에요."},
+          {"cat": "암산", "q": "15,000원짜리 물건을 20% 할인받아 사고 20,000원을 냈어요. 거스름돈은?", "opts": ["8,000원", "5,000원", "3,000원", "7,000원"], "a": "8,000원", "exp": "15,000 × 20% = 3,000원 할인 → 12,000원, 20,000 - 12,000 = 8,000원이에요."},
+          {"cat": "암산", "q": "저녁값 18,000원을 세 명이 똑같이 내요. 한 명이 10,000원을 냈다면 거스름돈은?", "opts": ["4,000원", "3,000원", "2,000원", "5,000원"], "a": "4,000원", "exp": "한 명 몫은 18,000 ÷ 3 = 6,000원, 10,000 - 6,000 = 4,000원이에요."},
+          {"cat": "한국사", "q": "한글(훈민정음)을 만든 왕은?", "opts": ["세종대왕", "태조 이성계", "정조", "영조"], "a": "세종대왕", "exp": "세종대왕이 1443년에 훈민정음을 만들고 1446년에 반포했어요."},
+          {"cat": "한국사", "q": "한국전쟁이 일어난 해는?", "opts": ["1950년", "1945년", "1953년", "1960년"], "a": "1950년", "exp": "1950년 6월 25일에 일어나 1953년 정전 협정으로 멈췄어요."},
+          {"cat": "한국사", "q": "조선을 건국한 왕은?", "opts": ["태조 이성계", "태조 왕건", "세조", "인조"], "a": "태조 이성계", "exp": "1392년 이성계가 조선을 세웠어요."},
+          {"cat": "세계 상식", "q": "세계에서 가장 넓은 바다는?", "opts": ["태평양", "대서양", "인도양", "북극해"], "a": "태평양", "exp": "태평양이 가장 넓고, 그다음이 대서양이에요."},
+          {"cat": "세계 상식", "q": "호주의 수도는?", "opts": ["캔버라", "시드니", "멜버른", "오클랜드"], "a": "캔버라", "exp": "호주의 수도는 캔버라예요. 시드니는 가장 큰 도시예요."},
+          {"cat": "건강 상식", "q": "뼈 건강에 좋은 습관은?", "opts": ["칼슘·비타민D를 챙기고 햇볕을 쬐며 걷는다", "소금을 많이 먹는다", "주로 누워 지낸다", "커피만 마신다"], "a": "칼슘·비타민D를 챙기고 햇볕을 쬐며 걷는다", "exp": "뼈에는 칼슘과 비타민D, 그리고 걷기 같은 운동이 도움이 돼요."},
+          {"cat": "한국사", "q": "3·1 운동이 일어난 해는?", "opts": ["1919년", "1905년", "1945년", "1920년"], "a": "1919년", "exp": "1919년 3월 1일에 전국에서 만세 운동이 일어났어요."},
+          {"cat": "건강 상식", "q": "고혈압을 관리하는 데 좋은 습관은?", "opts": ["싱겁게 먹고 꾸준히 걷는다", "짠 국물을 자주 먹는다", "약을 마음대로 끊는다", "숨이 찰 때까지 달린다"], "a": "싱겁게 먹고 꾸준히 걷는다", "exp": "나트륨을 줄이고 꾸준히 운동하며, 약은 꼭 의사와 상의해서 먹어요."}
+        ],
+        hard: [
+          {"cat": "사자성어", "q": "호가호위(狐假虎威)의 뜻은?", "opts": ["남의 권세를 빌려 위세를 부림", "여우가 호랑이를 무서워함", "호랑이 굴에 용감히 들어감", "권세를 부려 남을 도움"], "a": "남의 권세를 빌려 위세를 부림", "exp": "여우가 호랑이의 위세를 빌려 다른 짐승을 놀라게 했다는 이야기에서 나왔어요."},
+          {"cat": "사자성어", "q": "교각살우(矯角殺牛)의 뜻은?", "opts": ["작은 결점을 고치려다 큰 일을 망침", "소의 뿔을 자르면 소가 편함", "소를 아껴 뿔을 남김", "작은 일에도 최선을 다함"], "a": "작은 결점을 고치려다 큰 일을 망침", "exp": "소 뿔을 바로잡으려다 소를 죽였다는 뜻이에요."},
+          {"cat": "사자성어", "q": "수주대토(守株待兎)의 뜻은?", "opts": ["요행만 바라며 어리석게 기다림", "그루터기를 지켜 나무를 기름", "토끼를 잡아 이웃과 나눔", "부지런히 밭을 갈아 풍년을 기다림"], "a": "요행만 바라며 어리석게 기다림", "exp": "그루터기에 토끼가 부딪쳐 죽은 뒤로 그루터기만 지키며 기다렸다는 이야기예요."},
+          {"cat": "사자성어", "q": "괄목상대(刮目相對)의 뜻은?", "opts": ["눈을 비비고 다시 볼 정도로 크게 발전함", "남을 얕보고 눈을 흘김", "서로 눈치만 살핌", "오랫동안 만나지 못함"], "a": "눈을 비비고 다시 볼 정도로 크게 발전함", "exp": "눈을 비비고 다시 볼 정도로 학식이나 재주가 크게 는 모습을 말해요."},
+          {"cat": "사자성어", "q": "아전인수(我田引水)의 뜻은?", "opts": ["자기에게만 이롭게 생각하고 해석함", "아랫사람이 윗사람을 위함", "물길을 바르게 고침", "남의 논에 물을 대어 줌"], "a": "자기에게만 이롭게 생각하고 해석함", "exp": "자기 논에만 물을 끌어댄다는 뜻이에요."},
+          {"cat": "사자성어 유래", "q": "지록위마(指鹿爲馬)가 나온 이야기의 주인공은?", "opts": ["진나라 조고", "월나라 구천", "초나라 항우", "촉한 제갈량"], "a": "진나라 조고", "exp": "조고가 사슴을 가리키며 말이라고 해 신하들의 마음을 떠보았어요."},
+          {"cat": "사자성어 유래", "q": "와신상담(臥薪嘗膽)에서 \"쓸개를 맛보며\" 복수를 다짐한 사람은?", "opts": ["월나라 구천", "오나라 부차", "진시황", "한고조 유방"], "a": "월나라 구천", "exp": "오나라에 진 월왕 구천이 쓸개를 맛보며 복수를 다짐했다고 해요."},
+          {"cat": "사자성어", "q": "침소봉대(針小棒大)의 뜻은?", "opts": ["바늘만 한 일을 몽둥이만 하게 과장함", "큰 일을 작게 말함", "바늘로 몽둥이를 깎음", "작은 일을 정확히 전함"], "a": "바늘만 한 일을 몽둥이만 하게 과장함", "exp": "작은 일을 크게 부풀려 말하는 거예요."},
+          {"cat": "복합 암산", "q": "40,000원의 15%는 얼마일까요?", "opts": ["6,000원", "4,000원", "5,000원", "8,000원"], "a": "6,000원", "exp": "40,000 × 15% = 40,000 × 0.15 = 6,000원이에요."},
+          {"cat": "복합 암산", "q": "25% 할인된 가격이 9,000원이에요. 원래 정가는?", "opts": ["12,000원", "11,000원", "13,500원", "36,000원"], "a": "12,000원", "exp": "정가의 75%가 9,000원이니, 9,000 ÷ 0.75 = 12,000원이에요."},
+          {"cat": "복합 암산", "q": "한 개 1,200원인 과자 3개를 사고 10% 할인받았어요. 낸 돈은?", "opts": ["3,240원", "3,600원", "3,300원", "3,000원"], "a": "3,240원", "exp": "1,200 × 3 = 3,600원, 10% 할인 360원을 빼면 3,240원이에요."},
+          {"cat": "복합 암산", "q": "2,500원의 8배는 얼마일까요?", "opts": ["20,000원", "16,000원", "25,000원", "18,000원"], "a": "20,000원", "exp": "2,500 × 8 = 20,000원이에요."},
+          {"cat": "복합 암산", "q": "뉴욕(UTC-5)이 12월 어느 날 오전 8시일 때, 서울(UTC+9)은?", "opts": ["같은 날 오후 10시", "같은 날 오후 11시", "같은 날 오전 7시", "다음 날 오전 1시"], "a": "같은 날 오후 10시", "exp": "서울은 뉴욕보다 14시간 빨라요. 오전 8시 + 14시간 = 오후 10시예요."},
+          {"cat": "복합 암산", "q": "100에서 3을 7번 뺀 값은?", "opts": ["79", "82", "77", "70"], "a": "79", "exp": "3 × 7 = 21, 100 - 21 = 79예요."},
+          {"cat": "복합 암산", "q": "어떤 수의 3배에서 15를 빼면 45예요. 어떤 수일까요?", "opts": ["20", "15", "30", "10"], "a": "20", "exp": "3 × □ - 15 = 45 → 3 × □ = 60 → □ = 20이에요."},
+          {"cat": "복합 암산", "q": "한 달에 12만 원씩 4년 동안 모으면 모두 얼마일까요?", "opts": ["576만 원", "480만 원", "720만 원", "1,440만 원"], "a": "576만 원", "exp": "4년은 48개월, 12만 원 × 48 = 576만 원이에요."},
+          {"cat": "복합 암산", "q": "1,500원짜리 과자 8봉지를 20% 할인받아 샀어요. 낸 돈은?", "opts": ["9,600원", "10,800원", "9,000원", "12,000원"], "a": "9,600원", "exp": "1,500 × 8 = 12,000원, 20% 할인 2,400원을 빼면 9,600원이에요."},
+          {"cat": "한국 근현대사", "q": "대한민국 정부가 수립된 해는?", "opts": ["1948년", "1945년", "1950년", "1953년"], "a": "1948년", "exp": "1948년 8월 15일에 대한민국 정부가 수립되었어요."},
+          {"cat": "한국 근현대사", "q": "6·25 전쟁의 정전 협정이 맺어진 해는?", "opts": ["1953년", "1950년", "1951년", "1955년"], "a": "1953년", "exp": "1953년 7월 27일에 정전 협정이 맺어졌어요."},
+          {"cat": "한국 근현대사", "q": "5·18 민주화 운동이 일어난 해는?", "opts": ["1980년", "1979년", "1987년", "1991년"], "a": "1980년", "exp": "1980년 5월 광주에서 일어난 민주화 운동이에요."},
+          {"cat": "지리·문학·과학", "q": "대한민국 남한에서 가장 긴 강은?", "opts": ["낙동강", "한강", "금강", "섬진강"], "a": "낙동강", "exp": "남한에서 가장 긴 강은 낙동강(약 510km), 그다음이 한강이에요."},
+          {"cat": "지리·문학·과학", "q": "대한민국에서 가장 높은 산은?", "opts": ["한라산", "지리산", "설악산", "태백산"], "a": "한라산", "exp": "제주도 한라산이 약 1,947m로 가장 높아요."},
+          {"cat": "지리·문학·과학", "q": "《구운몽》을 지은 작가는?", "opts": ["김만중", "허균", "박지원", "정약용"], "a": "김만중", "exp": "조선 후기 소설가 김만중이 유배지에서 지은 소설이에요."},
+          {"cat": "지리·문학·과학", "q": "태양계에서 가장 큰 행성은?", "opts": ["목성", "토성", "지구", "해왕성"], "a": "목성", "exp": "목성이 가장 크고, 그다음이 토성이에요."},
+          {"cat": "지리·문학·과학", "q": "사람 몸에서 가장 큰 기관은?", "opts": ["피부", "간", "폐", "대장"], "a": "피부", "exp": "피부는 몸 전체를 덮는 가장 큰 기관이에요."},
+          {"cat": "지리·문학·과학", "q": "빛이 진공에서 나아가는 빠르기는?", "opts": ["초속 약 30만 km", "초속 약 3만 km", "초속 약 300만 km", "초속 약 3천 km"], "a": "초속 약 30만 km", "exp": "빛은 1초에 약 30만 km를 가요. 지구를 7바퀴 반쯤 돌 수 있는 빠르기예요."},
+          {"cat": "논리 추론", "q": "연못의 수련잎이 하루에 두 배씩 늘어 10일째에 연못을 가득 덮어요. 절반을 덮은 날은?", "opts": ["9일째", "5일째", "8일째", "10일째"], "a": "9일째", "exp": "10일째에 가득 찼다면 그 전날인 9일째에 절반이었어요."},
+          {"cat": "논리 추론", "q": "달걀 5개를 삶는 데 5분이 걸려요. 같은 냄비에 달걀 9개를 삶으면 몇 분 걸릴까요?", "opts": ["5분", "9분", "15분", "10분"], "a": "5분", "exp": "달걀을 함께 삶으면 개수와 상관없이 같은 시간이 걸려요."},
+          {"cat": "논리 추론", "q": "아버지와 아들의 나이를 합하면 60살이고, 아버지가 아들보다 30살 많아요. 아들은 몇 살일까요?", "opts": ["15살", "20살", "30살", "10살"], "a": "15살", "exp": "(60 - 30) ÷ 2 = 15살이에요."},
+          {"cat": "논리 추론", "q": "다섯 명이 서로 한 번씩 악수를 하면 모두 몇 번일까요?", "opts": ["10번", "5번", "15번", "20번"], "a": "10번", "exp": "5명이 각자 4명과 악수하면 20번이지만 두 번씩 세었으니 20 ÷ 2 = 10번이에요."},
+          {"cat": "논리 추론", "q": "갑은 을보다 나이가 많고, 병은 갑보다 많고, 정은 을보다 적어요. 둘째로 나이가 많은 사람은?", "opts": ["갑", "병", "을", "정"], "a": "갑", "exp": "병 > 갑 > 을 > 정 순서예요."},
+          {"cat": "논리 추론", "q": "어떤 시계가 실제 1시간마다 5분씩 느려져요. 실제로 60분이 지나면 시계는 몇 분을 가리킬까요?", "opts": ["55분", "60분", "65분", "50분"], "a": "55분", "exp": "60 - 5 = 55분이에요."}
+        ]
+      }
+    };
+
+  var POOLS = {};
+  ['golf', 'brain'].forEach(function (mode) {
+    POOLS[mode] = {};
+    LEVEL_ORDER.forEach(function (lv) {
+      POOLS[mode][lv] = QUESTION_SETS[mode][lv].map(function (q, i) {
+        return { id: mode + '-' + lv + '-' + i, cat: q.cat, q: q.q, opts: q.opts, a: q.a, exp: q.exp };
+      });
+    });
+  });
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ── 난이도 읽기·저장 ── */
+  function loadLevel() {
+    var v = '';
+    try { v = localStorage.getItem(LEVEL_KEY) || ''; } catch (e) {}
+    return LEVELS[v] ? v : DEFAULT_LEVEL;
+  }
+
+  var currentLevel = loadLevel();
+
+  function saveLevel(id) {
+    try { localStorage.setItem(LEVEL_KEY, id); } catch (e) {}
+  }
+
+  function renderLevelUI() {
+    var btns = document.querySelectorAll('.y3-level-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-level') === currentLevel;
+      if (on) btns[i].classList.add('is-on');
+      else btns[i].classList.remove('is-on');
+      btns[i].setAttribute('aria-checked', on ? 'true' : 'false');
+      var mark = btns[i].querySelector('.y3-level-check');
+      if (mark) mark.hidden = !on;
+    }
+    var cur = $('y3LevelCurrent');
+    if (cur) cur.textContent = '지금 고른 난이도: ' + LEVELS[currentLevel].label;
+  }
+
+  /* ── 날짜·저장 도우미 ── */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function fmtDate(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function todayStr() { return fmtDate(new Date()); }
+
+  function shiftDate(dateStr, delta) {
+    var p = dateStr.split('-');
+    var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    d.setDate(d.getDate() + delta);
+    return fmtDate(d);
+  }
+
+  function readJSON(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
+  }
+
+  function writeJSON(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function getDayRec(dateStr, mode) {
+    var rec = readJSON(DAY_PREFIX + dateStr + ':' + mode);
+    if (rec && typeof rec.best === 'number') return rec;
+    return null;
+  }
+
+  function saveDayRec(dateStr, mode, score) {
+    var prev = getDayRec(dateStr, mode);
+    var rec = {
+      best: prev ? Math.max(prev.best, score) : score,
+      plays: (prev && typeof prev.plays === 'number' ? prev.plays : 0) + 1
+    };
+    writeJSON(DAY_PREFIX + dateStr + ':' + mode, rec);
+    return rec;
+  }
+
+  /* 저장된 도장 키(y3:day:날짜:분야)를 모두 읽어 날짜별로 모은다. */
+  function readStamps() {
+    var days = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(DAY_PREFIX) !== 0) continue;
+        var rest = k.slice(DAY_PREFIX.length);
+        if (rest.length < 15) continue;
+        var dateStr = rest.slice(0, 10);
+        var mode = rest.slice(11);
+        if (mode !== 'golf' && mode !== 'brain') continue;
+        var rec = readJSON(k);
+        if (!rec || typeof rec.best !== 'number') continue;
+        if (!days[dateStr]) days[dateStr] = {};
+        days[dateStr][mode] = rec;
+      }
+    } catch (e) {}
+    return days;
+  }
+
+  function attendanceSummary(days) {
+    var today = todayStr();
+    var total = Object.keys(days).length;
+    var cursor = days[today] ? today : shiftDate(today, -1);
+    var streak = 0;
+    while (days[cursor] && streak < 4000) {
+      streak++;
+      cursor = shiftDate(cursor, -1);
+    }
+    return { total: total, streak: streak };
+  }
+
+  function displayName() {
+    var v = '';
+    try { v = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+    v = v.replace(/^\s+|\s+$/g, '');
+    return v || '청춘도전자';
+  }
+
+  function rewardSummary(mode) {
+    var r = getMonthRewards(currentMonthStr());
+    if (mode === 'golf') {
+      return '🎁 이번 달 보상: 레슨 ' + (r.golfLesson || []).join(', ') + ' · 타석 ' + (r.golfRange || []).join(', ');
+    }
+    return '🎁 이번 달 보상: ' + (r.common || []).join(', ');
+  }
+
+  /* ── 입구 화면 ── */
+  function renderHome() {
+    renderLevelUI();
+    var days = readStamps();
+    var sum = attendanceSummary(days);
+    var today = todayStr();
+    var golfRec = (days[today] && days[today].golf) ? days[today].golf : null;
+    var brainRec = (days[today] && days[today].brain) ? days[today].brain : null;
+
+    var nmNow = displayName();
+    $('y3Greet').textContent = nmNow + '님, 오늘도 반가워요!';
+    $('y3Greet').classList.toggle('hidden', nmNow === '청춘도전자');
+    $('y3AttendStats').textContent = '누적 도장 ' + sum.total + '개 · 연속 ' + sum.streak + '일';
+
+    var strip = $('y3WeekStrip');
+    strip.textContent = '';
+    var names = ['일', '월', '화', '수', '목', '금', '토'];
+    for (var i = 6; i >= 0; i--) {
+      var ds = shiftDate(today, -i);
+      var p = ds.split('-');
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      var li = document.createElement('li');
+      li.className = 'y3-day' + (days[ds] ? ' is-stamped' : '') + (i === 0 ? ' is-today' : '');
+
+      var dn = document.createElement('span');
+      dn.className = 'y3-day-name';
+      dn.textContent = names[d.getDay()];
+
+      var dot = document.createElement('span');
+      dot.className = 'y3-day-dot';
+      dot.textContent = days[ds] ? '✓' : '';
+      if (days[ds]) dot.setAttribute('aria-label', '도장 찍힘');
+
+      var dd = document.createElement('span');
+      dd.className = 'y3-day-date';
+      dd.textContent = (d.getMonth() + 1) + '/' + d.getDate();
+
+      li.appendChild(dn);
+      li.appendChild(dot);
+      li.appendChild(dd);
+      strip.appendChild(li);
+    }
+
+    $('y3TodayStatus').textContent = '오늘 — 골프 ' + (golfRec ? '완료 ✓ ' + golfRec.best + '점' : '아직') +
+      ' · 두뇌 ' + (brainRec ? '완료 ✓ ' + brainRec.best + '점' : '아직');
+
+    $('y3GolfToday').textContent = golfRec ? '오늘 완료 ✓ 최고 ' + golfRec.best + '점' : '오늘 아직 안 했어요';
+    $('y3BrainToday').textContent = brainRec ? '오늘 완료 ✓ 최고 ' + brainRec.best + '점' : '오늘 아직 안 했어요';
+
+    var nameEl = $('y3NameInput');
+    if (nameEl) {
+      var saved = '';
+      try { saved = localStorage.getItem(NAME_KEY) || ''; } catch (e) {}
+      if (document.activeElement !== nameEl) nameEl.value = saved;
+    }
+  }
+
+  /* ── 화면 전환 ── */
+  function showScreen(name) {
+    var ids = ['home', 'quiz', 'result'];
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.getElementById('y3Screen' + ids[i].charAt(0).toUpperCase() + ids[i].slice(1));
+      if (!el) continue;
+      if (ids[i] === name) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    }
+    var card = document.getElementById('playRewardCard');
+    if (card) card.classList.toggle('hidden', name === 'quiz');
+    if (name === 'home') renderHome();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ── 문제 고르기 ── */
+  var lastIds = {};
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function pickQuestions(mode, level) {
+    var pool = POOLS[mode][level];
+    var key = mode + ':' + level;
+    var avoid = lastIds[key] || [];
+    var cand = pool.filter(function (q) { return avoid.indexOf(q.id) === -1; });
+    if (cand.length < QUIZ_SIZE) cand = pool.slice();
+    shuffle(cand);
+    var picked = cand.slice(0, QUIZ_SIZE);
+    lastIds[key] = picked.map(function (q) { return q.id; });
+    return picked;
+  }
+
+  /* ── 문제 풀기 ── */
+  var st = { mode: null, level: 'normal', questions: [], idx: 0, correct: 0, answered: false, score: 0 };
+
+  function startRound(mode, level) {
+    var lv = LEVELS[level] ? level : currentLevel;
+    st.mode = mode;
+    st.level = lv;
+    st.questions = pickQuestions(mode, lv);
+    st.idx = 0;
+    st.correct = 0;
+    st.answered = false;
+    st.score = 0;
+    $('y3QuizModeTag').textContent = MODES[mode].shortTag + ' [' + LEVELS[lv].label + ']';
+    showScreen('quiz');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var q = st.questions[st.idx];
+    st.answered = false;
+
+    var hops = $('y3Hops').children;
+    for (var i = 0; i < hops.length; i++) {
+      hops[i].className = 'y3-hop' + (i < st.idx ? ' is-done' : (i === st.idx ? ' is-now' : ''));
+      hops[i].textContent = i < st.idx ? '✓' : String(i + 1);
+    }
+
+    $('y3QCat').textContent = q.cat;
+    $('y3QText').textContent = q.q;
+
+    var box = $('y3QOpts');
+    box.textContent = '';
+    var opts = shuffle(q.opts.slice());
+    for (var k = 0; k < opts.length; k++) {
+      (function (text) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'y3-opt';
+        var lab = document.createElement('span');
+        lab.className = 'opt-text';
+        lab.textContent = text;
+        b.appendChild(lab);
+        b.addEventListener('click', function () { answer(text, b); });
+        box.appendChild(b);
+      })(opts[k]);
+    }
+
+    var fb = $('y3Feedback');
+    fb.hidden = true;
+    fb.className = 'y3-feedback';
+    $('y3NextBtn').hidden = true;
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function addMark(btn, mark) {
+    var s = document.createElement('span');
+    s.className = 'y3-opt-mark';
+    s.textContent = mark;
+    s.setAttribute('aria-hidden', 'true');
+    btn.appendChild(s);
+  }
+
+  function answer(picked, btn) {
+    if (st.answered) return;
+    st.answered = true;
+    var q = st.questions[st.idx];
+    var isRight = picked === q.a;
+
+    var btns = $('y3QOpts').querySelectorAll('.y3-opt');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      b.disabled = true;
+      var label = b.querySelector('.opt-text').textContent;
+      if (label === q.a) {
+        b.classList.add('is-correct');
+        addMark(b, '✓');
+      } else if (label === picked) {
+        b.classList.add('is-wrong');
+        addMark(b, '✗');
+      }
+    }
+
+    var fb = $('y3Feedback');
+    if (isRight) {
+      st.correct++;
+      fb.className = 'y3-feedback is-ok';
+      $('y3FbTitle').textContent = ['정답이에요! 👏', '딱 맞혔어요! 🎉', '역시 실력이 좋으세요! 😄'][st.idx];
+    } else {
+      fb.className = 'y3-feedback is-no';
+      $('y3FbTitle').textContent = '아쉬워요! 정답은 ‘' + q.a + '’이에요';
+    }
+    $('y3FbExp').textContent = q.exp;
+
+    var nb = $('y3NextBtn');
+    nb.textContent = st.idx === st.questions.length - 1 ? '결과 보기 →' : '다음 문제 →';
+    nb.hidden = false;
+    fb.hidden = false;
+    try { fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+  }
+
+  function nextQuestion() {
+    if (st.idx < st.questions.length - 1) {
+      st.idx++;
+      renderQuestion();
+    } else {
+      finishRound();
+    }
+  }
+
+  /* ── 완료 화면 ── */
+  function finishRound() {
+    var mode = st.mode;
+    var total = st.questions.length;
+    var score = Math.round((st.correct / total) * 100);
+    var today = todayStr();
+
+    var firstToday = !readStamps()[today];
+    saveDayRec(today, mode, score);
+    var days = readStamps();
+    var sum = attendanceSummary(days);
+    st.score = score;
+
+    var headline;
+    if (st.correct === total) headline = '완벽해요! 오늘의 청춘 챔피언! 🏆';
+    else if (st.correct === total - 1) headline = '잘하셨어요! 한 문제만 더 맞히면 만점! 👏';
+    else if (st.correct === 1) headline = '좋은 시작이에요! 다음 판은 더 잘될 거예요 😊';
+    else headline = '도전하신 것만으로 멋져요! 다음 판을 기대할게요 💪';
+
+    $('y3ResModeTag').textContent = MODES[mode].tag + ' [' + LEVELS[st.level].label + '] 완료';
+    $('y3ResHeadline').textContent = headline;
+    $('y3ResScoreBig').textContent = score + '점';
+    $('y3ResScoreSub').textContent = total + '문제 중 ' + st.correct + '문제 맞힘';
+
+    var p = today.split('-');
+    $('y3ResStampDate').textContent = Number(p[1]) + '.' + Number(p[2]);
+    var stamp = $('y3ResStamp');
+    stamp.classList.remove('is-new');
+    void stamp.offsetWidth;
+    if (firstToday) stamp.classList.add('is-new');
+
+    var playsToday = 0;
+    ['golf', 'brain'].forEach(function (m) {
+      if (days[today] && days[today][m]) playsToday += (days[today][m].plays || 0);
+    });
+
+    $('y3ResStampMsg').textContent = firstToday
+      ? '오늘 도장이 찍혔어요!'
+      : '오늘 도장은 이미 찍혀 있어요 (' + playsToday + '번째 도전)';
+    $('y3ResStats').textContent = '누적 도장 ' + sum.total + '개 · 연속 ' + sum.streak + '일';
+
+    var avg = LEVELS[st.level].avg;
+    $('y3ResAvg').textContent = '예시 또래 평균 ' + avg + '점';
+    var diff = score - avg;
+    var peerNote;
+    if (diff > 0) peerNote = '예시 평균보다 ' + diff + '점 높아요! ';
+    else if (diff === 0) peerNote = '예시 평균과 딱 같아요! ';
+    else peerNote = '예시 평균까지 ' + (-diff) + '점 남았어요. ';
+    $('y3ResPeerNote').textContent = peerNote + '(예시 숫자예요 · 아직 실제 집계 전이에요)';
+
+    $('y3ResReward').textContent = rewardSummary(mode);
+
+    $('y3CopyBox').value = MODES[mode].share(score, LEVELS[st.level].label);
+    $('y3CopyMsg').textContent = '아래 글을 길게 눌러 복사한 뒤 카톡에 붙여 넣어 보세요.';
+
+    showScreen('result');
+  }
+
+  /* ── 카톡 도전장 ──
+     자동 클립보드 복사가 막혀 있어도, 도전장 글을 그대로 보여 주고 길게 눌러 복사하게 한다. */
+  function handleCopy() {
+    var box = $('y3CopyBox');
+    var text = box.value;
+    var ok = false;
+    try {
+      box.focus();
+      box.select();
+      box.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+    }
+    $('y3CopyMsg').textContent = ok
+      ? '복사됐어요! 카톡에 붙여 넣어 보내 보세요.'
+      : '자동 복사는 안 되니, 아래 글을 길게 눌러 복사해 주세요.';
+  }
+
+  /* ── 이벤트 연결 ── */
+  var startGolfBtn = $('y3StartGolf');
+  var startBrainBtn = $('y3StartBrain');
+  if (startGolfBtn) startGolfBtn.addEventListener('click', function () { startRound('golf'); });
+  if (startBrainBtn) startBrainBtn.addEventListener('click', function () { startRound('brain'); });
+
+  var levelBtns = document.querySelectorAll('.y3-level-btn');
+  for (var lb = 0; lb < levelBtns.length; lb++) {
+    (function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-level');
+        if (!LEVELS[id]) return;
+        currentLevel = id;
+        saveLevel(id);
+        renderLevelUI();
+      });
+    })(levelBtns[lb]);
+  }
+  $('y3QuitBtn').addEventListener('click', function () { showScreen('home'); });
+  $('y3NextBtn').addEventListener('click', nextQuestion);
+  $('y3AgainBtn').addEventListener('click', function () { startRound(st.mode, st.level); });
+  $('y3HomeBtn').addEventListener('click', function () { showScreen('home'); });
+  $('y3CopyBtn').addEventListener('click', handleCopy);
+
+  $('y3CopyBox').addEventListener('click', function () {
+    try {
+      $('y3CopyBox').select();
+      $('y3CopyBox').setSelectionRange(0, $('y3CopyBox').value.length);
+    } catch (e) {}
+  });
+
+  $('y3NameInput').addEventListener('input', function () {
+    var v = $('y3NameInput').value;
+    try { localStorage.setItem(NAME_KEY, v); } catch (e) {}
+    var nmTyped = displayName();
+    $('y3Greet').textContent = nmTyped + '님, 오늘도 반가워요!';
+    $('y3Greet').classList.toggle('hidden', nmTyped === '청춘도전자');
+  });
+
+  window.y3ShowHome = function () { showScreen('home'); };
+
+  showScreen('home');
+})();
+
 (function initApp() {
   const backup = readBackup();
   if (backup) state = normalizeState(backup);
   if (currentMemberId && !findMember(currentMemberId)) currentMemberId = '';
   renderAll();
+  switchTab('play');
   setConnStatus('loading');
   loadFromServer();
   const chatInputEl = document.getElementById('chatInput');
@@ -2777,6 +4512,19 @@ function initPraiseTask() {
         sendChatFromInput();
       }
     });
+  }
+  const gateInputEl = document.getElementById('gatePinInput');
+  if (gateInputEl) {
+    gateInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitGatePin();
+      }
+    });
+  }
+  const rewardMonthEl = document.getElementById('cfgRewardMonth');
+  if (rewardMonthEl) {
+    rewardMonthEl.addEventListener('change', () => renderAdminRewardForm());
   }
 })();
 </script>
